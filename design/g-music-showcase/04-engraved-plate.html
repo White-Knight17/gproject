@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G · Desktop — G-Music (engraved plate)</title>
+<style>
+  :root {
+    --ink: #0f0c0a;
+    --paper: #ece2cf;
+    --paper-2: #e3d7bf;
+    --card: #1a1512;
+    --card-2: #211a16;
+    --text: #e8ddc8;
+    --dim: #b9ab92;
+    --muted: #8d8171;
+    --line: #3a2f26;
+    --line-2: #55473a;
+    --gold: #c8a45c;
+    --gold-2: #e0c489;
+    --oxblood: #95333c;
+    --rose: #a8454f;
+    --sage: #8a9a6b;
+    --celadon: #7fb8ad;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+  }
+  html[data-theme="light"] {
+    --ink: #efe6d3;
+    --paper: #241d16;
+    --paper-2: #dccfb4;
+    --card: #f7f0e0;
+    --card-2: #efe6d3;
+    --text: #241d16;
+    --dim: #4f4437;
+    --muted: #6d6151;
+    --line: #cabda3;
+    --line-2: #a89a80;
+    --gold: #8a6a24;
+    --gold-2: #6f5318;
+    --oxblood: #7c242c;
+    --rose: #8e2b34;
+    --sage: #56663c;
+    --celadon: #2f6f65;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: var(--serif); line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  /* paper grain, self-contained SVG noise */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.34'/></svg>");
+    mix-blend-mode: overlay;
+  }
+  html[data-theme="light"] body::before { opacity: .34; mix-blend-mode: multiply; }
+  .mono { font-family: var(--mono); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .caps { font-family: var(--sans); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  :focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; }
+  a { color: inherit; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; position: relative; z-index: 1; }
+
+  .top { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--ink) 92%, transparent); backdrop-filter: blur(8px); }
+  .top-in { display: flex; align-items: center; gap: 1rem; height: 60px; }
+  .sig { display: flex; align-items: center; gap: .55rem; text-decoration: none; }
+  .sig svg { width: 26px; height: 26px; }
+  .sig b { font-family: var(--serif); font-size: .95rem; letter-spacing: .06em; }
+  .sig b i { font-style: normal; color: var(--gold); }
+  .top .sp { flex: 1; }
+  .top nav { display: flex; gap: 1.15rem; }
+  .top nav a { text-decoration: none; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-family: var(--sans); color: var(--dim); }
+  .top nav a:hover { color: var(--gold); }
+  .tl { display: flex; gap: .35rem; }
+  .tl button {
+    border: 1px solid var(--line-2); background: transparent; color: var(--dim);
+    font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: .3rem .5rem; cursor: pointer; border-radius: 1px;
+  }
+  .tl button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+  .tl button:hover { color: var(--text); }
+  @media (max-width: 900px) { .top nav { display: none; } }
+
+  /* plate frame with double rule + corner marks */
+  .plate { border: 1px solid var(--line-2); position: relative; padding: clamp(1.4rem, 4vw, 3rem); background: color-mix(in srgb, var(--card) 55%, transparent); }
+  .plate::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--line); pointer-events: none; }
+  .plate::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background:
+      radial-gradient(circle at 0 0, transparent 0 12px, var(--gold) 12px 13px, transparent 13px),
+      radial-gradient(circle at 100% 0, transparent 0 12px, var(--gold) 12px 13px, transparent 13px),
+      radial-gradient(circle at 0 100%, transparent 0 12px, var(--gold) 12px 13px, transparent 13px),
+      radial-gradient(circle at 100% 100%, transparent 0 12px, var(--gold) 12px 13px, transparent 13px);
+  }
+
+  .hero { padding: clamp(2.2rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+  .emblem { display: grid; place-items: center; margin-bottom: 1.6rem; }
+  .emblem svg { width: clamp(180px, 26vw, 260px); height: auto; filter: drop-shadow(0 22px 40px rgba(0,0,0,.55)); }
+  h1 {
+    font-size: clamp(2.1rem, 5.4vw, 3.9rem); line-height: 1.04; letter-spacing: -.02em;
+    margin: 0 0 1rem; font-weight: 400; text-align: center; text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--gold-2); }
+  .sub { text-align: center; max-width: 56ch; margin: 0 auto 1.9rem; color: var(--dim); font-size: 1.02rem; }
+  .sub b { color: var(--text); font-weight: 600; }
+  .rule { display: grid; place-items: center; margin: 1.6rem 0; }
+  .rule svg { width: min(320px, 70%); height: 14px; color: var(--gold); opacity: .8; }
+  .cta { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+  .btn { font-family: var(--sans); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: .75rem 1.25rem; border-radius: 1px; display: inline-flex; gap: .5rem; align-items: center; transition: transform .15s ease, background .15s ease, color .15s ease; }
+  .btn-a { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #1a1305; border: 1px solid var(--gold-2); }
+  .btn-b { border: 1px solid var(--line-2); color: var(--text); }
+  .btn-a:hover { transform: translateY(-2px); }
+  .btn-b:hover { border-color: var(--gold); color: var(--gold-2); transform: translateY(-2px); }
+
+  section { padding: clamp(2.4rem, 5vw, 4rem) 0; }
+  .sec-h { text-align: center; margin-bottom: 2rem; }
+  .sec-h h2 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); font-weight: 400; letter-spacing: -.01em; margin: .35rem 0 .6rem; }
+  .sec-h h2 em { font-style: italic; color: var(--gold-2); }
+  .sec-h p { margin: 0 auto; max-width: 58ch; color: var(--dim); font-size: .95rem; }
+
+  /* book index: roman numerals + dotted leaders */
+  .index { border-top: 1px solid var(--line); }
+  .entry { display: grid; grid-template-columns: 3.2rem 1fr auto; gap: 1rem; align-items: baseline; padding: .95rem .3rem; border-bottom: 1px solid var(--line); transition: background .16s ease; }
+  .entry:hover { background: color-mix(in srgb, var(--card) 70%, transparent); }
+  .entry .n { font-family: var(--mono); font-size: .7rem; color: var(--oxblood); letter-spacing: .1em; }
+  html[data-theme="light"] .entry .n { color: var(--rose); }
+  .entry .t { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+  .entry h3 { margin: 0; font-weight: 400; font-size: 1.06rem; }
+  .entry .dotted { flex: 1; border-bottom: 1px dotted var(--line-2); min-width: 1.5rem; transform: translateY(-.25rem); }
+  .entry p { margin: .25rem 0 0; color: var(--dim); font-size: .88rem; max-width: 62ch; }
+  .entry .tag { font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+  /* three columns as chapters */
+  .chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line-2); }
+  @media (max-width: 880px) { .chapters { grid-template-columns: 1fr; } }
+  .ch { padding: 1.4rem 1.25rem; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--card) 45%, transparent); }
+  .ch:last-child { border-right: 0; }
+  @media (max-width: 880px) { .ch { border-right: 0; border-bottom: 1px solid var(--line); } .ch:last-child { border-bottom: 0; } }
+  .ch .num { font-family: var(--mono); font-size: .62rem; letter-spacing: .16em; color: var(--gold); }
+  .ch h3 { margin: .35rem 0 .7rem; font-weight: 400; font-size: 1.05rem; font-style: italic; }
+  .ch ul { margin: 0; padding: 0; list-style: none; }
+  .ch li { font-size: .87rem; color: var(--dim); padding: .3rem 0 .3rem 1.1rem; position: relative; border-bottom: 1px dotted var(--line); }
+  .ch li:last-child { border-bottom: 0; }
+  .ch li::before { content: "❧"; position: absolute; left: 0; color: var(--sage); font-size: .72rem; }
+  .ch.done li::before { content: "✦"; color: var(--gold); }
+  .ch.wip li::before { content: "❧"; color: var(--celadon); }
+  .ch .src { margin-top: .9rem; font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; color: var(--muted); }
+
+  /* media as framed plates */
+  .plates { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; }
+  @media (max-width: 880px) { .plates { grid-template-columns: 1fr; } }
+  .slot { border: 1px solid var(--line-2); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--card) 80%, transparent) 0 8px, transparent 8px 16px); min-height: 230px; display: grid; place-items: center; text-align: center; padding: 1.4rem; position: relative; }
+  .slot.tall { min-height: 320px; }
+  .slot .seal { width: 42px; height: 42px; margin: 0 auto .7rem; color: var(--gold); opacity: .8; }
+  .slot b { display: block; font-weight: 400; font-style: italic; font-size: 1rem; }
+  .slot span { display: block; margin-top: .3rem; font-family: var(--mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .slot .stamp { position: absolute; top: .6rem; left: .6rem; font-family: var(--mono); font-size: .55rem; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); border: 1px solid color-mix(in srgb, var(--oxblood) 50%, transparent); padding: .16rem .4rem; }
+  html[data-theme="light"] .slot .stamp { color: var(--rose); }
+
+  /* correspondence card */
+  .letter { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
+  @media (max-width: 900px) { .letter { grid-template-columns: 1fr; } }
+  .letter h2 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); font-weight: 400; line-height: 1.06; margin: .35rem 0 .8rem; }
+  .letter h2 em { font-style: italic; color: var(--gold-2); }
+  .letter p { margin: 0; color: var(--dim); font-size: .95rem; max-width: 46ch; }
+  .letter .sign { margin-top: 1.2rem; font-family: var(--serif); font-style: italic; color: var(--muted); font-size: .9rem; }
+  .cards { display: flex; flex-direction: column; gap: .55rem; }
+  .card { display: flex; align-items: center; gap: .8rem; text-decoration: none; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--card) 70%, transparent); padding: .85rem .9rem; transition: border-color .15s ease, transform .15s ease; }
+  .card:hover { border-color: var(--gold); transform: translateX(3px); }
+  .card .seal { width: 26px; height: 26px; color: var(--gold); flex: none; }
+  .card .k { font-family: var(--mono); font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .card b { display: block; font-weight: 400; font-size: .95rem; }
+  .card .go { margin-left: auto; color: var(--muted); }
+  .note { margin-top: .7rem; font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.2rem; margin-top: 1rem; }
+  .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .foot span { font-family: var(--mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .flourish { display: grid; place-items: center; margin-bottom: 1rem; }
+  .flourish svg { width: 180px; height: 18px; color: var(--gold); opacity: .6; }
+
+  .js .fade { opacity: 0; transform: translateY(12px); }
+  .js .fade.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .fade, .js .fade.in { opacity: 1; transform: none; transition: none; }
+    .btn-a:hover, .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="sig" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--gold)"/><text x="20" y="27" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="currentColor" style="color:var(--gold-2)">G</text></svg>
+      <b>G<i>·</i>Desktop</b>
+    </a>
+    <span class="sp"></span>
+    <nav aria-label="Sections">
+      <a href="#capabilities" data-en="Capabilities" data-es="Capacidades">Capabilities</a>
+      <a href="#media" data-en="Plates" data-es="Láminas">Plates</a>
+      <a href="#roadmap" data-en="Chapters" data-es="Capítulos">Chapters</a>
+      <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    </nav>
+    <div class="tl">
+      <button id="lang" type="button" aria-pressed="false">EN / ES</button>
+      <button id="theme" type="button" aria-pressed="false"><span data-en="Dark" data-es="Oscuro">Dark</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 300 300" role="presentation">
+        <defs>
+          <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8d29a"/><stop offset=".5" stop-color="#c8a45c"/><stop offset="1" stop-color="#8f6f2f"/>
+          </linearGradient>
+          <linearGradient id="celG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a9d9cd"/><stop offset="1" stop-color="#5e9f94"/>
+          </linearGradient>
+          <linearGradient id="roseG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c1555f"/><stop offset="1" stop-color="#7c242c"/>
+          </linearGradient>
+        </defs>
+        <!-- outer rings -->
+        <circle cx="150" cy="150" r="132" fill="none" stroke="url(#goldG)" stroke-width="7"/>
+        <circle cx="150" cy="150" r="120" fill="none" stroke="url(#goldG)" stroke-width="1.6" opacity=".8"/>
+        <!-- lattice arcs -->
+        <g fill="none" stroke="url(#goldG)" stroke-width="2" opacity=".55">
+          <path d="M150 18 A132 132 0 0 1 282 150"/>
+          <path d="M150 282 A132 132 0 0 1 18 150"/>
+          <path d="M38 62 Q150 118 262 62"/>
+          <path d="M38 238 Q150 182 262 238"/>
+        </g>
+        <!-- ornamental G -->
+        <text x="150" y="196" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="150" font-weight="700"
+              fill="none" stroke="url(#goldG)" stroke-width="7">G</text>
+        <!-- treble clef / G clef -->
+        <g fill="none" stroke="url(#celG)" stroke-width="9" stroke-linecap="round">
+          <path d="M148 62 C148 108 148 150 148 196"/>
+          <path d="M148 62 C148 44 176 44 176 62 C176 78 148 78 148 62Z"/>
+          <path d="M148 196 C132 196 122 182 122 168 C122 152 136 143 150 143 C167 143 178 155 178 169 C178 182 167 191 154 191"/>
+          <path d="M148 106 C126 106 116 90 116 76 C116 66 124 59 133 61"/>
+        </g>
+        <!-- rose -->
+        <g transform="translate(178 208)">
+          <circle r="34" fill="url(#roseG)"/>
+          <g fill="none" stroke="#5e1b22" stroke-width="1.8" opacity=".85">
+            <path d="M-26 -6 C-26 -26 26 -26 26 -6 C26 12 -26 12 -26 -6"/>
+            <path d="M-18 -2 C-18 -16 18 -16 18 -2 C18 10 -18 10 -18 -2"/>
+            <path d="M-10 1 C-10 -8 10 -8 10 1 C10 7 -10 7 -10 1"/>
+            <path d="M-4 0 C-4 -4 4 -4 4 0"/>
+          </g>
+          <g fill="#7f9a63">
+            <path d="M-4 30 C-18 38 -30 40 -38 50 C-26 52 -12 46 -4 38Z"/>
+            <path d="M6 30 C20 36 32 40 40 48 C28 52 14 46 6 38Z"/>
+          </g>
+        </g>
+        <!-- olive sprigs -->
+        <g fill="none" stroke="url(#goldG)" stroke-width="2" opacity=".9">
+          <path d="M60 232 C84 214 96 190 98 168"/>
+          <path d="M60 232 C80 240 96 244 112 244"/>
+        </g>
+        <g fill="#8a9a6b" opacity=".85">
+          <ellipse cx="78" cy="214" rx="9" ry="4.5" transform="rotate(-32 78 214)"/>
+          <ellipse cx="88" cy="196" rx="9" ry="4.5" transform="rotate(-46 88 196)"/>
+          <ellipse cx="94" cy="178" rx="8" ry="4" transform="rotate(-62 94 178)"/>
+          <ellipse cx="76" cy="240" rx="9" ry="4.5" transform="rotate(12 76 240)"/>
+          <ellipse cx="96" cy="245" rx="8" ry="4" transform="rotate(4 96 245)"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="caps" style="text-align:center;margin:0 0 .8rem">
+      <span data-en="Linux only, on purpose · v3.0.0" data-es="Sólo Linux, a propósito · v3.0.0">Linux only, on purpose · v3.0.0</span>
+    </p>
+    <h1>
+      <span data-en="A music player with" data-es="Un reproductor con">A music player with</span>
+      <em data-en="a rose in its teeth." data-es="una rosa entre los dientes.">a rose in its teeth.</em>
+    </h1>
+    <p class="sub">
+      <span data-en="G-Music reads the folders you already have, keeps the tags honest and plays through your own device. Navidrome when you want a server — never in the middle." data-es="G-Music lee las carpetas que ya tenés, mantiene las etiquetas honestas y reproduce por tu propio dispositivo. Navidrome cuando querés servidor — nunca en el medio.">G-Music reads the folders you already have, keeps the tags honest and plays through your own device. Navidrome when you want a server — never in the middle.</span>
+    </p>
+    <div class="cta">
+      <a class="btn btn-a" href="#contact"><span data-en="Work with me" data-es="Trabajemos">Work with me</span> <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-b" href="#capabilities"><span data-en="Read the index" data-es="Leer el índice">Read the index</span></a>
+    </div>
+    <div class="rule" aria-hidden="true">
+      <svg viewBox="0 0 320 14"><path d="M0 7H120" stroke="currentColor"/><path d="M200 7H320" stroke="currentColor"/><circle cx="144" cy="7" r="2.4" fill="currentColor"/><circle cx="176" cy="7" r="2.4" fill="currentColor"/><path d="M152 7 C160 0 168 0 176 7" fill="none" stroke="currentColor"/></svg>
+    </div>
+    <p class="mono" style="text-align:center;letter-spacing:.22em">Flatpak · .rpm · .AppImage</p>
+  </div>
+
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="sec-h fade">
+        <p class="caps" data-en="The index" data-es="El índice">The index</p>
+        <h2><span data-en="What the player actually" data-es="Lo que el reproductor" >What the player actually</span> <em data-en="does" data-es="hace de verdad">does</em></h2>
+        <p><span data-en="Ten entries, all shipped in 3.0. Anything planned is listed further down, in its own chapter." data-es="Diez entradas, todas presentes en 3.0. Lo que está planeado va más abajo, en su propio capítulo.">Ten entries, all shipped in 3.0. Anything planned is listed further down, in its own chapter.</span></p>
+      </div>
+      <div class="index">
+        <div class="entry fade"><span class="n">I.</span><div><div class="t"><h3 data-en="Library that reads itself" data-es="Biblioteca que se lee sola">Library that reads itself</h3><span class="dotted"></span><span class="tag" data-en="scan · tags · covers" data-es="escaneo · tags · portadas">scan · tags · covers</span></div><p data-en="Walks your music folders, parses the tags, pulls album covers, builds the artist rail. The track table sorts on any column." data-es="Recorre tus carpetas, parsea las etiquetas, trae las portadas y arma el riel de artistas. La tabla ordena por cualquier columna.">Walks your music folders, parses the tags, pulls album covers, builds the artist rail. The track table sorts on any column.</p></div></div>
+        <div class="entry fade"><span class="n">II.</span><div><div class="t"><h3 data-en="Your own audio device" data-es="Tu propio dispositivo">Your own audio device</h3><span class="dotted"></span><span class="tag" data-en="ALSA · exclusive" data-es="ALSA · exclusivo">ALSA · exclusive</span></div><p data-en="Exclusive mode through libasound, explicit device selection, multichannel downmix when the file demands it." data-es="Modo exclusivo vía libasound, elección explícita de dispositivo y downmix multicanal cuando el archivo lo pide.">Exclusive mode through libasound, explicit device selection, multichannel downmix when the file demands it.</p></div></div>
+        <div class="entry fade"><span class="n">III.</span><div><div class="t"><h3 data-en="Ratings that select" data-es="Puntajes que eligen">Ratings that select</h3><span class="dotted"></span><span class="tag" data-en="★ search" data-es="★ búsqueda">★ search</span></div><p data-en="The star is not a trophy: it becomes a way to search and choose what plays next." data-es="La estrella no es un trofeo: se vuelve una forma de buscar y elegir qué suena después.">The star is not a trophy: it becomes a way to search and choose what plays next.</p></div></div>
+        <div class="entry fade"><span class="n">IV.</span><div><div class="t"><h3 data-en="Memory of listening" data-es="Memoria de escucha">Memory of listening</h3><span class="dotted"></span><span class="tag" data-en="smart playlists" data-es="playlists inteligentes">smart playlists</span></div><p data-en="Playlists and smart playlists, play history, skip counters — the player remembers what you do." data-es="Playlists y playlists inteligentes, historial, contadores de skip — el reproductor recuerda lo que hacés.">Playlists and smart playlists, play history, skip counters — the player remembers what you do.</p></div></div>
+        <div class="entry fade"><span class="n">V.</span><div><div class="t"><h3 data-en="Tags edited in place" data-es="Etiquetas en el lugar">Tags edited in place</h3><span class="dotted"></span><span class="tag" data-en="cover · tags · sort" data-es="portada · tags · orden">cover · tags · sort</span></div><p data-en="Cover, custom tags and sort order in one panel; replace or remove a cover, then move files to keep the library tidy." data-es="Portada, etiquetas propias y orden en un mismo panel; reemplazás o quitás la portada y ordenás archivos para mantener la biblioteca prolija.">Cover, custom tags and sort order in one panel; replace or remove a cover, then move files to keep the library tidy.</p></div></div>
+        <div class="entry fade"><span class="n">VI.</span><div><div class="t"><h3 data-en="Send To" data-es="Enviar a">Send To</h3><span class="dotted"></span><span class="tag" data-en="convert · sync" data-es="convertir · sincronizar">convert · sync</span></div><p data-en="From the row menu: convert a copy for another player, or sync a device with it." data-es="Desde el menú de la fila: convertís una copia para otro reproductor o sincronizás un dispositivo.">From the row menu: convert a copy for another player, or sync a device with it.</p></div></div>
+        <div class="entry fade"><span class="n">VII.</span><div><div class="t"><h3 data-en="The envelope, drawn" data-es="La envolvente, dibujada">The envelope, drawn</h3><span class="dotted"></span><span class="tag" data-en="waveform · keys" data-es="waveform · teclas">waveform · keys</span></div><p data-en="The transport bar draws the waveform, so seeking is visual. Shuffle, bookmarks and Ctrl+P stay on the keyboard." data-es="La barra de transporte dibuja la forma de onda, así buscar es visual. Shuffle, marcadores y Ctrl+P quedan en el teclado.">The transport bar draws the waveform, so seeking is visual. Shuffle, bookmarks and Ctrl+P stay on the keyboard.</p></div></div>
+        <div class="entry fade"><span class="n">VIII.</span><div><div class="t"><h3 data-en="Two decks, one fader" data-es="Dos bandejas, un fader">Two decks, one fader</h3><span class="dotted"></span><span class="tag" data-en="DJ · Auto-DJ" data-es="DJ · Auto-DJ">DJ · Auto-DJ</span></div><p data-en="A DJ view with two decks, a crossfader and an Auto-DJ rule set; equalizer and crossfade for the sound." data-es="Vista DJ con dos bandejas, crossfader y reglas de Auto-DJ; ecualizador y crossfade para el sonido.">A DJ view with two decks, a crossfader and an Auto-DJ rule set; equalizer and crossfade for the sound.</p></div></div>
+        <div class="entry fade"><span class="n">IX.</span><div><div class="t"><h3 data-en="More than albums" data-es="Más que discos">More than albums</h3><span class="dotted"></span><span class="tag" data-en="podcasts · radio" data-es="podcasts · radio">podcasts · radio</span></div><p data-en="Podcasts, radio and Deezer or SoundCloud previews beside the library; Navidrome/OpenSubsonic extends it when you have a server." data-es="Podcasts, radio y previews de Deezer o SoundCloud al lado de la biblioteca; Navidrome/OpenSubsonic la extiende si tenés servidor.">Podcasts, radio and Deezer or SoundCloud previews beside the library; Navidrome/OpenSubsonic extends it when you have a server.</p></div></div>
+        <div class="entry fade"><span class="n">X.</span><div><div class="t"><h3 data-en="Eighteen themes" data-es="Dieciocho temas">Eighteen themes</h3><span class="dotted"></span><span class="tag" data-en="Night default" data-es="Night por defecto">Night default</span></div><p data-en="Night by default, with Tokyo Night, Gruvbox, Nord, Kanagawa, C64, Famicom, Neo Geo, Forest and more." data-es="Night por defecto, con Tokyo Night, Gruvbox, Nord, Kanagawa, C64, Famicom, Neo Geo, Forest y más.">Night by default, with Tokyo Night, Gruvbox, Nord, Kanagawa, C64, Famicom, Neo Geo, Forest and more.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="media">
+    <div class="wrap">
+      <div class="sec-h fade">
+        <p class="caps" data-en="Plates" data-es="Láminas">Plates</p>
+        <h2><span data-en="The session," data-es="La sesión,">The session,</span> <em data-en="as it looks" data-es="tal como se ve">as it looks</em></h2>
+        <p><span data-en="A recording and two stills are being captured on a real desktop. The frames are already cut to size." data-es="Una grabación y dos capturas se están tomando en un escritorio real. Los marcos ya están cortados a medida.">A recording and two stills are being captured on a real desktop. The frames are already cut to size.</span></p>
+      </div>
+      <div class="plates">
+        <div class="plate" style="padding:.9rem">
+          <div class="slot tall fade" style="border:0">
+            <span class="stamp" data-en="In capture" data-es="En captura">In capture</span>
+            <div>
+              <svg class="seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>
+              <b data-en="Screen recording" data-es="Grabación de pantalla">Screen recording</b>
+              <span data-en="library → editor → transport" data-es="biblioteca → editor → transporte">library → editor → transport</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;gap:1rem">
+          <div class="slot fade"><span class="stamp" data-en="Pending" data-es="Pendiente">Pending</span><div><b data-en="Library table" data-es="Tabla de biblioteca">Library table</b><span data-en="screenshot" data-es="captura">screenshot</span></div></div>
+          <div class="slot fade"><span class="stamp" data-en="Pending" data-es="Pendiente">Pending</span><div><b data-en="Tag editor" data-es="Editor de etiquetas">Tag editor</b><span data-en="screenshot" data-es="captura">screenshot</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-h fade">
+        <p class="caps" data-en="Chapters" data-es="Capítulos">Chapters</p>
+        <h2><span data-en="Written, in progress," data-es="Escrito, en curso,">Written, in progress,</span> <em data-en="unwritten" data-es="sin escribir">unwritten</em></h2>
+        <p><span data-en="From the changelog, the task documents and the roadmap file. No dates the project does not control." data-es="Del changelog, los documentos de tareas y el archivo de roadmap. Sin fechas que el proyecto no controle.">From the changelog, the task documents and the roadmap file. No dates the project does not control.</span></p>
+      </div>
+      <div class="chapters fade">
+        <div class="ch done">
+          <span class="num" data-en="Chapter I · shipped" data-es="Capítulo I · publicado">Chapter I · shipped</span>
+          <h3 data-en="Parity, closed" data-es="Paridad, cerrada">Parity, closed</h3>
+          <ul>
+            <li data-en="Tag editor: cover, tags, sort" data-es="Editor de etiquetas: portada, tags, orden">Tag editor: cover, tags, sort</li>
+            <li data-en="Ratings that drive selection" data-es="Puntajes que deciden la selección">Ratings that drive selection</li>
+            <li data-en="Send To: convert or sync" data-es="Enviar a: convertir o sincronizar">Send To: convert or sync</li>
+            <li data-en="Waveform in the transport" data-es="Forma de onda en el transporte">Waveform in the transport</li>
+            <li data-en="Shuffle, bookmarks, Ctrl+P" data-es="Shuffle, marcadores, Ctrl+P">Shuffle, bookmarks, Ctrl+P</li>
+          </ul>
+          <p class="src">CHANGELOG.md — v3.0.0</p>
+        </div>
+        <div class="ch wip">
+          <span class="num" data-en="Chapter II · in ink" data-es="Capítulo II · en tinta">Chapter II · in ink</span>
+          <h3 data-en="Living with 3.0" data-es="Vivir con la 3.0">Living with 3.0</h3>
+          <ul>
+            <li data-en="DJ view: decks, fader, pilot" data-es="Vista DJ: bandejas, fader, piloto">DJ view: decks, fader, pilot</li>
+            <li data-en="Crossfade skip, visible queue, album expander" data-es="Crossfade skip, cola visible, expansor de álbum">Crossfade skip, visible queue, album expander</li>
+            <li data-en="Self-hosted Flatpak repository" data-es="Repositorio Flatpak propio">Self-hosted Flatpak repository</li>
+            <li data-en="An AppImage that installs itself" data-es="Un AppImage que se instala solo">An AppImage that installs itself</li>
+            <li data-en="Three fixes from daily use" data-es="Tres arreglos que salieron del uso diario">Three fixes from daily use</li>
+          </ul>
+          <p class="src">odd/tasks/</p>
+        </div>
+        <div class="ch">
+          <span class="num" data-en="Chapter III · unwritten" data-es="Capítulo III · sin escribir">Chapter III · unwritten</span>
+          <h3 data-en="Tracked, not promised" data-es="Anotado, no prometido">Tracked, not promised</h3>
+          <ul>
+            <li data-en="Quick wins" data-es="Victorias rápidas">Quick wins</li>
+            <li data-en="Medium work" data-es="Trabajo medio">Medium work</li>
+            <li data-en="Large audio work — the last frontier" data-es="Trabajo grande de audio — la última frontera">Large audio work — the last frontier</li>
+            <li data-en="Infrastructure and quality" data-es="Infraestructura y calidad">Infrastructure and quality</li>
+          </ul>
+          <p class="src">docs/ROADMAP.md</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="plate fade">
+        <div class="letter">
+          <div>
+            <p class="caps" data-en="Correspondence" data-es="Correspondencia">Correspondence</p>
+            <h2><span data-en="Send a letter," data-es="Mandá una carta,">Send a letter,</span> <em data-en="get an app." data-es="llevate una app.">get an app.</em></h2>
+            <p><span data-en="I build Linux desktop software end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. Open to freelance work and full-time roles." data-es="Construyo software de escritorio para Linux de punta a punta: núcleo en Rust, shell Tauri, interfaz Angular, entrega en Flatpak. Abierto a freelance y a tiempo completo.">I build Linux desktop software end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. Open to freelance work and full-time roles.</span></p>
+            <p class="sign">— G · Desktop</p>
+          </div>
+          <div>
+            <div class="cards">
+              <a class="card" href="#contact">
+                <svg class="seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>
+                <span><span class="k" data-en="Email" data-es="Correo">Email</span><b data-en="Write to me" data-es="Escribime">Write to me</b></span><span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="card" href="#contact">
+                <svg class="seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M12 3v18M3 8l9 5 9-5"/></svg>
+                <span><span class="k" data-en="Code" data-es="Código">Code</span><b data-en="See the repositories" data-es="Ver los repositorios">See the repositories</b></span><span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="card" href="#contact">
+                <svg class="seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                <span><span class="k" data-en="Chat" data-es="Chat">Chat</span><b data-en="Talk it through" data-es="Charlarlo">Talk it through</b></span><span class="go" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="note" data-en="Addresses to be set by the owner before publishing." data-es="Las direcciones las define el dueño antes de publicar.">Addresses to be set by the owner before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flourish" aria-hidden="true">
+      <svg viewBox="0 0 180 18"><path d="M0 9H64" stroke="currentColor"/><path d="M116 9H180" stroke="currentColor"/><path d="M72 9c6-8 12 8 18 0s12 8 18 0" fill="none" stroke="currentColor"/></svg>
+    </div>
+    <div class="foot">
+      <span data-en="G-Music — part of the G suite" data-es="G-Music — parte de la suite G">G-Music — part of the G suite</span>
+      <span data-en="Angular · Tailwind · Tauri 2" data-es="Angular · Tailwind · Tauri 2">Angular · Tailwind · Tauri 2</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var root = document.documentElement;
+
+  /* theme */
+  var tb = document.getElementById('theme');
+  function setTheme(m) {
+    root.setAttribute('data-theme', m);
+    tb.setAttribute('aria-pressed', m === 'light' ? 'true' : 'false');
+    try { localStorage.setItem('gm4-theme', m); } catch (e) {}
+  }
+  try { var st = localStorage.getItem('gm4-theme'); if (st) setTheme(st); } catch (e) {}
+  tb.addEventListener('click', function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+
+  /* language */
+  var lb = document.getElementById('lang');
+  function setLang(l) {
+    root.lang = l === 'es' ? 'es' : 'en';
+    lb.setAttribute('aria-pressed', l === 'es' ? 'true' : 'false');
+    document.querySelectorAll('[data-en][data-es]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + (l === 'es' ? 'es' : 'en'));
+    });
+    try { localStorage.setItem('gm4-lang', l); } catch (e) {}
+  }
+  try { var sl = localStorage.getItem('gm4-lang'); if (sl) setLang(sl); } catch (e) {}
+  lb.addEventListener('click', function () { setLang(root.lang === 'es' ? 'en' : 'es'); });
+
+  /* reveal */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.fade');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: .1, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  }
+</script>
+</body>
+</html>

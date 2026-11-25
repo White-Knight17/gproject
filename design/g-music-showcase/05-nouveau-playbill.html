@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G · Music — nouveau playbill</title>
+<style>
+  :root {
+    --ink: #0b1214;
+    --ink-2: #101a1d;
+    --panel: #131f22;
+    --line: #26403f;
+    --line-2: #35595a;
+    --cream: #f0e7d5;
+    --text: #e9e0cd;
+    --dim: #a9bdb6;
+    --muted: #7f9591;
+    --gold: #d4af6a;
+    --gold-2: #efd39b;
+    --celadon: #7ec8b8;
+    --celadon-2: #a6ded0;
+    --rose: #b8454f;
+    --rose-2: #d9707a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+  }
+  html[data-theme="light"] {
+    --ink: #f4ecdb;
+    --ink-2: #efe4cd;
+    --panel: #fbf5e8;
+    --line: #d5c6a9;
+    --line-2: #b9a684;
+    --cream: #1b2b2a;
+    --text: #1b2b2a;
+    --dim: #4b625d;
+    --muted: #6d827c;
+    --gold: #8d6a24;
+    --gold-2: #6f5318;
+    --celadon: #176f63;
+    --celadon-2: #12564d;
+    --rose: #8e2b34;
+    --rose-2: #7c242c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: var(--serif); line-height: 1.62; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(700px 420px at 78% -10%, color-mix(in srgb, var(--celadon) 22%, transparent), transparent 68%),
+      radial-gradient(620px 400px at 6% 18%, color-mix(in srgb, var(--rose) 18%, transparent), transparent 66%),
+      radial-gradient(900px 520px at 50% 112%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%);
+  }
+  .wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; position: relative; z-index: 1; }
+  :focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; }
+  a { color: inherit; }
+  .caps { font-family: var(--sans); font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .mono { font-family: var(--mono); font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+
+  /* --- header: centred cartouche --- */
+  .top { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--ink) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top-in { display: flex; align-items: center; gap: 1rem; padding: .55rem 0; }
+  .top nav { display: flex; gap: 1.1rem; margin-right: auto; }
+  .top nav a { text-decoration: none; font-family: var(--sans); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .top nav a:hover { color: var(--gold-2); }
+  .mark { display: flex; align-items: center; gap: .5rem; margin: 0 auto; text-decoration: none; }
+  .mark svg { width: 30px; height: 34px; }
+  .mark b { font-family: var(--serif); font-size: .98rem; letter-spacing: .2em; text-transform: uppercase; }
+  .mark b i { font-style: normal; color: var(--celadon); }
+  .tl { display: flex; gap: .3rem; margin-left: auto; }
+  .tl button { border: 1px solid var(--line-2); background: transparent; color: var(--dim); font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; padding: .28rem .45rem; border-radius: 99px; cursor: pointer; }
+  .tl button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-2); }
+  .tl button:hover { color: var(--text); }
+  @media (max-width: 880px) { .top nav { display: none; } .top-in { justify-content: space-between; } .mark { margin: 0; } }
+
+  /* --- hero: asymmetric, arch on the right --- */
+  .hero { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(1.6rem, 4vw, 3.4rem); align-items: center; padding: clamp(2rem, 5vw, 3.8rem) 0 clamp(1.4rem, 3vw, 2.4rem); }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+  h1 { font-size: clamp(2.2rem, 5.6vw, 4.1rem); line-height: .98; letter-spacing: -.02em; margin: .6rem 0 1rem; font-weight: 400; text-wrap: balance; }
+  h1 em { font-style: italic; color: var(--celadon-2); }
+  h1 u { text-decoration: none; border-bottom: 3px solid var(--rose); padding-bottom: .05em; }
+  .lede { max-width: 46ch; color: var(--dim); font-size: 1.02rem; margin: 0 0 1.7rem; }
+  .lede b { color: var(--text); }
+  .row { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
+  .btn { font-family: var(--sans); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: .78rem 1.3rem; border-radius: 99px; display: inline-flex; gap: .5rem; align-items: center; transition: transform .16s ease, box-shadow .16s ease; }
+  .btn-a { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #14100a; box-shadow: 0 16px 40px -20px color-mix(in srgb, var(--gold) 80%, transparent); }
+  .btn-a:hover { transform: translateY(-2px); }
+  .btn-b { border: 1px solid var(--line-2); color: var(--text); }
+  .btn-b:hover { border-color: var(--celadon); transform: translateY(-2px); }
+  .arch-note { margin-top: 1.3rem; }
+
+  /* arch window */
+  .arch { position: relative; display: grid; place-items: center; }
+  .arch svg { width: 100%; max-width: 430px; height: auto; }
+  .arch .halo { position: absolute; inset: 12% 12% 18%; border-radius: 999px 999px 30% 30%; background: radial-gradient(closest-side, color-mix(in srgb, var(--celadon) 26%, transparent), transparent 74%); filter: blur(14px); z-index: -1; }
+  .js .draw .ink { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ink 2.4s ease forwards; }
+  .js .draw .ink.d2 { animation-delay: .35s; }
+  .js .draw .ink.d3 { animation-delay: .7s; }
+  @keyframes ink { to { stroke-dashoffset: 0; } }
+
+  /* sections */
+  section { padding: clamp(2.4rem, 5.5vw, 4.2rem) 0; position: relative; }
+  .divider { display: grid; place-items: center; padding: 0 0 .4rem; }
+  .divider svg { width: min(420px, 82%); height: 26px; color: var(--gold); opacity: .75; }
+  .sec-h { text-align: center; margin-bottom: 2.1rem; }
+  .sec-h h2 { font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 400; margin: .4rem 0 .6rem; letter-spacing: -.01em; }
+  .sec-h h2 em { font-style: italic; color: var(--rose-2); }
+  .sec-h p { margin: 0 auto; max-width: 56ch; color: var(--dim); font-size: .95rem; }
+
+  /* playbill: two columns of acts */
+  .bill { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.2rem; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) { .bill { grid-template-columns: 1fr; } }
+  .act { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; padding: 1rem .2rem; border-bottom: 1px solid var(--line); transition: background .16s ease; }
+  .act:hover { background: color-mix(in srgb, var(--panel) 70%, transparent); }
+  .act .n { font-family: var(--mono); font-size: .66rem; color: var(--gold); letter-spacing: .08em; padding-top: .25rem; }
+  .act h3 { margin: 0; font-weight: 400; font-size: 1.02rem; }
+  .act p { margin: .2rem 0 0; color: var(--dim); font-size: .86rem; }
+  .act .tag { display: inline-block; margin-top: .45rem; font-family: var(--mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--celadon); border-bottom: 1px dotted var(--line-2); }
+
+  /* media: three arches */
+  .arches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: end; }
+  @media (max-width: 820px) { .arches { grid-template-columns: 1fr; } }
+  .win { position: relative; border: 1px solid var(--line-2); border-radius: 160px 160px 4px 4px; padding: 2.4rem 1rem 1.4rem; min-height: 260px; display: grid; place-items: center; text-align: center; background: repeating-linear-gradient(60deg, color-mix(in srgb, var(--panel) 85%, transparent) 0 7px, transparent 7px 14px); overflow: hidden; }
+  .win::after { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); border-radius: 154px 154px 2px 2px; pointer-events: none; }
+  .win b { display: block; font-weight: 400; font-style: italic; font-size: 1rem; }
+  .win span { display: block; margin-top: .35rem; font-family: var(--mono); font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .win .glyph { width: 34px; height: 34px; margin: 0 auto .6rem; color: var(--celadon); opacity: .9; }
+  .win .st { position: absolute; top: 1.1rem; font-family: var(--mono); font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; color: var(--rose-2); }
+
+  /* roadmap in three acts, curtain gradient */
+  .acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 880px) { .acts { grid-template-columns: 1fr; } }
+  .curtain { position: relative; border: 1px solid var(--line); border-radius: 3px; padding: 1.5rem 1.2rem 1.2rem; background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 90%, transparent), color-mix(in srgb, var(--ink-2) 96%, transparent)); overflow: hidden; }
+  .curtain::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 6px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 12px); opacity: .55;
+  }
+  .curtain .act-l { font-family: var(--mono); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .curtain h3 { font-weight: 400; font-style: italic; font-size: 1.12rem; margin: .35rem 0 .8rem; }
+  .curtain ul { margin: 0; padding: 0; list-style: none; }
+  .curtain li { font-size: .86rem; color: var(--dim); padding: .32rem 0 .32rem 1.2rem; position: relative; border-bottom: 1px dotted var(--line); }
+  .curtain li:last-child { border-bottom: 0; }
+  .curtain li::before { content: "✿"; position: absolute; left: 0; font-size: .6rem; color: var(--celadon); }
+  .curtain.done li::before { content: "❦"; color: var(--gold); }
+  .curtain.done li { color: var(--text); }
+  .curtain .src { margin-top: .9rem; font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; color: var(--muted); }
+
+  /* contact: ornate card */
+  .card { position: relative; border: 1px solid var(--line-2); border-radius: 4px; padding: clamp(1.5rem, 4vw, 2.8rem); background: color-mix(in srgb, var(--panel) 80%, transparent); display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
+  @media (max-width: 900px) { .card { grid-template-columns: 1fr; } }
+  .card::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); border-radius: 2px; pointer-events: none; }
+  .card h2 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); font-weight: 400; line-height: 1.04; margin: .3rem 0 .8rem; }
+  .card h2 em { font-style: italic; color: var(--celadon-2); }
+  .card p { margin: 0; color: var(--dim); font-size: .95rem; max-width: 44ch; }
+  .ways { display: flex; flex-direction: column; gap: .55rem; }
+  .way { display: flex; align-items: center; gap: .75rem; text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: .7rem 1rem; background: color-mix(in srgb, var(--ink-2) 70%, transparent); transition: border-color .15s ease, transform .15s ease; }
+  .way:hover { border-color: var(--gold); transform: translateX(3px); }
+  .way .g { width: 20px; height: 20px; color: var(--gold); flex: none; }
+  .way .k { font-family: var(--mono); font-size: .54rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .way b { display: block; font-weight: 400; font-size: .93rem; }
+  .way .go { margin-left: auto; color: var(--muted); }
+  .note { margin-top: .8rem; font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.2rem; }
+  .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .foot span { font-family: var(--mono); font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+  .js .rise { opacity: 0; transform: translateY(14px); }
+  .js .rise.in { opacity: 1; transform: none; transition: opacity .65s cubic-bezier(.2,.8,.3,1), transform .65s cubic-bezier(.2,.8,.3,1); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rise, .js .rise.in { opacity: 1; transform: none; transition: none; }
+    .js .draw .ink { animation: none; stroke-dashoffset: 0; }
+    .btn-a:hover, .btn-b:hover, .way:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <nav aria-label="Sections">
+      <a href="#capabilities" data-en="Playbill" data-es="Programa">Playbill</a>
+      <a href="#media" data-en="Windows" data-es="Ventanas">Windows</a>
+      <a href="#roadmap" data-en="Acts" data-es="Actos">Acts</a>
+      <a href="#contact" data-en="Commission" data-es="Encargá">Commission</a>
+    </nav>
+    <a class="mark" href="#top">
+      <svg viewBox="0 0 30 34" aria-hidden="true">
+        <path d="M15 2 C23 7 27 13 27 20 C27 27 22 32 15 32 C8 32 3 27 3 20 C3 13 7 7 15 2Z" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--gold)"/>
+        <text x="15" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="none" stroke="currentColor" stroke-width="1.1" style="color:var(--gold-2)">G</text>
+      </svg>
+      <b>G<i>·</i>Music</b>
+    </a>
+    <div class="tl">
+      <button id="lang" type="button" aria-pressed="false">EN / ES</button>
+      <button id="theme" type="button" aria-pressed="false"><span data-en="Dark" data-es="Oscuro">Dark</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="rise">
+      <p class="caps" data-en="Nouveau playbill · Linux only" data-es="Programa nouveau · sólo Linux">Nouveau playbill · Linux only</p>
+      <h1>
+        <span data-en="A player for the" data-es="Un reproductor para la">A player for the</span>
+        <u data-en="records you own" data-es="música que es tuya">records you own</u>
+        <em data-en=", not the ones you rent." data-es=", no la que alquilás.">, not the ones you rent.</em>
+      </h1>
+      <p class="lede">
+        <span data-en="G-Music walks your folders, reads the tags, keeps the covers and plays through your own audio device. Navidrome when you want a server; a rose when you want a theme." data-es="G-Music recorre tus carpetas, lee las etiquetas, guarda las portadas y reproduce por tu propio dispositivo. Navidrome cuando querés servidor; una rosa cuando querés tema.">G-Music walks your folders, reads the tags, keeps the covers and plays through your own audio device. Navidrome when you want a server; a rose when you want a theme.</span>
+      </p>
+      <div class="row">
+        <a class="btn btn-a" href="#contact"><span data-en="Commission a piece" data-es="Encargá una pieza">Commission a piece</span> <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-b" href="#capabilities"><span data-en="Today's programme" data-es="Programa de hoy">Today's programme</span></a>
+      </div>
+      <p class="mono arch-note" style="letter-spacing:.2em">v3.0.0 · Flatpak · .rpm · .AppImage</p>
+    </div>
+
+    <div class="arch rise">
+      <div class="halo" aria-hidden="true"></div>
+      <svg class="draw" viewBox="0 0 320 400" role="img" aria-label="Ornamental art-nouveau emblem: a gold G, a celadon treble clef and a red rose inside an arch">
+        <defs>
+          <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d9a6"/><stop offset=".55" stop-color="#d4af6a"/><stop offset="1" stop-color="#94722c"/></linearGradient>
+          <linearGradient id="c5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6e5d7"/><stop offset="1" stop-color="#4e938a"/></linearGradient>
+          <linearGradient id="r5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cf5f68"/><stop offset="1" stop-color="#7c242c"/></linearGradient>
+        </defs>
+        <!-- arch -->
+        <path class="ink" d="M30 392 V180 C30 92 88 22 160 22 C232 22 290 92 290 180 V392" fill="none" stroke="url(#g5)" stroke-width="3"/>
+        <path class="ink d2" d="M46 392 V182 C46 100 98 38 160 38 C222 38 274 100 274 182 V392" fill="none" stroke="url(#g5)" stroke-width="1.2" opacity=".8"/>
+        <!-- trellis -->
+        <g class="ink d3" fill="none" stroke="url(#g5)" stroke-width="1" opacity=".5">
+          <path d="M160 38 C120 92 120 150 160 200 C200 250 200 320 160 392"/>
+          <path d="M160 38 C200 92 200 150 160 200 C120 250 120 320 160 392"/>
+          <path d="M64 150 C120 176 200 176 256 150"/>
+          <path d="M56 260 C120 288 200 288 264 260"/>
+        </g>
+        <!-- G -->
+        <text x="160" y="250" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="170" font-weight="700" fill="none" stroke="url(#g5)" stroke-width="6" opacity=".95">G</text>
+        <!-- clef -->
+        <g class="ink" fill="none" stroke="url(#c5)" stroke-width="10" stroke-linecap="round">
+          <path d="M186 96 C186 140 186 196 186 250"/>
+          <path d="M186 96 C186 76 214 76 214 96 C214 112 186 112 186 96Z"/>
+          <path d="M186 250 C170 250 160 236 160 222 C160 206 174 197 188 197 C205 197 216 209 216 223 C216 236 205 245 192 245"/>
+          <path d="M186 146 C164 146 154 130 154 116 C154 106 162 99 171 101"/>
+        </g>
+        <!-- rose -->
+        <g transform="translate(120 296)">
+          <circle r="40" fill="url(#r5)"/>
+          <g fill="none" stroke="#4f161d" stroke-width="2" opacity=".85">
+            <path d="M-31 -7 C-31 -31 31 -31 31 -7 C31 14 -31 14 -31 -7"/>
+            <path d="M-22 -3 C-22 -19 22 -19 22 -3 C22 12 -22 12 -22 -3"/>
+            <path d="M-12 1 C-12 -9 12 -9 12 1 C12 9 -12 9 -12 1"/>
+            <path d="M-5 0 C-5 -4 5 -4 5 0"/>
+          </g>
+          <g fill="#6f8f52">
+            <path d="M-6 36 C-22 44 -36 46 -46 58 C-32 60 -14 52 -6 44Z"/>
+            <path d="M8 36 C24 42 38 46 48 56 C34 60 16 54 8 44Z"/>
+          </g>
+        </g>
+        <!-- sprigs -->
+        <g class="ink d2" fill="none" stroke="url(#g5)" stroke-width="2">
+          <path d="M70 340 C92 316 104 288 104 260"/>
+          <path d="M250 330 C228 306 216 280 216 254"/>
+        </g>
+        <g fill="#7ea86f" opacity=".9">
+          <ellipse cx="86" cy="322" rx="10" ry="5" transform="rotate(-38 86 322)"/>
+          <ellipse cx="96" cy="300" rx="10" ry="5" transform="rotate(-54 96 300)"/>
+          <ellipse cx="102" cy="278" rx="9" ry="4.4" transform="rotate(-70 102 278)"/>
+          <ellipse cx="234" cy="312" rx="10" ry="5" transform="rotate(38 234 312)"/>
+          <ellipse cx="224" cy="290" rx="10" ry="5" transform="rotate(54 224 290)"/>
+          <ellipse cx="218" cy="268" rx="9" ry="4.4" transform="rotate(70 218 268)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap divider" aria-hidden="true">
+    <svg viewBox="0 0 420 26"><path d="M0 13H150" stroke="currentColor" stroke-width="1.2"/><path d="M270 13H420" stroke="currentColor" stroke-width="1.2"/><path d="M166 13c10-12 18 12 28 0s18 12 28 0" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="160" cy="13" r="2.6" fill="currentColor"/><circle cx="260" cy="13" r="2.6" fill="currentColor"/></svg>
+  </div>
+
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="sec-h rise">
+        <p class="caps" data-en="The playbill" data-es="El programa">The playbill</p>
+        <h2><span data-en="Ten numbers," data-es="Diez números,">Ten numbers,</span> <em data-en="all performed" data-es="todos en escena">all performed</em></h2>
+        <p><span data-en="Every capability below ships in 3.0. The future has its own act, further down the bill." data-es="Cada capacidad de abajo está en la 3.0. El futuro tiene su propio acto, más abajo en el programa.">Every capability below ships in 3.0. The future has its own act, further down the bill.</span></p>
+      </div>
+      <div class="bill">
+        <div class="act rise"><span class="n">01</span><div><h3 data-en="Library, read by itself" data-es="Biblioteca, leída sola">Library, read by itself</h3><p data-en="Folder walk, tag parsing, album covers, artist rail; the track table sorts on any column." data-es="Recorrido de carpetas, lectura de tags, portadas, riel de artistas; la tabla ordena por cualquier columna.">Folder walk, tag parsing, album covers, artist rail; the track table sorts on any column.</p><span class="tag" data-en="local scan" data-es="escaneo local">local scan</span></div></div>
+        <div class="act rise"><span class="n">02</span><div><h3 data-en="Your device, exclusive" data-es="Tu dispositivo, exclusivo">Your device, exclusive</h3><p data-en="Exclusive mode via libasound, explicit device selection, multichannel downmix." data-es="Modo exclusivo vía libasound, selección explícita de dispositivo, downmix multicanal.">Exclusive mode via libasound, explicit device selection, multichannel downmix.</p><span class="tag">ALSA</span></div></div>
+        <div class="act rise"><span class="n">03</span><div><h3 data-en="Stars that search" data-es="Estrellas que buscan">Stars that search</h3><p data-en="The rating decides what plays next, not just what looks pretty in the list." data-es="El puntaje decide qué suena después, no sólo qué se ve lindo en la lista.">The rating decides what plays next, not just what looks pretty in the list.</p><span class="tag">★ selection</span></div></div>
+        <div class="act rise"><span class="n">04</span><div><h3 data-en="Smart playlists" data-es="Playlists inteligentes">Smart playlists</h3><p data-en="Playlists, smart playlists, play history and skip counters with a real memory." data-es="Playlists, playlists inteligentes, historial y contadores de skip con memoria real.">Playlists, smart playlists, play history and skip counters with a real memory.</p><span class="tag" data-en="history" data-es="historial">history</span></div></div>
+        <div class="act rise"><span class="n">05</span><div><h3 data-en="Tags in place" data-es="Tags en el lugar">Tags in place</h3><p data-en="Cover, custom tags and sort order; replace or remove a cover, then organize the files." data-es="Portada, tags propios y orden; reemplazás o quitás portada y ordenás los archivos.">Cover, custom tags and sort order; replace or remove a cover, then organize the files.</p><span class="tag" data-en="editor" data-es="editor">editor</span></div></div>
+        <div class="act rise"><span class="n">06</span><div><h3 data-en="Send To" data-es="Enviar a">Send To</h3><p data-en="Convert a copy for another device or sync it, from the row menu." data-es="Convertís una copia para otro dispositivo o la sincronizás, desde el menú de la fila.">Convert a copy for another device or sync it, from the row menu.</p><span class="tag" data-en="convert · sync" data-es="convertir · sincronizar">convert · sync</span></div></div>
+        <div class="act rise"><span class="n">07</span><div><h3 data-en="The envelope, drawn" data-es="La envolvente, dibujada">The envelope, drawn</h3><p data-en="Waveform in the transport bar; shuffle, bookmarks and Ctrl+P on the keyboard." data-es="Forma de onda en la barra de transporte; shuffle, marcadores y Ctrl+P en el teclado.">Waveform in the transport bar; shuffle, bookmarks and Ctrl+P on the keyboard.</p><span class="tag" data-en="waveform" data-es="forma de onda">waveform</span></div></div>
+        <div class="act rise"><span class="n">08</span><div><h3 data-en="Decks and fader" data-es="Bandejas y fader">Decks and fader</h3><p data-en="A DJ view with two decks, a crossfader and Auto-DJ rules; equalizer and crossfade." data-es="Vista DJ con dos bandejas, crossfader y reglas de Auto-DJ; ecualizador y crossfade.">A DJ view with two decks, a crossfader and Auto-DJ rules; equalizer and crossfade.</p><span class="tag">DJ</span></div></div>
+        <div class="act rise"><span class="n">09</span><div><h3 data-en="Beyond the album" data-es="Más allá del disco">Beyond the album</h3><p data-en="Podcasts, radio, Deezer and SoundCloud previews; Navidrome/OpenSubsonic as extension." data-es="Podcasts, radio, previews de Deezer y SoundCloud; Navidrome/OpenSubsonic como extensión.">Podcasts, radio, Deezer and SoundCloud previews; Navidrome/OpenSubsonic as extension.</p><span class="tag" data-en="server optional" data-es="servidor opcional">server optional</span></div></div>
+        <div class="act rise"><span class="n">10</span><div><h3 data-en="Eighteen costumes" data-es="Dieciocho vestuarios">Eighteen costumes</h3><p data-en="Night by default; Tokyo Night, Gruvbox, Nord, Kanagawa, C64, Famicom, Neo Geo, Forest." data-es="Night por defecto; Tokyo Night, Gruvbox, Nord, Kanagawa, C64, Famicom, Neo Geo, Forest.">Night by default; Tokyo Night, Gruvbox, Nord, Kanagawa, C64, Famicom, Neo Geo, Forest.</p><span class="tag" data-en="themes" data-es="temas">themes</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="media">
+    <div class="wrap">
+      <div class="sec-h rise">
+        <p class="caps" data-en="Windows" data-es="Ventanas">Windows</p>
+        <h2><span data-en="Lit from inside" data-es="Iluminadas desde adentro">Lit from inside</span></h2>
+        <p><span data-en="A recording and two stills are being taken from a live session. The window shapes are already cut." data-es="Una grabación y dos capturas se están tomando de una sesión real. Las ventanas ya están cortadas.">A recording and two stills are being taken from a live session. The window shapes are already cut.</span></p>
+      </div>
+      <div class="arches">
+        <div class="win rise"><span class="st" data-en="Recording" data-es="Grabando">Recording</span><div><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg><b data-en="Screen recording" data-es="Grabación">Screen recording</b><span data-en="library → editor → transport" data-es="biblioteca → editor → transporte">library → editor → transport</span></div></div>
+        <div class="win rise"><span class="st" data-en="Pending" data-es="Pendiente">Pending</span><div><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9h18M7 13h6"/></svg><b data-en="Library table" data-es="Tabla de biblioteca">Library table</b><span data-en="screenshot" data-es="captura">screenshot</span></div></div>
+        <div class="win rise"><span class="st" data-en="Pending" data-es="Pendiente">Pending</span><div><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg><b data-en="Tag editor" data-es="Editor de tags">Tag editor</b><span data-en="screenshot" data-es="captura">screenshot</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-h rise">
+        <p class="caps" data-en="Acts" data-es="Actos">Acts</p>
+        <h2><span data-en="Three acts," data-es="Tres actos,">Three acts,</span> <em data-en="no announced dates" data-es="sin fechas anunciadas">no announced dates</em></h2>
+        <p><span data-en="Taken from the changelog, the project's task documents and its roadmap file." data-es="Tomado del changelog, los documentos de tareas del proyecto y su archivo de roadmap.">Taken from the changelog, the project's task documents and its roadmap file.</span></p>
+      </div>
+      <div class="acts">
+        <div class="curtain done rise">
+          <span class="act-l" data-en="Act I · performed" data-es="Acto I · en escena">Act I · performed</span>
+          <h3 data-en="Parity, closed" data-es="Paridad, cerrada">Parity, closed</h3>
+          <ul>
+            <li data-en="Tag editor: cover, tags, sort" data-es="Editor de tags: portada, tags, orden">Tag editor: cover, tags, sort</li>
+            <li data-en="Ratings that select" data-es="Puntajes que seleccionan">Ratings that select</li>
+            <li data-en="Send To: convert or sync" data-es="Enviar a: convertir o sincronizar">Send To: convert or sync</li>
+            <li data-en="Waveform in the transport" data-es="Waveform en el transporte">Waveform in the transport</li>
+            <li data-en="Shuffle, bookmarks, Ctrl+P" data-es="Shuffle, marcadores, Ctrl+P">Shuffle, bookmarks, Ctrl+P</li>
+          </ul>
+          <p class="src">CHANGELOG.md — v3.0.0</p>
+        </div>
+        <div class="curtain rise">
+          <span class="act-l" data-en="Act II · rehearsing" data-es="Acto II · ensayando">Act II · rehearsing</span>
+          <h3 data-en="Living with 3.0" data-es="Vivir con la 3.0">Living with 3.0</h3>
+          <ul>
+            <li data-en="DJ view: decks, fader, pilot" data-es="Vista DJ: bandejas, fader, piloto">DJ view: decks, fader, pilot</li>
+            <li data-en="Crossfade skip, visible queue, album expander" data-es="Crossfade skip, cola visible, expansor de álbum">Crossfade skip, visible queue, album expander</li>
+            <li data-en="Self-hosted Flatpak repository" data-es="Repositorio Flatpak propio">Self-hosted Flatpak repository</li>
+            <li data-en="AppImage that installs itself" data-es="AppImage que se instala solo">AppImage that installs itself</li>
+            <li data-en="Three fixes from daily use" data-es="Tres arreglos del uso diario">Three fixes from daily use</li>
+          </ul>
+          <p class="src">odd/tasks/</p>
+        </div>
+        <div class="curtain rise">
+          <span class="act-l" data-en="Act III · unwritten" data-es="Acto III · sin escribir">Act III · unwritten</span>
+          <h3 data-en="Tracked, not promised" data-es="Anotado, no prometido">Tracked, not promised</h3>
+          <ul>
+            <li data-en="Quick wins" data-es="Victorias rápidas">Quick wins</li>
+            <li data-en="Medium work" data-es="Trabajo medio">Medium work</li>
+            <li data-en="Large audio work" data-es="Trabajo grande de audio">Large audio work</li>
+            <li data-en="Infrastructure and quality" data-es="Infraestructura y calidad">Infrastructure and quality</li>
+          </ul>
+          <p class="src">docs/ROADMAP.md</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="card rise">
+        <div>
+          <p class="caps" data-en="Commission" data-es="Encargo">Commission</p>
+          <h2><span data-en="Something this" data-es="¿Algo así,">Something this</span> <em data-en="handsome," data-es="de tu lado,">handsome,</em> <span data-en="on your desktop?" data-es="en tu escritorio?">on your desktop?</span></h2>
+          <p><span data-en="I build Linux desktop apps end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. Freelance or full time." data-es="Construyo apps de escritorio para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. Freelance o tiempo completo.">I build Linux desktop apps end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. Freelance or full time.</span></p>
+        </div>
+        <div>
+          <div class="ways">
+            <a class="way" href="#contact">
+              <svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>
+              <span><span class="k" data-en="Email" data-es="Correo">Email</span><b data-en="Write to me" data-es="Escribime">Write to me</b></span><span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="way" href="#contact">
+              <svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M12 3v18M3 8l9 5 9-5"/></svg>
+              <span><span class="k" data-en="Code" data-es="Código">Code</span><b data-en="Repositories" data-es="Repositorios">Repositories</b></span><span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="way" href="#contact">
+              <svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+              <span><span class="k" data-en="Chat" data-es="Chat">Chat</span><b data-en="Talk it through" data-es="Charlarlo">Talk it through</b></span><span class="go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="note" data-en="Addresses to be set by the owner before publishing." data-es="Las direcciones las define el dueño antes de publicar.">Addresses to be set by the owner before publishing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span data-en="G-Music — part of the G suite" data-es="G-Music — parte de la suite G">G-Music — part of the G suite</span>
+    <span data-en="Linux only, on purpose" data-es="Sólo Linux, a propósito">Linux only, on purpose</span>
+    <span>Angular · Tailwind · Tauri 2</span>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var root = document.documentElement;
+  var tb = document.getElementById('theme');
+  function setTheme(m) {
+    root.setAttribute('data-theme', m);
+    tb.setAttribute('aria-pressed', m === 'light' ? 'true' : 'false');
+    try { localStorage.setItem('gm5-theme', m); } catch (e) {}
+  }
+  try { var st = localStorage.getItem('gm5-theme'); if (st) setTheme(st); } catch (e) {}
+  tb.addEventListener('click', function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+
+  var lb = document.getElementById('lang');
+  function setLang(l) {
+    root.lang = l === 'es' ? 'es' : 'en';
+    lb.setAttribute('aria-pressed', l === 'es' ? 'true' : 'false');
+    document.querySelectorAll('[data-en][data-es]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + (l === 'es' ? 'es' : 'en'));
+    });
+    try { localStorage.setItem('gm5-lang', l); } catch (e) {}
+  }
+  try { var sl = localStorage.getItem('gm5-lang'); if (sl) setLang(sl); } catch (e) {}
+  lb.addEventListener('click', function () { setLang(root.lang === 'es' ? 'en' : 'es'); });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.rise');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: .1, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  }
+</script>
+</body>
+</html>

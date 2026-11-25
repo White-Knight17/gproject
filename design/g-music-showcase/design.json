@@ -1,0 +1,49 @@
+{
+  "title": "G-Music showcase",
+  "brief": "Showcase page for G-Music, a native Linux music player: what it does, real capabilities, roadmap, media slots and contact channels for hiring the developer. Brand is G·Project (G Desktop is a future project and must not appear). Dark default with a light theme, bilingual EN/ES copy, explicitly not minimalist. The shipping direction is 06, a hybrid anchored in the art-nouveau playbill with the engraved-plate craft and the numbered capability ladder.",
+  "feature": "odd/tasks/g-music-showcase.md",
+  "artboards": [
+    {
+      "file": "01-platter-stage.html",
+      "title": "Platter stage (neon + glass)",
+      "tradeoff": "Product-first: an illustrated console carries the hero, so the interface sells itself before the copy; costs vertical space on small screens.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-signal-ladder.html",
+      "title": "Signal ladder (neon + glass)",
+      "tradeoff": "Information-first: a spec sheet plus a numbered capability ladder make technical depth scannable; less emotional pull than a mockup hero.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-cinema-stage.html",
+      "title": "Cinema stage (neon + glass)",
+      "tradeoff": "Atmosphere-first: full-bleed neon stage with a floating device frame; strongest first impression, heaviest visual load and the risk of glow fatigue.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-engraved-plate.html",
+      "title": "Engraved plate (botanical, from the logo)",
+      "tradeoff": "Identity-first: aged paper, gold rules, serif type and the G-with-clef emblem make the brand unmistakable; reads more boutique than software launch, and the ornament costs scanning speed.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "05-nouveau-playbill.html",
+      "title": "Nouveau playbill (art nouveau, from the logo)",
+      "tradeoff": "Playful-first: a theatre playbill framing (numbers, windows, acts) with celadon/gold/rose and a drawn-in emblem; warm and memorable, but the theatre metaphor is opinionated and the arches use more vertical space.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "06-hybrid-project.html",
+      "title": "Hybrid · G·Project (chosen direction)",
+      "tradeoff": "Chosen: 05's playbill structure with 04's engraved paper and gold rules and 02's sourced capability ladder. Strongest identity and the most trustworthy claims, at the cost of heavier ornament and a serif-only voice.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
