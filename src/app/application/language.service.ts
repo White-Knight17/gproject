@@ -1,0 +1,95 @@
+import { Injectable, computed, signal } from '@angular/core';
+import type { Signal } from '@angular/core';
+import { isLanguage, otherLanguage, resolveText } from '../domain/language';
+import type {
+  Language,
+  LocalizedText,
+  ResolvedAppSummary,
+  ResolvedCapability,
+  ResolvedContactChannel,
+  ResolvedMediaSlot,
+  ResolvedRoadmapAct,
+  ResolvedSpecRow,
+  ShowcaseCatalog,
+} from '../domain/models';
+import {
+  resolveApps,
+  resolveCapabilities,
+  resolveContactChannels,
+  resolveMediaSlots,
+  resolveRoadmapActs,
+  resolveSpecRows,
+} from '../domain/resolvers';
+import { showcaseCatalog } from '../infrastructure/showcase-catalog';
+import { STORAGE_KEYS, documentRoot, readStoredText, writeStoredText } from './browser';
+
+/**
+ * Owns the active language and resolves the catalog through it.
+ *
+ * `t()` reads the language signal, so a template that calls it re-renders on a
+ * switch. The resolved lists are computed for the same reason and are what the
+ * section components iterate over.
+ */
+@Injectable({ providedIn: 'root' })
+export class LanguageService {
+  private readonly current = signal<Language>(
+    readStoredText(STORAGE_KEYS.language, isLanguage) ?? 'en',
+  );
+
+  readonly language: Signal<Language> = this.current.asReadonly();
+
+  readonly isSpanish: Signal<boolean> = computed(() => this.current() === 'es');
+
+  readonly catalog: ShowcaseCatalog = showcaseCatalog;
+
+  readonly capabilities: Signal<readonly ResolvedCapability[]> = computed(() =>
+    resolveCapabilities(this.catalog.capabilities, this.current()),
+  );
+
+  readonly specRows: Signal<readonly ResolvedSpecRow[]> = computed(() =>
+    resolveSpecRows(this.catalog.specRows, this.current()),
+  );
+
+  readonly roadmapActs: Signal<readonly ResolvedRoadmapAct[]> = computed(() =>
+    resolveRoadmapActs(this.catalog.roadmapActs, this.current()),
+  );
+
+  readonly mediaSlots: Signal<readonly ResolvedMediaSlot[]> = computed(() =>
+    resolveMediaSlots(this.catalog.mediaSlots, this.current()),
+  );
+
+  readonly contactChannels: Signal<readonly ResolvedContactChannel[]> = computed(() =>
+    resolveContactChannels(this.catalog.contactChannels, this.current()),
+  );
+
+  readonly apps: Signal<readonly ResolvedAppSummary[]> = computed(() =>
+    resolveApps(this.catalog.apps, this.current()),
+  );
+
+  constructor() {
+    this.paint(this.current());
+  }
+
+  setLanguage(language: Language): void {
+    this.current.set(language);
+    writeStoredText(STORAGE_KEYS.language, language);
+    this.paint(language);
+  }
+
+  toggle(): void {
+    this.setLanguage(otherLanguage(this.current()));
+  }
+
+  /** Resolves one piece of copy in the active language. */
+  t(text: LocalizedText): string {
+    return resolveText(text, this.current());
+  }
+
+  private paint(language: Language): void {
+    const root = documentRoot();
+
+    if (root !== null) {
+      root.lang = language;
+    }
+  }
+}

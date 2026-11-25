@@ -1,3 +1,144 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* ==========================================================================
+   1. Design tokens — artboard 06 (`design/g-music-showcase/06-hybrid-project.html`)
+   Palette: deep ink-teal ground, gold rules, celadon light, oxblood rose.
+   Dark is the default and lives on `:root`; light overrides the same names.
+   ========================================================================== */
+
+:root {
+  --ink: #0b1214;
+  --ink-2: #0f191b;
+  --panel: #131f22;
+  --line: #24403f;
+  --line-2: #34595a;
+  --text: #ece3d1;
+  --dim: #b2c2bb;
+  --muted: #93a8a2;
+  --gold: #d4af6a;
+  --gold-2: #efd39b;
+  --celadon: #7ec8b8;
+  --celadon-2: #a6ded0;
+  --rose: #c0525c;
+  --rose-2: #df828b;
+  --on-gold: #14100a;
+  --focus: #a6ded0;
+  --grain: 0.45;
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --r-card: 4px;
+  --r-pill: 99px;
+
+  --motion-fast: 160ms;
+  --motion-slow: 700ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+[data-theme='light'] {
+  --ink: #f3ead8;
+  --ink-2: #efe3cd;
+  --panel: #fbf5e8;
+  --line: #d9caac;
+  --line-2: #b9a684;
+  --text: #1b2b2a;
+  --dim: #445c57;
+  --muted: #556963;
+  --gold: #7a5a1c;
+  --gold-2: #6f5318;
+  --celadon: #176f63;
+  --celadon-2: #12564d;
+  --rose: #8e2b34;
+  --rose-2: #7c242c;
+  --on-gold: #fdf7e8;
+  --focus: #176f63;
+  --grain: 0.3;
+}
+
+/* ==========================================================================
+   2. Utility mapping — components use `bg-ink`, `text-gold`, `font-serif`,
+   `rounded-card` instead of repeating `var(--…)`. `inline` keeps the utilities
+   pointing at the overridable variables above, so both themes follow along.
+   ========================================================================== */
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-text: var(--text);
+  --color-dim: var(--dim);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-celadon: var(--celadon);
+  --color-celadon-2: var(--celadon-2);
+  --color-rose: var(--rose);
+  --color-rose-2: var(--rose-2);
+  --color-on-gold: var(--on-gold);
+  --color-focus: var(--focus);
+
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+
+  --radius-card: var(--r-card);
+  --radius-pill: var(--r-pill);
+
+  --ease-house: var(--motion-ease);
+}
+
+/* ==========================================================================
+   3. Base layer — no component styles here.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--ink);
+    color: var(--text);
+    font-family: var(--serif);
+    line-height: 1.64;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

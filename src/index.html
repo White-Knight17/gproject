@@ -1,11 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>GProject</title>
+  <title>G·Project</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!--
+    Pre-paint: apply the persisted theme and language before the first frame so the
+    page never flashes the wrong theme. The keys are the contract with
+    `src/app/application/browser.ts` (STORAGE_KEYS); unknown values keep the
+    document defaults (dark theme, English).
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('gproject.theme');
+        if (theme === 'light' || theme === 'dark') {
+          root.setAttribute('data-theme', theme);
+        }
+        var language = localStorage.getItem('gproject.lang');
+        if (language === 'en' || language === 'es') {
+          root.lang = language;
+        }
+      } catch (error) {
+        /* Storage blocked or unavailable: keep the dark default and English. */
+      }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
