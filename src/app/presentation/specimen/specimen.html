@@ -1,0 +1,22 @@
+<aside id="specimen" class="specimen" aria-labelledby="specimen-heading" appReveal>
+  <div class="spec-head">
+    <h2 id="specimen-heading" class="spec-title">{{ t(copy.heading) }}</h2>
+    <span class="spec-badge">{{ neutral.specimenBadge }}</span>
+  </div>
+
+  <dl class="spec-grid">
+    @for (row of rows(); track row.label) {
+      <div class="spec">
+        <dt>{{ row.label }}</dt>
+        <dd>
+          {{ row.value }}
+          @if (row.note) {
+            <small>{{ row.note }}</small>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+
+  <p class="spec-foot">{{ neutral.specimenFoot }}</p>
+</aside>

@@ -1,0 +1,28 @@
+<header class="top">
+  <div class="mx-auto w-full max-w-[1160px] px-5 top-in">
+    <nav class="nav" [attr.aria-label]="t(strings.nav.label)">
+      <a class="nav-link font-sans text-[0.72rem] uppercase tracking-[0.14em] no-underline text-dim hover:text-gold-2" href="#programme">{{ t(strings.nav.programme) }}</a>
+      <a class="nav-link font-sans text-[0.72rem] uppercase tracking-[0.14em] no-underline text-dim hover:text-gold-2" href="#windows">{{ t(strings.nav.windows) }}</a>
+      <a class="nav-link font-sans text-[0.72rem] uppercase tracking-[0.14em] no-underline text-dim hover:text-gold-2" href="#acts">{{ t(strings.nav.acts) }}</a>
+      <a class="nav-link font-sans text-[0.72rem] uppercase tracking-[0.14em] no-underline text-dim hover:text-gold-2" href="#contact">{{ t(strings.nav.commission) }}</a>
+    </nav>
+
+    <a class="brand no-underline text-text" href="#main">
+      <svg class="brand-mark" viewBox="0 0 30 34" aria-hidden="true" focusable="false">
+        <path d="M4 32 V18 C4 8 10 2 15 2 C20 2 26 8 26 18 V32" fill="none" stroke="currentColor" stroke-width="1.3" />
+        <path d="M9.5 26 C6 21 7 14 11 10.5 C14.6 7.2 19.6 8.8 21 12 C22 14.4 20.6 16.4 18.4 16.2 C16.6 16 15.7 14.4 16.3 12.8" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+      <span class="brand-name">{{ wordmark().lead }}@if (wordmark().dot) {<i class="brand-dot">{{ wordmark().dot }}</i>}{{ wordmark().tail }}</span>
+    </a>
+
+    <div class="tools">
+      <button class="tgl" type="button" [attr.aria-pressed]="language.isSpanish()" (click)="language.toggle()">
+        <span class="sr-only">{{ t(strings.tools.language) }}</span>
+        <span aria-hidden="true">{{ neutral.languageToggle }}</span>
+      </button>
+      <button class="tgl" type="button" [attr.aria-pressed]="theme.isLight()" (click)="theme.toggle()">
+        {{ t(strings.tools.theme) }}
+      </button>
+    </div>
+  </div>
+</header>

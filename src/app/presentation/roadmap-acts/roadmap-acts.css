@@ -1,0 +1,155 @@
+:host {
+  display: block;
+}
+
+section {
+  position: relative;
+  padding: clamp(2.4rem, 5.5vw, 4.2rem) 0;
+  scroll-margin-top: 4.5rem;
+}
+
+.sec-h {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sec-kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sec-title {
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  font-weight: 400;
+  margin: 0.35rem 0 0.55rem;
+  letter-spacing: -0.01em;
+}
+
+.sec-title em {
+  font-style: italic;
+  color: var(--rose-2);
+}
+
+.sec-intro {
+  margin: 0 auto;
+  max-width: 58ch;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+.acts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.curtain {
+  position: relative;
+  border: 1px solid var(--line);
+  padding: 1.5rem 1.25rem 1.15rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--panel) 92%, transparent),
+    color-mix(in srgb, var(--ink-2) 96%, transparent)
+  );
+}
+
+.curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  opacity: 0.5;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 7px, transparent 7px 14px);
+}
+
+.curtain::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.act-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.curtain h3 {
+  margin: 0.35rem 0 0.75rem;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.curtain ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curtain li {
+  position: relative;
+  padding: 0.32rem 0 0.32rem 1.2rem;
+  border-bottom: 1px dotted var(--line);
+  font-size: 0.86rem;
+  color: var(--dim);
+}
+
+.curtain li:last-child {
+  border-bottom: 0;
+}
+
+.curtain li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  font-size: 0.62rem;
+  color: var(--rose-2);
+}
+
+.curtain .src {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.curtain[data-state='shipped'] .act-label {
+  color: var(--gold);
+}
+
+.curtain[data-state='shipped'] li {
+  color: var(--text);
+}
+
+.curtain[data-state='shipped'] li::before {
+  content: '❦';
+  color: var(--gold);
+}
+
+.curtain[data-state='in-progress'] .act-label {
+  color: var(--celadon);
+}
+
+.curtain[data-state='in-progress'] li::before {
+  content: '❧';
+  color: var(--celadon);
+}
+
+@media (max-width: 900px) {
+  .acts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

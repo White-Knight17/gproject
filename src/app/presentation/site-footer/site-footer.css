@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0 2.1rem;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem 1.2rem;
+  flex-wrap: wrap;
+}
+
+.fbrand {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.fbrand-dot {
+  font-style: normal;
+  color: var(--celadon);
+}
+
+.foot span {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

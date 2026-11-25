@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.draw {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.ink {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.6;
+}
+
+.d2 {
+  stroke-width: 1.1;
+  opacity: 0.85;
+}
+
+.d3 {
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+
+.em-cel {
+  stroke: var(--celadon);
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.em-g {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 5.2;
+}
+
+.glass {
+  fill: color-mix(in srgb, var(--celadon) 9%, transparent);
+}
+
+.lancet {
+  fill: color-mix(in srgb, var(--celadon) 13%, transparent);
+  stroke: color-mix(in srgb, var(--gold) 48%, transparent);
+  stroke-width: 0.9;
+}
+
+.lancet.alt {
+  fill: color-mix(in srgb, var(--rose) 10%, transparent);
+}
+
+.lead {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gold) 62%, transparent);
+  stroke-width: 1.1;
+}
+
+.rose-fill {
+  fill: var(--rose);
+}
+
+.rose-ink {
+  fill: none;
+  stroke: color-mix(in srgb, var(--rose) 45%, var(--ink));
+}
+
+.leaf {
+  fill: var(--celadon);
+  opacity: 0.5;
+}
+
+.draw .ink {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: emblem-draw 2.6s ease forwards;
+}
+
+.draw .d2 {
+  animation-delay: 0.3s;
+}
+
+.draw .d3 {
+  animation-delay: 0.6s;
+}
+
+.draw .pane {
+  opacity: 0;
+  animation: emblem-settle 1.8s ease 0.15s forwards;
+}
+
+.draw .appear {
+  opacity: 0;
+  animation: emblem-settle 1.5s ease 0.9s forwards;
+}
+
+@keyframes emblem-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes emblem-settle {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw .ink {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .draw .pane,
+  .draw .appear {
+    animation: none;
+    opacity: 1;
+  }
+}

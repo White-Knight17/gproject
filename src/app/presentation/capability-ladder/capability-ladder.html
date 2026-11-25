@@ -1,0 +1,28 @@
+<section id="programme" aria-labelledby="programme-heading">
+  <div class="mx-auto w-full max-w-[1160px] px-5">
+    <div class="sec-h" appReveal>
+      <p class="sec-kicker">{{ t(copy.kicker) }}</p>
+      <h2 id="programme-heading" class="sec-title">
+        <span>{{ t(copy.title) }}</span>
+        <em>{{ t(copy.titleEmphasis) }}</em>
+      </h2>
+      <p class="sec-intro">{{ t(copy.intro) }}</p>
+    </div>
+
+    <div class="ladder">
+      @for (capability of capabilities(); track capability.id; let index = $index) {
+        <article class="rung" appReveal [appRevealDelay]="index * 40">
+          <span class="n" aria-hidden="true">{{ actNumber(capability.act) }}</span>
+          <div>
+            <div class="rh">
+              <h3>{{ capability.title }}</h3>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="src">{{ capability.source }}</span>
+            </div>
+            <p class="rung-body">{{ capability.body }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

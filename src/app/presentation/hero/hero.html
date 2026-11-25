@@ -1,0 +1,29 @@
+<div class="hero-in">
+  <div class="hero-copy" appReveal>
+    <p class="kicker">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="caps">{{ t(copy.kicker) }}</span>
+    </p>
+
+    <h1 class="hero-title">
+      <span>{{ t(copy.title) }}</span>
+      <em>{{ t(copy.titleEmphasis) }}</em>
+    </h1>
+
+    <p class="lede">{{ t(copy.lede) }}</p>
+
+    <div class="row">
+      <a class="btn btn-primary" href="#contact">
+        {{ t(copy.primaryAction) }}
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a class="btn btn-secondary" href="#programme">{{ t(copy.secondaryAction) }}</a>
+    </div>
+
+    <p class="meta">{{ neutral.heroMeta }}</p>
+  </div>
+
+  <div class="hero-art">
+    <app-hero-emblem [label]="t(copy.emblemAlt)" />
+  </div>
+</div>

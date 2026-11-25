@@ -1,0 +1,40 @@
+<section aria-labelledby="house-heading">
+  <div class="mx-auto w-full max-w-[1160px] px-5 house-grid">
+    <div appReveal>
+      <p class="sec-kicker">{{ t(copy.kicker) }}</p>
+      <h2 id="house-heading" class="sec-title">
+        <span>{{ t(copy.title) }}</span>
+        <em>{{ t(copy.titleEmphasis) }}</em>
+      </h2>
+      <p class="sec-intro">{{ t(copy.intro) }}</p>
+    </div>
+
+    <dl class="ledger" appReveal [appRevealDelay]="120">
+      @for (app of apps(); track app.id) {
+        <div class="lrow">
+          <dt><a [href]="app.href">{{ app.name }}</a></dt>
+          <dd>
+            <b>{{ app.status }}</b>
+            <span>{{ app.tagline }}</span>
+          </dd>
+        </div>
+      }
+
+      <div class="lrow">
+        <dt>{{ t(copy.nextLabel) }}</dt>
+        <dd>
+          <b>{{ t(copy.nextTitle) }}</b>
+          <span>{{ t(copy.nextNote) }}</span>
+        </dd>
+      </div>
+
+      <div class="lrow">
+        <dt>{{ t(copy.everyProgramLabel) }}</dt>
+        <dd>
+          <b>{{ t(copy.everyProgramTitle) }}</b>
+          <span>{{ t(copy.everyProgramNote) }}</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>

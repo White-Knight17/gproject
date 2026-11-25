@@ -1,0 +1,31 @@
+/*
+ * Hidden state of `[appReveal]`, shared by every revealed block.
+ *
+ * `.reveal` is added by the directive only after it has confirmed that motion
+ * is welcome and an IntersectionObserver exists, so markup without JavaScript,
+ * without the observer, or under `prefers-reduced-motion` never hides.
+ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-slow) var(--motion-ease) var(--reveal-delay, 0ms),
+    transform var(--motion-slow) var(--motion-ease) var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal.reveal-visible {
+    transition: none;
+  }
+}

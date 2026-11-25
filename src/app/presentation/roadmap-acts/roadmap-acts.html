@@ -1,0 +1,27 @@
+<section id="acts" aria-labelledby="acts-heading">
+  <div class="mx-auto w-full max-w-[1160px] px-5">
+    <div class="sec-h" appReveal>
+      <p class="sec-kicker">{{ t(copy.kicker) }}</p>
+      <h2 id="acts-heading" class="sec-title">
+        <span>{{ t(copy.title) }}</span>
+        <em>{{ t(copy.titleEmphasis) }}</em>
+      </h2>
+      <p class="sec-intro">{{ t(copy.intro) }}</p>
+    </div>
+
+    <div class="acts-grid">
+      @for (act of acts(); track act.id; let index = $index) {
+        <article class="curtain" [attr.data-state]="act.state" appReveal [appRevealDelay]="index * 70">
+          <span class="act-label">{{ act.label }}</span>
+          <h3>{{ act.title }}</h3>
+          <ul>
+            @for (item of act.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <span class="src">{{ act.source }}</span>
+        </article>
+      }
+    </div>
+  </div>
+</section>
