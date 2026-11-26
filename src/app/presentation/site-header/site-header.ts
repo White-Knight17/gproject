@@ -19,4 +19,20 @@ export class SiteHeader {
   protected readonly wordmark = computed(() => splitWordmark(this.neutral.brandName));
 
   protected readonly t = (text: LocalizedText): string => this.language.t(text);
+
+  /**
+   * Starts the theme change from the pointer, or from the button's own centre when
+   * the toggle is activated by keyboard and `clientX`/`clientY` are zero.
+   */
+  protected onThemeToggle(event: MouseEvent): void {
+    const target = event.currentTarget as HTMLElement | null;
+    const rect = target?.getBoundingClientRect();
+    const fallbackX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const fallbackY = rect ? rect.top + rect.height / 2 : 0;
+
+    this.theme.toggle({
+      x: event.clientX || fallbackX,
+      y: event.clientY || fallbackY,
+    });
+  }
 }

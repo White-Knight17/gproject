@@ -112,3 +112,13 @@ and renders per-letter ink reveal today. Verification: `ng build` exit 0 (lazy c
 `app-detail` 37.96 kB, `portfolio-home` 22.98 kB), `ng test` 18 files / 138 tests green,
 `tsc --noEmit` clean for app and spec. Outstanding: the SVG stroke signature (needs the
 real name), the owner's photo, and the funding links.
+
+**L5** — Theme change animation. Toggling the theme now paints through the View Transitions API:
+`ThemeService.stageReveal()` publishes `--theme-reveal-x/y/radius` on the document element before the
+snapshot, and `::view-transition-new(root)` is clipped to a circle that grows from the toggle to the
+farthest viewport corner (radius measured, not guessed). The old snapshot stays still underneath, so
+there is no cross-fade. The header passes the pointer position; keyboard activation falls back to the
+button's centre. Reduced motion and platforms without the API commit the theme instantly, and repeated
+requests for the active theme are ignored. Evidence: `ng test` 18 files / 143 tests green (4 new cases:
+the transition runs, the circle is staged, reduced motion skips it, a same-theme request is a no-op),
+`ng build` exit 0, and the compiled stylesheet contains `theme-reveal` / `view-transition-new`.

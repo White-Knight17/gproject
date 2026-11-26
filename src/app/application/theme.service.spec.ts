@@ -94,4 +94,92 @@ describe('ThemeService', () => {
     expect(() => service.toggle()).not.toThrow();
     expect(service.theme()).toBe('light');
   });
+
+  describe('reveal circle', () => {
+    let staged: ReturnType<typeof vi.fn> | undefined;
+
+    function stubViewTransition(): ReturnType<typeof vi.fn> {
+      const spy = vi.fn((update: () => void) => {
+        update();
+        return {};
+      });
+      Object.defineProperty(document, 'startViewTransition', {
+        configurable: true,
+        writable: true,
+        value: spy,
+      });
+      staged = spy;
+      return spy;
+    }
+
+    afterEach(() => {
+      if (staged !== undefined) {
+        delete (document as { startViewTransition?: unknown }).startViewTransition;
+        staged = undefined;
+      }
+      for (const property of ['--theme-reveal-x', '--theme-reveal-y', '--theme-reveal-radius']) {
+        document.documentElement.style.removeProperty(property);
+      }
+    });
+
+    it('plays the change through the view transition when the platform offers it', () => {
+      const spy = stubViewTransition();
+      const service = new ThemeService();
+
+      service.toggle({ x: 120, y: 40 });
+
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(service.theme()).toBe('light');
+      expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    });
+
+    it('stages the circle centre and a radius that reaches the farthest corner', () => {
+      stubViewTransition();
+      const service = new ThemeService();
+
+      service.toggle({ x: 120, y: 40 });
+
+      const style = document.documentElement.style;
+      expect(style.getPropertyValue('--theme-reveal-x')).toBe('120px');
+      expect(style.getPropertyValue('--theme-reveal-y')).toBe('40px');
+
+      const radius = Number.parseFloat(style.getPropertyValue('--theme-reveal-radius'));
+      expect(radius).toBeGreaterThanOrEqual(
+        Math.max(window.innerWidth - 120, window.innerHeight - 40),
+      );
+    });
+
+    it('switches instantly when motion is reduced, without a view transition', () => {
+      const spy = stubViewTransition();
+      // jsdom does not ship matchMedia, so it is defined and removed around the case
+      // instead of spied on; the service tolerates its absence.
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: () => ({ matches: true }) as MediaQueryList,
+      });
+
+      try {
+        const service = new ThemeService();
+
+        service.toggle({ x: 10, y: 10 });
+
+        expect(spy).not.toHaveBeenCalled();
+        expect(service.theme()).toBe('light');
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+      } finally {
+        delete (window as { matchMedia?: unknown }).matchMedia;
+      }
+    });
+
+    it('does nothing when the requested theme is already active', () => {
+      const spy = stubViewTransition();
+      const service = new ThemeService();
+
+      service.setTheme('dark');
+
+      expect(spy).not.toHaveBeenCalled();
+      expect(service.theme()).toBe('dark');
+    });
+  });
 });

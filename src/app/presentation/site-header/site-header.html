@@ -13,7 +13,12 @@
         <span class="sr-only">{{ t(strings.tools.language) }}</span>
         <span aria-hidden="true">{{ neutral.languageToggle }}</span>
       </button>
-      <button class="tgl" type="button" [attr.aria-pressed]="theme.isLight()" (click)="theme.toggle()">
+      <button
+        class="tgl"
+        type="button"
+        [attr.aria-pressed]="theme.isLight()"
+        (click)="onThemeToggle($event)"
+      >
         {{ t(strings.tools.theme) }}
       </button>
     </div>

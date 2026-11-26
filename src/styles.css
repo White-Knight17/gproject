@@ -142,3 +142,39 @@
     }
   }
 }
+
+/* ==========================================================================
+   Theme change: a circle of the new theme opens from the toggle button.
+   `ThemeService.stageReveal()` publishes the centre and the radius before the
+   snapshot; the new document is clipped to that circle while the old one stays
+   still underneath. Unlayered on purpose: view-transition pseudo-elements must
+   win over the layered base styles.
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal var(--motion-slow) var(--motion-ease) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-reveal-x, 50%) var(--theme-reveal-y, 0%));
+  }
+
+  to {
+    clip-path: circle(
+      var(--theme-reveal-radius, 150vmax) at var(--theme-reveal-x, 50%) var(--theme-reveal-y, 0%)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
