@@ -7,7 +7,7 @@ import type { ShowcaseCatalog } from '../domain/models';
  * this string and the hero carries a visible note saying both the name and the
  * portrait are placeholders. Editing this constant is the whole replacement.
  */
-export const OWNER_NAME_PLACEHOLDER = 'Your Name';
+export const OWNER_NAME_PLACEHOLDER = 'Germán A. Giorgio';
 
 /**
  * The single content source of the showcase.
@@ -19,13 +19,13 @@ export const OWNER_NAME_PLACEHOLDER = 'Your Name';
  */
 export const showcaseCatalog: ShowcaseCatalog = {
   neutral: {
-    brandName: 'G·Project',
-    documentTitle: 'G·Project — G-Music',
+    brandName: 'G·Production',
+    documentTitle: 'G·Production — G-Music',
     heroMeta: 'G-Music v3.0.0 · Flatpak · .rpm · .AppImage',
     specimenBadge: 'G-Music · 3.0.0',
     specimenFoot: 'Flatpak org.duckdns.whitegitea.GMusic · runtime org.gnome.Platform 51',
     languageToggle: 'EN / ES',
-    signature: '— G·Project',
+    signature: '— G·Production',
     footerStack: 'Angular · Tailwind · Tauri 2',
   },
 
@@ -47,8 +47,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
     },
     hero: {
       kicker: {
-        en: 'G·Project · a suite of Linux programs',
-        es: 'G·Project · una suite de programas Linux',
+        en: 'G·Production · a suite of Linux programs',
+        es: 'G·Production · una suite de programas Linux',
       },
       title: { en: 'One roof, one playbill,', es: 'Un techo, un programa,' },
       titleEmphasis: {
@@ -56,8 +56,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         es: 'G-Music abre la temporada.',
       },
       lede: {
-        en: 'G·Project is the house. Every Linux program I ship takes this roof and this playbill, starting with G-Music: folder scanning and tags, covers and an artist rail, playback through your own ALSA device, ratings that drive the search, and eighteen themes — Night by default.',
-        es: 'G·Project es la casa. Cada programa Linux que publique entra bajo este techo y este programa, empezando por G-Music: escaneo de carpetas y etiquetas, portadas y riel de artistas, reproducción por tu propio dispositivo ALSA, puntajes que mueven la búsqueda y dieciocho temas — Night por defecto.',
+        en: 'G·Production is the house. Every Linux program I ship takes this roof and this playbill, starting with G-Music: folder scanning and tags, covers and an artist rail, playback through your own ALSA device, ratings that drive the search, and eighteen themes — Night by default.',
+        es: 'G·Production es la casa. Cada programa Linux que publique entra bajo este techo y este programa, empezando por G-Music: escaneo de carpetas y etiquetas, portadas y riel de artistas, reproducción por tu propio dispositivo ALSA, puntajes que mueven la búsqueda y dieciocho temas — Night por defecto.',
       },
       primaryAction: { en: 'Commission a piece', es: 'Encargá una pieza' },
       secondaryAction: { en: "Today's programme", es: 'El programa de hoy' },
@@ -146,27 +146,23 @@ export const showcaseCatalog: ShowcaseCatalog = {
       linux: { en: 'Linux only, on purpose', es: 'Sólo Linux, a propósito' },
     },
     portfolio: {
-      kicker: { en: 'Portfolio · G·Project', es: 'Portafolio · G·Project' },
+      kicker: { en: 'Portfolio · White Knight', es: 'Portafolio · White Knight' },
       role: {
-        en: 'Solo developer · Linux software, built to be installed',
-        es: 'Desarrollador solo · software Linux, hecho para instalarse',
+        en: 'Software developer · Linux software · IA Solutions',
+        es: 'Desarrollador software · Linux · IA Solutions',
       },
       intro: {
-        en: 'I build Linux programs end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. G·Project is the roof they all sit under, and G-Music is the first one out of the door.',
-        es: 'Construyo programas para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. G·Project es el techo bajo el que viven todos, y G-Music es el primero en salir a escena.',
+        en: 'I build Linux programs end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. G·Production is the roof they all sit under, and G-Music is the first one out of the door.',
+        es: 'Construyo programas para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. G·Production es el techo bajo el que viven todos, y G-Music es el primero en salir a escena.',
       },
       suiteStatus: {
         en: 'One program shipping · one in preparation · nothing else announced',
         es: 'Un programa en escena · uno en preparación · nada más anunciado',
       },
-      identityNote: {
-        en: 'The signature and the portrait are placeholders: the owner supplies both before this page publishes.',
-        es: 'La firma y el retrato son marcadores de posición: el dueño entrega ambos antes de publicar esta página.',
-      },
       photoPending: { en: 'Portrait pending', es: 'Retrato pendiente' },
       photoAlt: {
-        en: 'Portrait of the developer — pending',
-        es: 'Retrato del desarrollador — pendiente',
+        en: 'Portrait of the developer',
+        es: 'Retrato del desarrollador',
       },
       statuses: {
         shipping: { en: 'Shipping', es: 'Publicado' },
@@ -194,8 +190,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         title: { en: 'What this is,', es: 'Qué es esto,' },
         titleEmphasis: { en: 'and where it stands.', es: 'y en qué punto está.' },
         intro: {
-          en: 'G·Project is the umbrella for my Linux programs: one roof, one playbill, and one honest page per program. Each page says what the program does today and what it is still missing.',
-          es: 'G·Project es el paraguas de mis programas Linux: un techo, un programa de mano y una página honesta por programa. Cada página dice lo que el programa hace hoy y lo que todavía le falta.',
+          en: 'G·Production is the umbrella for my Linux programs: one roof, one playbill, and one honest page per program. Each page says what the program does today and what it is still missing.',
+          es: 'G·Production es el paraguas de mis programas Linux: un techo, un programa de mano y una página honesta por programa. Cada página dice lo que el programa hace hoy y lo que todavía le falta.',
         },
       },
       aboutNowLabel: { en: 'Right now', es: 'Ahora mismo' },

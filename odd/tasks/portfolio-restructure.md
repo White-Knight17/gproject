@@ -3,7 +3,7 @@
 Grows `g-project` from a single G-Music page into the owner's portfolio: a home screen
 that introduces the person and the suite, an applications index, and one page per
 program. The existing art-nouveau page becomes the G-Music detail page; it is moved, not
-rewritten (S9). Design language stays: art-nouveau playbill, `G·Project` brand, dark
+rewritten (S9). Design language stays: art-nouveau playbill, `G·Production` brand, dark
 default with warm-paper light, EN/ES.
 
 ## Specs

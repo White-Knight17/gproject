@@ -35,11 +35,11 @@ describe('SiteHeader', () => {
     return { fixture, host: fixture.nativeElement as HTMLElement };
   }
 
-  it('carries the G·Project wordmark and links back to the top of the page', () => {
+  it('carries the G·Production wordmark and links back to the top of the page', () => {
     const { host } = render();
     const brand = host.querySelector('.brand');
 
-    expect(brand?.textContent?.trim()).toBe('G·Project');
+    expect(brand?.textContent?.trim()).toBe('G·Production');
     expect(brand?.getAttribute('href')).toBe('#main');
     expect(host.textContent).not.toContain('G Desktop');
   });

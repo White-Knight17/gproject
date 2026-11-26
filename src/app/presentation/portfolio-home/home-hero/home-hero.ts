@@ -24,8 +24,8 @@ export class HomeHero {
   /** PLACEHOLDER: see `OWNER_NAME_PLACEHOLDER` in the infrastructure catalog. */
   protected readonly ownerName = this.language.portfolio.ownerDisplayName;
 
-  /** The portrait lives at `public/owner.jpg`; a missing file keeps the frame pending. */
-  protected readonly photoSrc = 'owner.jpg';
+  /** The portrait lives at `public/portrait.webp`; a missing file keeps the frame pending. */
+  protected readonly photoSrc = 'portrait.webp';
   protected readonly photoMissing = signal(false);
 
   protected readonly t = (text: LocalizedText): string => this.language.t(text);

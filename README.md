@@ -1,6 +1,6 @@
 <div align="center">
 
-# G·Project
+# G·Production
 
 **One roof for software that only runs where it belongs: on Linux.**
 
@@ -33,7 +33,7 @@ no one. This project goes the other way: **Linux-exclusive applications**, built
 the desktop they actually live on — the compositor, the audio stack, the file system
 the user already has.
 
-`G·Project` is the roof over that suite. It is not a framework and not a startup:
+`G·Production` is the roof over that suite. It is not a framework and not a startup:
 it is a front door. One page that presents each application properly — what it does,
 what it really ships today, what is coming, and how to get in touch with the person
 who builds it.
@@ -53,7 +53,7 @@ Three principles hold the whole thing together:
 
 ## The suite
 
-`G·Project` grows by addition, not by rewrite. The first resident is a real,
+`G·Production` grows by addition, not by rewrite. The first resident is a real,
 shipping application; the next ones get the same treatment.
 
 | Application | What it is | Status |
@@ -189,7 +189,7 @@ bun run build        # production bundle into dist/
 - **TypeScript stays on `~6.0.x`.** `@angular/compiler-cli@22.3.0` requires
   `>=6.0 <6.1`; a newer TypeScript makes `ng build` fail before it compiles a line.
 - **bun is the lockfile of record.** Mixing managers is how `node_modules` drifts.
-- **The brand is `G·Project`.** `G Desktop` is reserved for a future application and
+- **The brand is `G·Production`.** `G Desktop` is reserved for a future application and
   must not appear in this site.
 - **Placeholders stay labelled.** Media slots say *pending* until real captures exist;
   contact channels point at an in-page note until real addresses are supplied.

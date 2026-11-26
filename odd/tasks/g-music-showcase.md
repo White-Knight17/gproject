@@ -61,10 +61,10 @@ switchable in place, with the choice persisted; the document language follows th
 Artboards 04, 05 and 06 implement the switch; artboards 01-03 remain English-only and are kept as
 alternatives only.
 
-**S11 — The brand is `G·Project`, never `G Desktop`.**
+**S11 — The brand is `G·Production`, never `G Desktop`.**
 Owner's words: "no pongas g desktop. si no project. porque desktop es un proyecto temprano y va ser
 algo para el futuro". `G Desktop` may exist later as its own app; it must not appear as the site
-brand, wordmark, nav label or footer. The wordmark is `G·Project`, `G-Music` is its first app, and
+brand, wordmark, nav label or footer. The wordmark is `G·Production`, `G-Music` is its first app, and
 future programs are listed as coming to the same suite.
 
 **S12 — Final direction: hybrid, anchored in artboard 05.**
@@ -89,7 +89,7 @@ remain alternatives and are never overwritten.
 | T8 | Contact section with owner-supplied channels | parent | — |
 | T9 | Accessibility, responsive, reduced-motion and both-theme pass | parent | — |
 | T10 | Suite index so a second app can be listed without a rewrite | parent | — |
-| T11 | Artboard 06: hybrid direction (05 structure + 04 craft + 02 rigour), brand `G·Project` | worker | — |
+| T11 | Artboard 06: hybrid direction (05 structure + 04 craft + 02 rigour), brand `G·Production` | worker | — |
 
 ## Log
 
@@ -143,7 +143,7 @@ yet; T1 stays open until then.
 
 **L7** — Owner decision (verbatim): "COmbina con los 2, 4 y 5,pero basandote mucho mas el diseño de
 lost items el 5. Eso si, no pongas g desktop. si no project. porque desktop es un proyecto temprano y
-va ser algo para el futuro". Requirements: S11 (brand `G·Project`, `G Desktop` reserved for a future
+va ser algo para el futuro". Requirements: S11 (brand `G·Production`, `G Desktop` reserved for a future
 app), S12 (hybrid artboard 06 anchored in 05). New task T11. Language from L6 stands: bilingual EN/ES.
 
 **L8** — Implementation started (S6, S12). Slice 1 (foundation) landed: `src/styles.css` tokens from

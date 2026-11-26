@@ -1,5 +1,5 @@
 /**
- * Content model of the G·Project showcase.
+ * Content model of the G·Production showcase.
  *
  * Pure types only: no Angular, no DOM, no HTTP. Every user-facing sentence is a
  * `LocalizedText` record so a language switch never needs a second content source.
@@ -269,7 +269,6 @@ export interface PortfolioCopy {
   readonly role: LocalizedText;
   readonly intro: LocalizedText;
   readonly suiteStatus: LocalizedText;
-  readonly identityNote: LocalizedText;
   readonly photoPending: LocalizedText;
   readonly photoAlt: LocalizedText;
   readonly statuses: AppStatusCopy;

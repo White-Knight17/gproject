@@ -12,9 +12,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () =>
-      import('./presentation/portfolio-home/portfolio-home').then(
-        (module) => module.PortfolioHome,
-      ),
+      import('./presentation/portfolio-home/portfolio-home').then((module) => module.PortfolioHome),
   },
   {
     path: 'apps/:slug',

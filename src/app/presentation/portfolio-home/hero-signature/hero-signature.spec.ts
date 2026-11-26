@@ -33,11 +33,11 @@ describe('HeroSignature', () => {
   });
 
   it('keeps the letters in the order of the name', () => {
-    const host = render('G·Project');
+    const host = render('G·Production');
     const letters = Array.from(host.querySelectorAll('.sig-letter')).map(
       (letter) => letter.textContent ?? '',
     );
 
-    expect(letters.join('')).toBe('G·Project');
+    expect(letters.join('')).toBe('G·Production');
   });
 });

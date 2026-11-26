@@ -38,19 +38,36 @@ describe('PortfolioHome', () => {
     expect(host.querySelector('h1')?.contains(signature)).toBe(true);
   });
 
-  it('reserves the portrait frame with an accessible label instead of a stock photo', () => {
+  it('shows the owner portrait with its alt text instead of a pending frame', () => {
     const language = TestBed.inject(LanguageService);
     const copy = language.catalog.strings.portfolio;
     const { host } = render();
     const frame = host.querySelector('.portrait');
 
     expect(frame).not.toBeNull();
-    expect(frame?.textContent).toContain(copy.photoPending.en);
 
-    const labelled = frame?.querySelector('img[alt], [role="img"]');
-    expect(labelled?.getAttribute('alt') ?? labelled?.getAttribute('aria-label')).toBe(
-      copy.photoAlt.en,
-    );
+    const image = frame?.querySelector('img.portrait-img') as HTMLImageElement | null;
+    expect(image).not.toBeNull();
+    expect(image?.getAttribute('alt')).toBe(copy.photoAlt.en);
+    expect(image?.getAttribute('src')).toContain('portrait.webp');
+    expect(frame?.querySelector('.portrait-pending')).toBeNull();
+    expect(frame?.textContent).not.toContain(copy.photoPending.en);
+  });
+
+  it('falls back to a labelled pending frame when the portrait cannot load', () => {
+    const language = TestBed.inject(LanguageService);
+    const copy = language.catalog.strings.portfolio;
+    const { fixture, host } = render();
+
+    host.querySelector('img.portrait-img')?.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    const pending = host.querySelector('.portrait-pending');
+    expect(pending).not.toBeNull();
+    expect(pending?.getAttribute('role')).toBe('img');
+    expect(pending?.getAttribute('aria-label')).toBe(copy.photoAlt.en);
+    expect(pending?.textContent).toContain(copy.photoPending.en);
+    expect(host.querySelector('img.portrait-img')).toBeNull();
   });
 
   it('renders one card per catalog application with a working see-more link', () => {

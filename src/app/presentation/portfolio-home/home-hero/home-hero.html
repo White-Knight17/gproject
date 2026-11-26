@@ -12,7 +12,6 @@
     <p class="role">{{ t(copy.role) }}</p>
     <p class="lede">{{ t(copy.intro) }}</p>
     <p class="suite-status">{{ t(copy.suiteStatus) }}</p>
-    <p class="identity-note">{{ t(copy.identityNote) }}</p>
   </div>
 
   <figure class="portrait">
@@ -29,6 +28,8 @@
         <img class="portrait-img" [src]="photoSrc" [alt]="t(copy.photoAlt)" (error)="markPhotoMissing()" />
       }
     </div>
-    <figcaption class="portrait-cap">{{ t(copy.photoPending) }}</figcaption>
+    @if (photoMissing()) {
+      <figcaption class="portrait-cap">{{ t(copy.photoPending) }}</figcaption>
+    }
   </figure>
 </section>

@@ -70,16 +70,6 @@
   color: var(--gold-2);
 }
 
-.identity-note {
-  margin: 0;
-  max-width: 46ch;
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  line-height: 1.7;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-
 /* --------------------------------------------------------- portrait frame */
 
 .portrait {

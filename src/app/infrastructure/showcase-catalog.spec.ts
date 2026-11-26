@@ -71,9 +71,9 @@ describe('showcaseCatalog copy', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('uses G·Project as the brand and G-Music as the first program', () => {
-    expect(showcaseCatalog.neutral.brandName).toBe('G·Project');
-    expect(showcaseCatalog.neutral.documentTitle).toContain('G·Project');
+  it('uses G·Production as the brand and G-Music as the first program', () => {
+    expect(showcaseCatalog.neutral.brandName).toBe('G·Production');
+    expect(showcaseCatalog.neutral.documentTitle).toContain('G·Production');
     expect(showcaseCatalog.apps[0]?.name).toBe('G-Music');
     expect(showcaseCatalog.neutral.languageToggle).toBe('EN / ES');
   });

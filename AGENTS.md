@@ -1,4 +1,4 @@
-# AGENTS.md — G Project
+# AGENTS.md — G·Production
 
 Read this file before any work in this repository. It is the durable context that
 outlives a single session; feature specs live in `odd/tasks/<feature>.md`.

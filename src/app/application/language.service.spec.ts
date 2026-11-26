@@ -44,12 +44,12 @@ describe('LanguageService', () => {
     const service = new LanguageService();
     const kicker = service.catalog.strings.hero.kicker;
 
-    expect(service.t(kicker)).toBe('G·Project · a suite of Linux programs');
+    expect(service.t(kicker)).toBe('G·Production · a suite of Linux programs');
 
     service.toggle();
 
     expect(service.language()).toBe('es');
-    expect(service.t(kicker)).toBe('G·Project · una suite de programas Linux');
+    expect(service.t(kicker)).toBe('G·Production · una suite de programas Linux');
   });
 
   it('persists the toggle and paints the document language', () => {
