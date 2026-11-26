@@ -122,3 +122,42 @@ describe('LanguageService', () => {
     expect(service.language()).toBe('en');
   });
 });
+
+describe('LanguageService portfolio', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.lang = 'en';
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    document.documentElement.lang = 'en';
+  });
+
+  it('resolves the applications index, its chips and the support sections through the language', () => {
+    const service = new LanguageService();
+    const statuses = service.catalog.strings.portfolio.statuses;
+
+    expect(service.portfolioApps()[0]?.statusLabel).toBe(statuses.shipping.en);
+    expect(service.contributions()[0]?.title).toBe(
+      service.catalog.portfolio.contributions[0]?.title.en,
+    );
+    expect(service.cafecito().action).toBe(service.catalog.portfolio.cafecito.action.en);
+
+    service.setLanguage('es');
+
+    expect(service.portfolioApps()[0]?.statusLabel).toBe(statuses.shipping.es);
+    expect(service.contributions()[0]?.title).toBe(
+      service.catalog.portfolio.contributions[0]?.title.es,
+    );
+    expect(service.cafecito().action).toBe(service.catalog.portfolio.cafecito.action.es);
+  });
+
+  it('derives each card route from the slug, so a new program is a catalog entry', () => {
+    const service = new LanguageService();
+
+    expect(service.portfolioApps().map((app) => app.href)).toEqual(
+      service.catalog.portfolio.apps.map((app) => `/apps/${app.slug}`),
+    );
+  });
+});

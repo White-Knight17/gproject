@@ -1,6 +1,15 @@
 import type { ShowcaseCatalog } from '../domain/models';
 
 /**
+ * PLACEHOLDER — the owner replaces this with the real first name and surname.
+ *
+ * S10 forbids inventing an identity, so the signature on the home screen shows
+ * this string and the hero carries a visible note saying both the name and the
+ * portrait are placeholders. Editing this constant is the whole replacement.
+ */
+export const OWNER_NAME_PLACEHOLDER = 'Your Name';
+
+/**
  * The single content source of the showcase.
  *
  * Copy is transcribed verbatim from `design/g-music-showcase/06-hybrid-project.html`
@@ -22,8 +31,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
 
   strings: {
     skip: {
-      en: 'Skip to the programme',
-      es: 'Ir al programa',
+      en: 'Skip to the content',
+      es: 'Ir al contenido',
     },
     nav: {
       label: { en: 'Sections', es: 'Secciones' },
@@ -135,6 +144,110 @@ export const showcaseCatalog: ShowcaseCatalog = {
         es: 'G-Music — primer programa de la suite',
       },
       linux: { en: 'Linux only, on purpose', es: 'Sólo Linux, a propósito' },
+    },
+    portfolio: {
+      kicker: { en: 'Portfolio · G·Project', es: 'Portafolio · G·Project' },
+      role: {
+        en: 'Solo developer · Linux software, built to be installed',
+        es: 'Desarrollador solo · software Linux, hecho para instalarse',
+      },
+      intro: {
+        en: 'I build Linux programs end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. G·Project is the roof they all sit under, and G-Music is the first one out of the door.',
+        es: 'Construyo programas para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. G·Project es el techo bajo el que viven todos, y G-Music es el primero en salir a escena.',
+      },
+      suiteStatus: {
+        en: 'One program shipping · one in preparation · nothing else announced',
+        es: 'Un programa en escena · uno en preparación · nada más anunciado',
+      },
+      identityNote: {
+        en: 'The signature and the portrait are placeholders: the owner supplies both before this page publishes.',
+        es: 'La firma y el retrato son marcadores de posición: el dueño entrega ambos antes de publicar esta página.',
+      },
+      photoPending: { en: 'Portrait pending', es: 'Retrato pendiente' },
+      photoAlt: {
+        en: 'Portrait of the developer — pending',
+        es: 'Retrato del desarrollador — pendiente',
+      },
+      statuses: {
+        shipping: { en: 'Shipping', es: 'Publicado' },
+        inDevelopment: { en: 'In development', es: 'En desarrollo' },
+        planned: { en: 'Planned', es: 'Planeado' },
+      },
+      apps: {
+        kicker: { en: 'The applications', es: 'Las aplicaciones' },
+        title: { en: 'One program in season,', es: 'Un programa en temporada,' },
+        titleEmphasis: { en: 'the next seat reserved.', es: 'la próxima butaca reservada.' },
+        intro: {
+          en: 'Every card below is a program of the suite. G-Music is the one that ships and has its own page; the other card is a reserved seat, not an announced product.',
+          es: 'Cada tarjeta de abajo es un programa de la suite. G-Music es el que se publica y tiene su propia página; la otra tarjeta es una butaca reservada, no un producto anunciado.',
+        },
+      },
+      seeMore: { en: 'See more', es: 'Ver más' },
+      imagePending: { en: 'Capture pending', es: 'Captura pendiente' },
+      notAnnounced: { en: 'Not announced yet', es: 'Sin anunciar todavía' },
+      notAnnouncedBody: {
+        en: 'The seat is reserved and the page exists so the address never rots; the program itself is not announced, so there is nothing to show yet.',
+        es: 'La butaca está reservada y la página existe para que la dirección no quede muerta; el programa no está anunciado, así que todavía no hay nada que mostrar.',
+      },
+      about: {
+        kicker: { en: 'About', es: 'Sobre esto' },
+        title: { en: 'What this is,', es: 'Qué es esto,' },
+        titleEmphasis: { en: 'and where it stands.', es: 'y en qué punto está.' },
+        intro: {
+          en: 'G·Project is the umbrella for my Linux programs: one roof, one playbill, and one honest page per program. Each page says what the program does today and what it is still missing.',
+          es: 'G·Project es el paraguas de mis programas Linux: un techo, un programa de mano y una página honesta por programa. Cada página dice lo que el programa hace hoy y lo que todavía le falta.',
+        },
+      },
+      aboutNowLabel: { en: 'Right now', es: 'Ahora mismo' },
+      aboutNow: {
+        en: 'G-Music 3.0.0 is shipped and being polished from daily use. This site is growing into the portfolio that lists every program as it arrives. No date below was announced by anyone but the project itself.',
+        es: 'G-Music 3.0.0 está publicado y se pule desde el uso diario. Este sitio está creciendo hasta ser el portafolio que lista cada programa cuando llega. Ninguna fecha de abajo la anunció nadie más que el proyecto.',
+      },
+      contributions: {
+        kicker: { en: 'Contributions', es: 'Contribuciones' },
+        title: { en: 'Support the suite,', es: 'Apoyá la suite,' },
+        titleEmphasis: { en: 'not just the first program.', es: 'no sólo el primer programa.' },
+        intro: {
+          en: 'Bug reports, translations and money all count. The addresses belong to the owner; the buttons below stay on this page until they exist.',
+          es: 'Reportes de errores, traducciones y dinero, todo suma. Las direcciones son del dueño; los botones de abajo se quedan en esta página hasta que existan.',
+        },
+      },
+      cafecito: {
+        kicker: { en: 'Cafecito', es: 'Cafecito' },
+        title: { en: 'Buy a coffee,', es: 'Invitá un café,' },
+        titleEmphasis: { en: 'keep the lights on.', es: 'mantené las luces prendidas.' },
+        intro: {
+          en: 'One-off support for the Linux work, if the coffee route is the one the owner opens.',
+          es: 'Apoyo puntual al trabajo en Linux, si el café es la vía que el dueño abre.',
+        },
+      },
+      ownerSupplies: {
+        en: 'No address is shown yet: the owner supplies the email, repository, chat and funding links before this page publishes. Until then these buttons return to this note.',
+        es: 'Todavía no hay direcciones: el dueño entrega el correo, los repositorios, el chat y los enlaces de apoyo antes de publicar esta página. Mientras tanto, estos botones vuelven a esta nota.',
+      },
+      contact: {
+        kicker: { en: 'Contact', es: 'Contacto' },
+        title: { en: 'Tell me what', es: 'Contame qué' },
+        titleEmphasis: { en: 'you want built.', es: 'querés construir.' },
+        intro: {
+          en: 'I build Linux software end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. Open to freelance work and full-time roles.',
+          es: 'Construyo software Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. Abierto a freelance y a tiempo completo.',
+        },
+        note: {
+          en: 'No address is shown here: the owner supplies the email, repository and chat links before this page publishes. Until then these buttons lead back to this section.',
+          es: 'Acá no hay direcciones: el dueño define el correo, los repositorios y el chat antes de publicar la página. Mientras tanto, estos botones vuelven a esta sección.',
+        },
+      },
+      backHome: { en: 'Back to the portfolio', es: 'Volver al portafolio' },
+      appContextLabel: { en: 'Program', es: 'Programa' },
+      notFound: {
+        title: { en: 'No such program', es: 'No existe ese programa' },
+        body: {
+          en: 'This address does not match any program in the suite. The programs that exist are listed on the portfolio home.',
+          es: 'Esta dirección no coincide con ningún programa de la suite. Los programas que existen están listados en el inicio del portafolio.',
+        },
+        action: { en: 'Back to the portfolio', es: 'Volver al portafolio' },
+      },
     },
   },
 
@@ -437,4 +550,74 @@ export const showcaseCatalog: ShowcaseCatalog = {
       href: '#programme',
     },
   ],
+
+  portfolio: {
+    ownerDisplayName: OWNER_NAME_PLACEHOLDER,
+    apps: [
+      {
+        slug: 'g-music',
+        name: { en: 'G-Music', es: 'G-Music' },
+        blurb: {
+          en: 'Native Linux player: folder scanning and tags, covers and an artist rail, your own ALSA device, ratings that drive the search, eighteen themes.',
+          es: 'Reproductor nativo de Linux: escaneo de carpetas y etiquetas, portadas y riel de artistas, tu propio dispositivo ALSA, puntajes que mueven la búsqueda, dieciocho temas.',
+        },
+        status: 'shipping',
+        imageSlotId: 'g-music-library',
+        hasPage: true,
+      },
+      {
+        slug: 'next-program',
+        name: { en: 'Next program', es: 'Próximo programa' },
+        blurb: {
+          en: 'A second Linux program is in preparation. It is not announced yet, so it gets a reserved seat and no promises.',
+          es: 'Un segundo programa Linux está en preparación. Todavía no está anunciado, así que tiene una butaca reservada y ninguna promesa.',
+        },
+        status: 'planned',
+        imageSlotId: 'next-program',
+        hasPage: false,
+      },
+    ],
+    contributions: [
+      {
+        id: 'reports',
+        title: { en: 'Bug reports', es: 'Reportes de errores' },
+        body: {
+          en: 'A reproducible defect in a released version is the most useful contribution there is.',
+          es: 'Un defecto reproducible en una versión publicada es la contribución más útil que existe.',
+        },
+        action: { en: 'Send a report', es: 'Enviar un reporte' },
+        href: '#contributions-note',
+      },
+      {
+        id: 'translations',
+        title: { en: 'Translations', es: 'Traducciones' },
+        body: {
+          en: 'The interface speaks English and Spanish today; more languages are welcome.',
+          es: 'La interfaz habla inglés y español hoy; más idiomas son bienvenidos.',
+        },
+        action: { en: 'Offer a language', es: 'Ofrecer un idioma' },
+        href: '#contributions-note',
+      },
+      {
+        id: 'funding',
+        title: { en: 'Funding', es: 'Financiamiento' },
+        body: {
+          en: 'One-off or recurring support for the Linux work, once the owner opens a channel.',
+          es: 'Apoyo puntual o recurrente al trabajo en Linux, cuando el dueño abra un canal.',
+        },
+        action: { en: 'See the note', es: 'Ver la nota' },
+        href: '#contributions-note',
+      },
+    ],
+    cafecito: {
+      id: 'cafecito',
+      title: { en: 'Cafecito', es: 'Cafecito' },
+      body: {
+        en: 'One coffee, one evening of work on the suite.',
+        es: 'Un café, una noche de trabajo en la suite.',
+      },
+      action: { en: 'Buy a coffee', es: 'Invitar un café' },
+      href: '#cafecito-note',
+    },
+  },
 };

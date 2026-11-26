@@ -5,6 +5,11 @@
   z-index: 40;
 }
 
+/*
+ * The shell header carries the wordmark and the two tools only. Section links
+ * live on the page that owns those sections (the program page), so a route
+ * never offers an anchor that does not exist there.
+ */
 .top {
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--ink) 91%, transparent);
@@ -19,21 +24,11 @@
   padding-block: 0.55rem;
 }
 
-.nav {
-  display: flex;
-  gap: 1.15rem;
-  flex-wrap: wrap;
-  justify-self: start;
-}
-
-.nav-link {
-  transition: color var(--motion-fast) ease;
-}
-
 .brand {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  grid-column: 2;
   justify-self: center;
 }
 
@@ -61,6 +56,7 @@
 .tools {
   display: flex;
   gap: 0.3rem;
+  grid-column: 3;
   justify-self: end;
 }
 
@@ -97,22 +93,13 @@
     padding-block: 0.5rem 0.6rem;
   }
 
-  .nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: start;
-    gap: 0.85rem;
-  }
-
   .brand {
     grid-column: 1;
-    grid-row: 1;
     justify-self: start;
   }
 
   .tools {
     grid-column: 2;
-    grid-row: 1;
   }
 }
 

@@ -17,27 +17,6 @@
 
 <app-site-header />
 
-<main id="main" tabindex="-1">
-  <div class="page-shell">
-    <app-hero />
-    <app-specimen />
-  </div>
-
-  <div class="ornament" aria-hidden="true">
-    <svg viewBox="0 0 420 26" focusable="false">
-      <path d="M0 13H150" stroke="currentColor" stroke-width="1.1" />
-      <path d="M270 13H420" stroke="currentColor" stroke-width="1.1" />
-      <path d="M166 13c10-12 18 12 28 0s18 12 28 0" fill="none" stroke="currentColor" stroke-width="1.3" />
-      <circle cx="160" cy="13" r="2.6" fill="currentColor" />
-      <circle cx="260" cy="13" r="2.6" fill="currentColor" />
-    </svg>
-  </div>
-
-  <app-capability-ladder />
-  <app-media-windows />
-  <app-roadmap-acts />
-  <app-app-suite />
-  <app-contact-card />
-</main>
+<router-outlet />
 
 <app-site-footer />

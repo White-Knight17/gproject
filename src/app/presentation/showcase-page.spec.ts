@@ -1,13 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { App } from '../app';
+import { routes } from '../app.routes';
 import { REVEAL_PENDING_CLASS } from './reveal.directive';
 
-describe('Showcase page', () => {
+describe('G-Music page', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.setAttribute('data-theme', 'dark');
     document.documentElement.lang = 'en';
-    TestBed.configureTestingModule({ imports: [App] });
+    TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes)],
+    });
   });
 
   afterEach(() => {
@@ -16,20 +21,24 @@ describe('Showcase page', () => {
     document.documentElement.lang = 'en';
   });
 
-  function render(): HTMLElement {
+  async function render(): Promise<HTMLElement> {
+    const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(App);
+    await router.navigateByUrl('/apps/g-music');
+    await fixture.whenStable();
     fixture.detectChanges();
+
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('renders exactly one h1 for the whole page', () => {
-    const host = render();
+  it('renders exactly one h1 for the whole page', async () => {
+    const host = await render();
 
     expect(host.querySelectorAll('h1').length).toBe(1);
   });
 
-  it('composes the landmarks and the section anchors the navigation points at', () => {
-    const host = render();
+  it('composes the landmarks and the section anchors the page navigation points at', async () => {
+    const host = await render();
 
     expect(host.querySelector('header')).not.toBeNull();
     expect(host.querySelector('main#main')).not.toBeNull();
@@ -40,21 +49,29 @@ describe('Showcase page', () => {
     }
   });
 
-  it('links the skip link at the main landmark', () => {
-    const host = render();
-    const skip = host.querySelector('a[href="#main"]');
+  it('offers the in-page navigation only where those sections exist', async () => {
+    const host = await render();
+    const nav = host.querySelector('main#main nav');
 
-    expect(skip?.textContent?.trim()).toBe('Skip to the programme');
+    expect(nav?.getAttribute('aria-label')).toBe('Sections');
+    expect(nav?.querySelectorAll('a[href^="#"]').length).toBe(4);
   });
 
-  it('never renders the retired "G Desktop" brand', () => {
-    const host = render();
+  it('links the skip link at the main landmark', async () => {
+    const host = await render();
+    const skip = host.querySelector('a[href="#main"]');
+
+    expect(skip?.textContent?.trim()).toBe('Skip to the content');
+  });
+
+  it('never renders the retired "G Desktop" brand', async () => {
+    const host = await render();
 
     expect(host.textContent).not.toContain('G Desktop');
   });
 
-  it('keeps every block visible when IntersectionObserver is unavailable', () => {
-    const host = render();
+  it('keeps every block visible when IntersectionObserver is unavailable', async () => {
+    const host = await render();
 
     expect(host.querySelectorAll(`.${REVEAL_PENDING_CLASS}`).length).toBe(0);
   });

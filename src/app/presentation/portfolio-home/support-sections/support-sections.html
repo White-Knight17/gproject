@@ -1,0 +1,47 @@
+<section id="contributions" class="support-sec" aria-labelledby="contributions-heading">
+  <div class="sec-h" appReveal>
+    <p class="sec-kicker">{{ t(copy.contributions.kicker) }}</p>
+    <h2 id="contributions-heading" class="sec-title">
+      <span>{{ t(copy.contributions.title) }}</span>
+      <em>{{ t(copy.contributions.titleEmphasis) }}</em>
+    </h2>
+    <p class="sec-intro">{{ t(copy.contributions.intro) }}</p>
+  </div>
+
+  <ul class="support-list">
+    @for (entry of contributions(); track entry.id; let index = $index) {
+      <li class="support-item" appReveal [appRevealDelay]="index * 70">
+        <h3>{{ entry.title }}</h3>
+        <p class="support-body">{{ entry.body }}</p>
+        <a class="support-link" [href]="entry.href">
+          {{ entry.action }}
+          <span aria-hidden="true">→</span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <p id="contributions-note" class="owner-note" appReveal>{{ t(copy.ownerSupplies) }}</p>
+</section>
+
+<section id="cafecito" class="cafe-sec" aria-labelledby="cafecito-heading">
+  <div class="cafe-inner" appReveal>
+    <div>
+      <p class="sec-kicker">{{ t(copy.cafecito.kicker) }}</p>
+      <h2 id="cafecito-heading" class="sec-title">
+        <span>{{ t(copy.cafecito.title) }}</span>
+        <em>{{ t(copy.cafecito.titleEmphasis) }}</em>
+      </h2>
+      <p class="sec-intro">{{ t(copy.cafecito.intro) }}</p>
+      <p class="cafe-body">{{ cafe().body }}</p>
+    </div>
+
+    <div class="cafe-side">
+      <a class="cafe-link" [href]="cafe().href">
+        {{ cafe().action }}
+        <span aria-hidden="true">→</span>
+      </a>
+      <p id="cafecito-note" class="owner-note">{{ t(copy.ownerSupplies) }}</p>
+    </div>
+  </div>
+</section>

@@ -44,6 +44,15 @@ describe('SiteHeader', () => {
     expect(host.textContent).not.toContain('G Desktop');
   });
 
+  it('links only the main landmark: the section nav lives on the page that owns those sections', () => {
+    const { host } = render();
+    const anchors = Array.from(host.querySelectorAll('a[href]')) as HTMLAnchorElement[];
+
+    expect(anchors.length).toBe(1);
+    expect(anchors[0]?.getAttribute('href')).toBe('#main');
+    expect(host.querySelector('nav')).toBeNull();
+  });
+
   it('flips the document theme and its own aria-pressed when the theme toggle is clicked', () => {
     const { fixture, host } = render();
     const themeButton = buttonLabelled(host, 'Light theme');
@@ -60,18 +69,13 @@ describe('SiteHeader', () => {
 
   it('switches the document language and every header label to Spanish', () => {
     const { fixture, host } = render();
-    const nav = host.querySelector('nav');
-
-    expect(nav?.getAttribute('aria-label')).toBe('Sections');
 
     buttonLabelled(host, 'EN / ES').click();
     fixture.detectChanges();
 
     expect(document.documentElement.lang).toBe('es');
-    expect(nav?.getAttribute('aria-label')).toBe('Secciones');
     expect(buttonLabelled(host, 'Idioma: inglés / español').getAttribute('aria-pressed')).toBe('true');
     expect(host.textContent).toContain('Tema claro');
-    expect(host.textContent).toContain('Programa');
     expect(host.textContent).not.toContain('Light theme');
   });
 });

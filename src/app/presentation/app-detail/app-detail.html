@@ -1,0 +1,64 @@
+<main id="main" tabindex="-1">
+  @if (app(); as program) {
+    @if (program.hasPage) {
+      <div class="context-bar">
+        <nav class="page-index" [attr.aria-label]="t(nav.label)">
+          <a class="index-link" href="#programme">{{ t(nav.programme) }}</a>
+          <a class="index-link" href="#windows">{{ t(nav.windows) }}</a>
+          <a class="index-link" href="#acts">{{ t(nav.acts) }}</a>
+          <a class="index-link" href="#contact">{{ t(nav.commission) }}</a>
+        </nav>
+
+        <a class="back" routerLink="/">
+          <span aria-hidden="true">←</span>
+          {{ t(copy.backHome) }}
+        </a>
+      </div>
+
+      <div class="page-shell">
+        <p class="app-context">
+          <span class="ctx-label">{{ t(copy.appContextLabel) }}</span>
+          <span class="ctx-name">{{ program.name }}</span>
+          <span class="chip">{{ program.statusLabel }}</span>
+        </p>
+
+        <app-hero />
+        <app-specimen />
+      </div>
+
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 420 26" focusable="false">
+          <path d="M0 13H150" stroke="currentColor" stroke-width="1.1" />
+          <path d="M270 13H420" stroke="currentColor" stroke-width="1.1" />
+          <path d="M166 13c10-12 18 12 28 0s18 12 28 0" fill="none" stroke="currentColor" stroke-width="1.3" />
+          <circle cx="160" cy="13" r="2.6" fill="currentColor" />
+          <circle cx="260" cy="13" r="2.6" fill="currentColor" />
+        </svg>
+      </div>
+
+      <app-capability-ladder />
+      <app-media-windows />
+      <app-roadmap-acts />
+      <app-app-suite />
+      <app-contact-card />
+    } @else {
+      <section class="dead-end" aria-labelledby="reserved-heading">
+        <p class="dead-kicker">{{ t(copy.notAnnounced) }}</p>
+        <h1 id="reserved-heading">{{ program.name }}</h1>
+        <p class="dead-chip"><span class="chip">{{ program.statusLabel }}</span></p>
+        <p class="dead-body">{{ t(copy.notAnnouncedBody) }}</p>
+        <a class="back" routerLink="/">
+          <span aria-hidden="true">←</span>
+          {{ t(copy.backHome) }}
+        </a>
+      </section>
+    }
+  } @else {
+    <section class="dead-end" aria-labelledby="notfound-heading">
+      <p class="dead-kicker">{{ t(copy.appContextLabel) }}</p>
+      <h1 id="notfound-heading">{{ t(copy.notFound.title) }}</h1>
+      <p class="dead-body">{{ t(copy.notFound.body) }}</p>
+      <a class="back" routerLink="/">{{ t(copy.notFound.action) }}</a>
+    </section>
+  }
+</main>

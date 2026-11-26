@@ -1,0 +1,39 @@
+<main id="main" tabindex="-1">
+  <div class="page-shell">
+    <app-home-hero />
+
+    <div class="ornament" aria-hidden="true">
+      <svg viewBox="0 0 420 26" focusable="false">
+        <path d="M0 13H150" stroke="currentColor" stroke-width="1.1" />
+        <path d="M270 13H420" stroke="currentColor" stroke-width="1.1" />
+        <path d="M166 13c10-12 18 12 28 0s18 12 28 0" fill="none" stroke="currentColor" stroke-width="1.3" />
+        <circle cx="160" cy="13" r="2.6" fill="currentColor" />
+        <circle cx="260" cy="13" r="2.6" fill="currentColor" />
+      </svg>
+    </div>
+
+    <app-applications-index />
+
+    <section id="about" class="about-sec" aria-labelledby="about-heading">
+      <div class="about-grid">
+        <div appReveal>
+          <p class="sec-kicker">{{ t(copy.about.kicker) }}</p>
+          <h2 id="about-heading" class="sec-title">
+            <span>{{ t(copy.about.title) }}</span>
+            <em>{{ t(copy.about.titleEmphasis) }}</em>
+          </h2>
+          <p class="sec-intro">{{ t(copy.about.intro) }}</p>
+        </div>
+
+        <div class="now" appReveal [appRevealDelay]="120">
+          <p class="now-label">{{ t(copy.aboutNowLabel) }}</p>
+          <p class="now-body">{{ t(copy.aboutNow) }}</p>
+        </div>
+      </div>
+    </section>
+
+    <app-support-sections />
+  </div>
+
+  <app-contact-card [copy]="copy.contact" />
+</main>

@@ -8,8 +8,10 @@ import type {
   ResolvedCapability,
   ResolvedContactChannel,
   ResolvedMediaSlot,
+  ResolvedPortfolioApp,
   ResolvedRoadmapAct,
   ResolvedSpecRow,
+  ResolvedSupportEntry,
   ShowcaseCatalog,
 } from '../domain/models';
 import {
@@ -17,8 +19,11 @@ import {
   resolveCapabilities,
   resolveContactChannels,
   resolveMediaSlots,
+  resolvePortfolioApps,
   resolveRoadmapActs,
   resolveSpecRows,
+  resolveSupportEntries,
+  resolveSupportEntry,
 } from '../domain/resolvers';
 import { showcaseCatalog } from '../infrastructure/showcase-catalog';
 import { STORAGE_KEYS, documentRoot, readStoredText, writeStoredText } from './browser';
@@ -64,6 +69,25 @@ export class LanguageService {
 
   readonly apps: Signal<readonly ResolvedAppSummary[]> = computed(() =>
     resolveApps(this.catalog.apps, this.current()),
+  );
+
+  /** The home screen content: the person, the suite and the support sections. */
+  readonly portfolio = this.catalog.portfolio;
+
+  readonly portfolioApps: Signal<readonly ResolvedPortfolioApp[]> = computed(() =>
+    resolvePortfolioApps(
+      this.catalog.portfolio.apps,
+      this.catalog.strings.portfolio.statuses,
+      this.current(),
+    ),
+  );
+
+  readonly contributions: Signal<readonly ResolvedSupportEntry[]> = computed(() =>
+    resolveSupportEntries(this.catalog.portfolio.contributions, this.current()),
+  );
+
+  readonly cafecito: Signal<ResolvedSupportEntry> = computed(() =>
+    resolveSupportEntry(this.catalog.portfolio.cafecito, this.current()),
   );
 
   constructor() {

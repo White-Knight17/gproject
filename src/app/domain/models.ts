@@ -80,6 +80,44 @@ export interface AppSummary {
   readonly href: string;
 }
 
+/** Where a program stands, as the portfolio index reports it. */
+export type PortfolioAppStatus = 'shipping' | 'in-development' | 'planned';
+
+/** One card of the applications index on the home screen. */
+export interface PortfolioApp {
+  readonly slug: string;
+  readonly name: LocalizedText;
+  readonly blurb: LocalizedText;
+  readonly status: PortfolioAppStatus;
+  /** Reserved image slot; no capture exists until the owner records one. */
+  readonly imageSlotId: string;
+  /** Whether the program has its own page today. */
+  readonly hasPage: boolean;
+}
+
+/** A way to support the work. The address itself is supplied by the owner. */
+export interface SupportEntry {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly body: LocalizedText;
+  readonly action: LocalizedText;
+  readonly href: string;
+}
+
+/**
+ * The home screen content: the person, the suite and the support sections.
+ *
+ * `ownerDisplayName` is the one field that cannot be translated and cannot be
+ * invented (S10): it holds the explicit placeholder constant from the
+ * infrastructure catalog until the owner replaces it with the real name.
+ */
+export interface Portfolio {
+  readonly ownerDisplayName: string;
+  readonly apps: readonly PortfolioApp[];
+  readonly contributions: readonly SupportEntry[];
+  readonly cafecito: SupportEntry;
+}
+
 /* ------------------------------------------------------------------ *
  * Resolved view models: the same shapes with a single language chosen. *
  * ------------------------------------------------------------------ */
@@ -130,6 +168,25 @@ export interface ResolvedAppSummary {
   readonly name: string;
   readonly tagline: string;
   readonly status: string;
+  readonly href: string;
+}
+
+export interface ResolvedPortfolioApp {
+  readonly slug: string;
+  readonly name: string;
+  readonly blurb: string;
+  readonly status: PortfolioAppStatus;
+  readonly statusLabel: string;
+  readonly imageSlotId: string;
+  readonly href: string;
+  readonly hasPage: boolean;
+}
+
+export interface ResolvedSupportEntry {
+  readonly id: string;
+  readonly title: string;
+  readonly body: string;
+  readonly action: string;
   readonly href: string;
 }
 
@@ -192,6 +249,47 @@ export interface CommissionCopy extends SectionHeadingCopy {
   readonly note: LocalizedText;
 }
 
+/** The chip text of every program state in the portfolio index. */
+export interface AppStatusCopy {
+  readonly shipping: LocalizedText;
+  readonly inDevelopment: LocalizedText;
+  readonly planned: LocalizedText;
+}
+
+/** The copy of the honest dead end for a slug the suite does not know. */
+export interface NotFoundCopy {
+  readonly title: LocalizedText;
+  readonly body: LocalizedText;
+  readonly action: LocalizedText;
+}
+
+/** Copy of the portfolio home and of the shared page context. */
+export interface PortfolioCopy {
+  readonly kicker: LocalizedText;
+  readonly role: LocalizedText;
+  readonly intro: LocalizedText;
+  readonly suiteStatus: LocalizedText;
+  readonly identityNote: LocalizedText;
+  readonly photoPending: LocalizedText;
+  readonly photoAlt: LocalizedText;
+  readonly statuses: AppStatusCopy;
+  readonly apps: SectionHeadingCopy;
+  readonly seeMore: LocalizedText;
+  readonly imagePending: LocalizedText;
+  readonly notAnnounced: LocalizedText;
+  readonly notAnnouncedBody: LocalizedText;
+  readonly about: SectionHeadingCopy;
+  readonly aboutNowLabel: LocalizedText;
+  readonly aboutNow: LocalizedText;
+  readonly contributions: SectionHeadingCopy;
+  readonly cafecito: SectionHeadingCopy;
+  readonly ownerSupplies: LocalizedText;
+  readonly contact: CommissionCopy;
+  readonly backHome: LocalizedText;
+  readonly appContextLabel: LocalizedText;
+  readonly notFound: NotFoundCopy;
+}
+
 export interface FooterCopy {
   readonly suite: LocalizedText;
   readonly linux: LocalizedText;
@@ -209,6 +307,7 @@ export interface ShowcaseStrings {
   readonly house: HouseCopy;
   readonly commission: CommissionCopy;
   readonly footer: FooterCopy;
+  readonly portfolio: PortfolioCopy;
 }
 
 /**
@@ -237,4 +336,5 @@ export interface ShowcaseCatalog {
   readonly mediaSlots: readonly MediaSlot[];
   readonly contactChannels: readonly ContactChannel[];
   readonly apps: readonly AppSummary[];
+  readonly portfolio: Portfolio;
 }

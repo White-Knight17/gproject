@@ -1,18 +1,23 @@
 import {
+  findPortfolioApp,
   resolveApps,
   resolveCapabilities,
   resolveContactChannels,
   resolveMediaSlots,
+  resolvePortfolioApps,
   resolveRoadmapActs,
   resolveSpecRows,
+  resolveSupportEntries,
 } from './resolvers';
 import type {
   AppSummary,
   Capability,
   ContactChannel,
   MediaSlot,
+  PortfolioApp,
   RoadmapAct,
   SpecRow,
+  SupportEntry,
 } from './models';
 
 describe('resolveCapabilities', () => {
@@ -166,6 +171,104 @@ describe('resolveApps', () => {
         tagline: 'Reproductor nativo de Linux.',
         status: 'Primer programa',
         href: '#programme',
+      },
+    ]);
+  });
+});
+
+describe('resolvePortfolioApps', () => {
+  const statuses = {
+    shipping: { en: 'Shipping', es: 'Publicado' },
+    inDevelopment: { en: 'In development', es: 'En desarrollo' },
+    planned: { en: 'Planned', es: 'Planeado' },
+  };
+
+  const apps: readonly PortfolioApp[] = [
+    {
+      slug: 'g-music',
+      name: { en: 'G-Music', es: 'G-Music' },
+      blurb: { en: 'Native player.', es: 'Reproductor nativo.' },
+      status: 'shipping',
+      imageSlotId: 'g-music-library',
+      hasPage: true,
+    },
+    {
+      slug: 'next',
+      name: { en: 'Next program', es: 'Próximo programa' },
+      blurb: { en: 'Reserved seat.', es: 'Butaca reservada.' },
+      status: 'planned',
+      imageSlotId: 'next-program',
+      hasPage: false,
+    },
+  ];
+
+  it('derives the route and the localized status chip of every entry', () => {
+    expect(resolvePortfolioApps(apps, statuses, 'es')).toEqual([
+      {
+        slug: 'g-music',
+        name: 'G-Music',
+        blurb: 'Reproductor nativo.',
+        status: 'shipping',
+        statusLabel: 'Publicado',
+        imageSlotId: 'g-music-library',
+        href: '/apps/g-music',
+        hasPage: true,
+      },
+      {
+        slug: 'next',
+        name: 'Próximo programa',
+        blurb: 'Butaca reservada.',
+        status: 'planned',
+        statusLabel: 'Planeado',
+        imageSlotId: 'next-program',
+        href: '/apps/next',
+        hasPage: false,
+      },
+    ]);
+  });
+});
+
+describe('findPortfolioApp', () => {
+  const apps: readonly PortfolioApp[] = [
+    {
+      slug: 'g-music',
+      name: { en: 'G-Music', es: 'G-Music' },
+      blurb: { en: 'Native player.', es: 'Reproductor nativo.' },
+      status: 'shipping',
+      imageSlotId: 'g-music-library',
+      hasPage: true,
+    },
+  ];
+
+  it('finds the routed program by slug', () => {
+    expect(findPortfolioApp(apps, 'g-music')?.slug).toBe('g-music');
+  });
+
+  it('reports an unknown or missing slug honestly instead of guessing a program', () => {
+    expect(findPortfolioApp(apps, 'does-not-exist')).toBeNull();
+    expect(findPortfolioApp(apps, null)).toBeNull();
+  });
+});
+
+describe('resolveSupportEntries', () => {
+  const entries: readonly SupportEntry[] = [
+    {
+      id: 'reports',
+      title: { en: 'Bug reports', es: 'Reportes de errores' },
+      body: { en: 'Open an issue.', es: 'Abrí un issue.' },
+      action: { en: 'Send a report', es: 'Enviar un reporte' },
+      href: '#contributions-note',
+    },
+  ];
+
+  it('resolves the copy and keeps the placeholder anchor', () => {
+    expect(resolveSupportEntries(entries, 'es')).toEqual([
+      {
+        id: 'reports',
+        title: 'Reportes de errores',
+        body: 'Abrí un issue.',
+        action: 'Enviar un reporte',
+        href: '#contributions-note',
       },
     ]);
   });

@@ -1,0 +1,8 @@
+<span class="sig">
+  <span class="sig-ink" aria-hidden="true">
+    @for (letter of letters(); track $index) {
+      <span class="sig-letter" [style.--ink-delay]="stagger($index)">{{ letter }}</span>
+    }
+  </span>
+  <span class="sr-only">{{ name() }}</span>
+</span>

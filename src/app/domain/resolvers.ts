@@ -1,18 +1,25 @@
 import { resolveText } from './language';
 import type {
+  AppStatusCopy,
   AppSummary,
   Capability,
   ContactChannel,
   Language,
+  LocalizedText,
   MediaSlot,
+  PortfolioApp,
+  PortfolioAppStatus,
   ResolvedAppSummary,
   ResolvedCapability,
   ResolvedContactChannel,
   ResolvedMediaSlot,
+  ResolvedPortfolioApp,
   ResolvedRoadmapAct,
   ResolvedSpecRow,
+  ResolvedSupportEntry,
   RoadmapAct,
   SpecRow,
+  SupportEntry,
 } from './models';
 
 export function resolveCapabilities(
@@ -99,4 +106,73 @@ export function resolveApps(
     status: resolveText(app.status, language),
     href: app.href,
   }));
+}
+
+/** The chip text of a program state, so the label has one source. */
+function statusLabelOf(status: PortfolioAppStatus, statuses: AppStatusCopy): LocalizedText {
+  switch (status) {
+    case 'shipping':
+      return statuses.shipping;
+    case 'in-development':
+      return statuses.inDevelopment;
+    default:
+      return statuses.planned;
+  }
+}
+
+/** Resolves the applications index and derives each card's route from its slug. */
+export function resolvePortfolioApps(
+  apps: readonly PortfolioApp[],
+  statuses: AppStatusCopy,
+  language: Language,
+): readonly ResolvedPortfolioApp[] {
+  return apps.map((app) => ({
+    slug: app.slug,
+    name: resolveText(app.name, language),
+    blurb: resolveText(app.blurb, language),
+    status: app.status,
+    statusLabel: resolveText(statusLabelOf(app.status, statuses), language),
+    imageSlotId: app.imageSlotId,
+    href: `/apps/${app.slug}`,
+    hasPage: app.hasPage,
+  }));
+}
+
+/**
+ * Finds the program a route names.
+ *
+ * An unknown slug or an absent parameter returns `null`; the caller renders the
+ * not-found state instead of guessing a program.
+ */
+export function findPortfolioApp<T extends { readonly slug: string }>(
+  apps: readonly T[],
+  slug: string | null,
+): T | null {
+  if (slug === null) {
+    return null;
+  }
+
+  return apps.find((app) => app.slug === slug) ?? null;
+}
+
+/** Resolves the contributions list. */
+export function resolveSupportEntries(
+  entries: readonly SupportEntry[],
+  language: Language,
+): readonly ResolvedSupportEntry[] {
+  return entries.map((entry) => resolveSupportEntry(entry, language));
+}
+
+/** Resolves a single support entry, such as the cafecito entry. */
+export function resolveSupportEntry(
+  entry: SupportEntry,
+  language: Language,
+): ResolvedSupportEntry {
+  return {
+    id: entry.id,
+    title: resolveText(entry.title, language),
+    body: resolveText(entry.body, language),
+    action: resolveText(entry.action, language),
+    href: entry.href,
+  };
 }

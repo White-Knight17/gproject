@@ -1,4 +1,4 @@
-import { showcaseCatalog } from './showcase-catalog';
+import { OWNER_NAME_PLACEHOLDER, showcaseCatalog } from './showcase-catalog';
 
 function collectLocalizedTexts(
   value: unknown,
@@ -191,5 +191,61 @@ describe('showcaseCatalog applications', () => {
     expect(showcaseCatalog.apps).toHaveLength(1);
     expect(showcaseCatalog.apps[0]?.id).toBe('g-music');
     expect(showcaseCatalog.apps[0]?.href.length).toBeGreaterThan(0);
+  });
+});
+
+describe('showcaseCatalog portfolio', () => {
+  const portfolio = showcaseCatalog.portfolio;
+
+  it('keeps the owner identity an explicit placeholder, never an invented name', () => {
+    expect(portfolio.ownerDisplayName).toBe(OWNER_NAME_PLACEHOLDER);
+    expect(portfolio.ownerDisplayName.trim().length).toBeGreaterThan(0);
+  });
+
+  it('lists G-Music first and exactly one future program, marked planned', () => {
+    expect(portfolio.apps[0]?.slug).toBe('g-music');
+    expect(portfolio.apps[0]?.status).toBe('shipping');
+    expect(portfolio.apps[0]?.hasPage).toBe(true);
+
+    const planned = portfolio.apps.filter((app) => app.status === 'planned');
+
+    expect(planned).toHaveLength(1);
+    expect(planned[0]?.hasPage).toBe(false);
+    expect(planned[0]?.name.en).toContain('Next program');
+  });
+
+  it('gives every program a unique slug, a blurb, a status and a reserved image slot', () => {
+    const slugs = portfolio.apps.map((app) => app.slug);
+    const slots = portfolio.apps.map((app) => app.imageSlotId);
+
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(new Set(slots).size).toBe(slots.length);
+
+    for (const app of portfolio.apps) {
+      expect(app.blurb.en.trim().length).toBeGreaterThan(0);
+      expect(app.blurb.es.trim().length).toBeGreaterThan(0);
+      expect(app.name.es.trim().length).toBeGreaterThan(0);
+      expect(app.imageSlotId.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('publishes contributions and a cafecito entry with placeholder anchors only', () => {
+    expect(portfolio.contributions.length).toBeGreaterThan(0);
+
+    for (const entry of [...portfolio.contributions, portfolio.cafecito]) {
+      expect(entry.href.startsWith('#')).toBe(true);
+      expect(entry.href).not.toContain('http');
+      expect(entry.title.en.trim().length).toBeGreaterThan(0);
+      expect(entry.title.es.trim().length).toBeGreaterThan(0);
+      expect(entry.action.en.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('states the owner-supplies note in both languages', () => {
+    const note = showcaseCatalog.strings.portfolio.ownerSupplies;
+
+    expect(note.en.trim().length).toBeGreaterThan(0);
+    expect(note.es.trim().length).toBeGreaterThan(0);
+    expect(note.en).not.toBe(note.es);
   });
 });
