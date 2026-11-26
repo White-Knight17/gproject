@@ -4,8 +4,11 @@ import { isLanguage, otherLanguage, resolveText } from '../domain/language';
 import type {
   Language,
   LocalizedText,
+  ResolvedAbout,
   ResolvedAppSummary,
   ResolvedCapability,
+  ResolvedCapabilityFamily,
+  ResolvedOtherWork,
   ResolvedContactChannel,
   ResolvedMediaSlot,
   ResolvedPortfolioApp,
@@ -15,8 +18,11 @@ import type {
   ShowcaseCatalog,
 } from '../domain/models';
 import {
+  resolveAbout,
   resolveApps,
   resolveCapabilities,
+  resolveCapabilityFamilies,
+  resolveOtherWork,
   resolveContactChannels,
   resolveMediaSlots,
   resolvePortfolioApps,
@@ -80,6 +86,21 @@ export class LanguageService {
       this.catalog.strings.portfolio.statuses,
       this.current(),
     ),
+  );
+
+  /** The technology families of the profile, each resolved with its evidence. */
+  readonly capabilityFamilies: Signal<readonly ResolvedCapabilityFamily[]> = computed(() =>
+    resolveCapabilityFamilies(this.catalog.portfolio.capabilitiesOverview, this.current()),
+  );
+
+  /** The projects outside the suite. */
+  readonly otherWork: Signal<readonly ResolvedOtherWork[]> = computed(() =>
+    resolveOtherWork(this.catalog.portfolio.otherWork, this.current()),
+  );
+
+  /** The whole profile page, resolved in the active language. */
+  readonly about: Signal<ResolvedAbout> = computed(() =>
+    resolveAbout(this.catalog.portfolio.about, this.current()),
   );
 
   readonly contributions: Signal<readonly ResolvedSupportEntry[]> = computed(() =>

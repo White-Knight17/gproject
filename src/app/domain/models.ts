@@ -62,7 +62,12 @@ export interface MediaSlot {
 
 export type ContactKind = 'email' | 'code' | 'chat';
 
-/** A way to reach the owner. The address itself is supplied by the owner. */
+/**
+ * A way to reach the owner.
+ *
+ * The email is the one live channel (S16); every other kind keeps the in-page
+ * anchor until the owner supplies the real address.
+ */
 export interface ContactChannel {
   readonly id: string;
   readonly kind: ContactKind;
@@ -105,6 +110,71 @@ export interface SupportEntry {
 }
 
 /**
+ * One technology family of the profile, with the work that backs it.
+ *
+ * `evidence` says where the family actually runs and `evidenceSource` names that
+ * work in a few words, so the section is never an unanchored keyword list (S13).
+ */
+export interface CapabilityFamily {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly summary: LocalizedText;
+  readonly technologies: readonly string[];
+  readonly evidence: LocalizedText;
+  readonly evidenceSource: string;
+}
+
+/** One project outside the suite: what it is, what it uses and what it shows. */
+export interface OtherWorkEntry {
+  readonly id: string;
+  /** Proper name of the project; it does not translate. */
+  readonly title: string;
+  readonly summary: LocalizedText;
+  readonly stack: readonly string[];
+  /** What the project demonstrates. Never a metric the owner did not report. */
+  readonly note: LocalizedText;
+}
+
+/** One period of the profile, with the role held and what it involved. */
+export interface ExperienceEntry {
+  readonly id: string;
+  readonly period: LocalizedText;
+  readonly role: LocalizedText;
+  readonly bullets: readonly LocalizedText[];
+}
+
+/** One line of the education list. `period` is absent when there is no date. */
+export interface EducationEntry {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly period?: LocalizedText;
+  readonly detail: LocalizedText;
+}
+
+/** One language the owner speaks, and how far it goes. */
+export interface LanguageSkill {
+  readonly id: string;
+  readonly name: LocalizedText;
+  readonly level: LocalizedText;
+}
+
+/** One group of the complete stack: a label and the flat list under it. */
+export interface StackGroup {
+  readonly id: string;
+  readonly label: LocalizedText;
+  readonly items: readonly string[];
+}
+
+/** The profile page content: the person, their periods and the full stack. */
+export interface About {
+  readonly profile: LocalizedText;
+  readonly experience: readonly ExperienceEntry[];
+  readonly education: readonly EducationEntry[];
+  readonly languages: readonly LanguageSkill[];
+  readonly stack: readonly StackGroup[];
+}
+
+/**
  * The home screen content: the person, the suite and the support sections.
  *
  * `ownerDisplayName` is the one field that cannot be translated and cannot be
@@ -114,6 +184,12 @@ export interface SupportEntry {
 export interface Portfolio {
   readonly ownerDisplayName: string;
   readonly apps: readonly PortfolioApp[];
+  /** The technology families of the profile, each with its evidence (S13). */
+  readonly capabilitiesOverview: readonly CapabilityFamily[];
+  /** The projects outside the suite (S14). */
+  readonly otherWork: readonly OtherWorkEntry[];
+  /** The full profile behind `/about` (S15). */
+  readonly about: About;
   readonly contributions: readonly SupportEntry[];
   readonly cafecito: SupportEntry;
 }
@@ -182,6 +258,57 @@ export interface ResolvedPortfolioApp {
   readonly hasPage: boolean;
 }
 
+export interface ResolvedCapabilityFamily {
+  readonly id: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly technologies: readonly string[];
+  readonly evidence: string;
+  readonly evidenceSource: string;
+}
+
+export interface ResolvedOtherWork {
+  readonly id: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly stack: readonly string[];
+  readonly note: string;
+}
+
+export interface ResolvedExperience {
+  readonly id: string;
+  readonly period: string;
+  readonly role: string;
+  readonly bullets: readonly string[];
+}
+
+export interface ResolvedEducation {
+  readonly id: string;
+  readonly title: string;
+  readonly period?: string;
+  readonly detail: string;
+}
+
+export interface ResolvedLanguage {
+  readonly id: string;
+  readonly name: string;
+  readonly level: string;
+}
+
+export interface ResolvedStackGroup {
+  readonly id: string;
+  readonly label: string;
+  readonly items: readonly string[];
+}
+
+export interface ResolvedAbout {
+  readonly profile: string;
+  readonly experience: readonly ResolvedExperience[];
+  readonly education: readonly ResolvedEducation[];
+  readonly languages: readonly ResolvedLanguage[];
+  readonly stack: readonly ResolvedStackGroup[];
+}
+
 export interface ResolvedSupportEntry {
   readonly id: string;
   readonly title: string;
@@ -200,6 +327,9 @@ export interface NavCopy {
   readonly windows: LocalizedText;
   readonly acts: LocalizedText;
   readonly commission: LocalizedText;
+  /** Accessible name of the shell navigation, which links the profile page. */
+  readonly site: LocalizedText;
+  readonly about: LocalizedText;
 }
 
 export interface ToolsCopy {
@@ -263,6 +393,16 @@ export interface NotFoundCopy {
   readonly action: LocalizedText;
 }
 
+/** Copy of the profile page (`/about`), beyond the catalog content itself. */
+export interface AboutCopy extends SectionHeadingCopy {
+  readonly profileLabel: LocalizedText;
+  readonly experienceLabel: LocalizedText;
+  readonly educationLabel: LocalizedText;
+  readonly languagesLabel: LocalizedText;
+  readonly stackLabel: LocalizedText;
+  readonly backHome: LocalizedText;
+}
+
 /** Copy of the portfolio home and of the shared page context. */
 export interface PortfolioCopy {
   readonly kicker: LocalizedText;
@@ -277,9 +417,12 @@ export interface PortfolioCopy {
   readonly imagePending: LocalizedText;
   readonly notAnnounced: LocalizedText;
   readonly notAnnouncedBody: LocalizedText;
-  readonly about: SectionHeadingCopy;
+  readonly capabilities: SectionHeadingCopy;
+  readonly otherWork: SectionHeadingCopy;
+  readonly progress: SectionHeadingCopy;
   readonly aboutNowLabel: LocalizedText;
   readonly aboutNow: LocalizedText;
+  readonly aboutLink: LocalizedText;
   readonly contributions: SectionHeadingCopy;
   readonly cafecito: SectionHeadingCopy;
   readonly ownerSupplies: LocalizedText;
@@ -307,6 +450,7 @@ export interface ShowcaseStrings {
   readonly commission: CommissionCopy;
   readonly footer: FooterCopy;
   readonly portfolio: PortfolioCopy;
+  readonly aboutPage: AboutCopy;
 }
 
 /**

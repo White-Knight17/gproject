@@ -1,5 +1,8 @@
 import {
   findPortfolioApp,
+  resolveAbout,
+  resolveCapabilityFamilies,
+  resolveOtherWork,
   resolveApps,
   resolveCapabilities,
   resolveContactChannels,
@@ -10,10 +13,13 @@ import {
   resolveSupportEntries,
 } from './resolvers';
 import type {
+  About,
   AppSummary,
+  CapabilityFamily,
   Capability,
   ContactChannel,
   MediaSlot,
+  OtherWorkEntry,
   PortfolioApp,
   RoadmapAct,
   SpecRow,
@@ -271,5 +277,137 @@ describe('resolveSupportEntries', () => {
         href: '#contributions-note',
       },
     ]);
+  });
+});
+
+describe('resolveCapabilityFamilies', () => {
+  const families: readonly CapabilityFamily[] = [
+    {
+      id: 'devops-infrastructure',
+      title: { en: 'DevOps & infrastructure', es: 'DevOps e infraestructura' },
+      summary: { en: 'Pipelines and a server at home.', es: 'Pipelines y un servidor en casa.' },
+      technologies: ['Docker', 'GitHub Actions'],
+      evidence: {
+        en: 'A bare-metal server runs Forgejo in containers.',
+        es: 'Un servidor bare-metal corre Forgejo en contenedores.',
+      },
+      evidenceSource: 'Homelab',
+    },
+  ];
+
+  it('keeps the technologies and the evidence source, resolving only the copy', () => {
+    expect(resolveCapabilityFamilies(families, 'es')).toEqual([
+      {
+        id: 'devops-infrastructure',
+        title: 'DevOps e infraestructura',
+        summary: 'Pipelines y un servidor en casa.',
+        technologies: ['Docker', 'GitHub Actions'],
+        evidence: 'Un servidor bare-metal corre Forgejo en contenedores.',
+        evidenceSource: 'Homelab',
+      },
+    ]);
+  });
+});
+
+describe('resolveOtherWork', () => {
+  const entries: readonly OtherWorkEntry[] = [
+    {
+      id: 'cyclop-bot',
+      title: 'Cyclop-Bot',
+      summary: { en: 'An open-source bot.', es: 'Un bot de código abierto.' },
+      stack: ['NestJS', 'Prisma', 'MongoDB'],
+      note: { en: 'It ships its own data layer.', es: 'Publica su propia capa de datos.' },
+    },
+  ];
+
+  it('keeps the project name and the stack untranslated', () => {
+    expect(resolveOtherWork(entries, 'es')).toEqual([
+      {
+        id: 'cyclop-bot',
+        title: 'Cyclop-Bot',
+        summary: 'Un bot de código abierto.',
+        stack: ['NestJS', 'Prisma', 'MongoDB'],
+        note: 'Publica su propia capa de datos.',
+      },
+    ]);
+  });
+});
+
+describe('resolveAbout', () => {
+  const about: About = {
+    profile: { en: 'Full-stack developer.', es: 'Desarrollador full-stack.' },
+    experience: [
+      {
+        id: 'present',
+        period: { en: 'October 2023 – present', es: 'Octubre 2023 – presente' },
+        role: { en: 'Developer & DevOps', es: 'Desarrollador y DevOps' },
+        bullets: [
+          { en: 'Homelab on reused hardware.', es: 'Homelab sobre hardware reutilizado.' },
+        ],
+      },
+    ],
+    education: [
+      {
+        id: 'analista-en-sistemas',
+        title: { en: 'Analista en Sistemas', es: 'Analista en Sistemas' },
+        period: { en: '2020', es: '2020' },
+        detail: { en: 'Systems analysis degree.', es: 'Título en análisis de sistemas.' },
+      },
+      {
+        id: 'self-taught',
+        title: { en: 'Self-taught', es: 'Autodidacta' },
+        detail: { en: 'Ongoing.', es: 'Continuo.' },
+      },
+    ],
+    languages: [
+      {
+        id: 'spanish',
+        name: { en: 'Spanish', es: 'Español' },
+        level: { en: 'Native', es: 'Nativo' },
+      },
+    ],
+    stack: [
+      {
+        id: 'frontend',
+        label: { en: 'Frontend', es: 'Frontend' },
+        items: ['Angular 21+', 'TypeScript'],
+      },
+    ],
+  };
+
+  it('resolves the profile, the periods, the bullets, the languages and the stack', () => {
+    expect(resolveAbout(about, 'es')).toEqual({
+      profile: 'Desarrollador full-stack.',
+      experience: [
+        {
+          id: 'present',
+          period: 'Octubre 2023 – presente',
+          role: 'Desarrollador y DevOps',
+          bullets: ['Homelab sobre hardware reutilizado.'],
+        },
+      ],
+      education: [
+        {
+          id: 'analista-en-sistemas',
+          title: 'Analista en Sistemas',
+          period: '2020',
+          detail: 'Título en análisis de sistemas.',
+        },
+        {
+          id: 'self-taught',
+          title: 'Autodidacta',
+          detail: 'Continuo.',
+        },
+      ],
+      languages: [{ id: 'spanish', name: 'Español', level: 'Nativo' }],
+      stack: [{ id: 'frontend', label: 'Frontend', items: ['Angular 21+', 'TypeScript'] }],
+    });
+  });
+
+  it('omits the period of an education line that has none', () => {
+    const resolved = resolveAbout(about, 'en');
+
+    expect(resolved.education[0]).toHaveProperty('period', '2020');
+    expect(resolved.education[1]).not.toHaveProperty('period');
   });
 });

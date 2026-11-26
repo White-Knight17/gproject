@@ -6,9 +6,9 @@
 }
 
 /*
- * The shell header carries the wordmark and the two tools only. Section links
- * live on the page that owns those sections (the program page), so a route
- * never offers an anchor that does not exist there.
+ * The shell header carries the wordmark, the profile link and the two tools.
+ * In-page section links live on the page that owns those sections (the program
+ * page), so a route never offers an anchor that does not exist there.
  */
 .top {
   border-bottom: 1px solid var(--line);
@@ -53,6 +53,37 @@
   color: var(--celadon);
 }
 
+.top-nav {
+  display: flex;
+  align-items: center;
+  grid-column: 1;
+  justify-self: start;
+}
+
+.nav-link {
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dim);
+  padding: 0.32rem 0.15rem;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--line-2);
+}
+
+.nav-link.is-current {
+  color: var(--gold-2);
+  border-bottom-color: var(--gold);
+}
+
 .tools {
   display: flex;
   gap: 0.3rem;
@@ -93,13 +124,20 @@
     padding-block: 0.5rem 0.6rem;
   }
 
+  .top-nav {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
   .brand {
     grid-column: 1;
+    grid-row: 1;
     justify-self: start;
   }
 
   .tools {
     grid-column: 2;
+    grid-row: 1;
   }
 }
 

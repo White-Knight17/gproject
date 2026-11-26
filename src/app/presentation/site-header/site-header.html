@@ -8,6 +8,10 @@
       <span class="brand-name">{{ wordmark().lead }}@if (wordmark().dot) {<i class="brand-dot">{{ wordmark().dot }}</i>}{{ wordmark().tail }}</span>
     </a>
 
+    <nav class="top-nav" [attr.aria-label]="t(nav.site)">
+      <a class="nav-link" routerLink="/about" routerLinkActive="is-current" ariaCurrentWhenActive="page">{{ t(nav.about) }}</a>
+    </nav>
+
     <div class="tools">
       <button class="tgl" type="button" [attr.aria-pressed]="language.isSpanish()" (click)="language.toggle()">
         <span class="sr-only">{{ t(strings.tools.language) }}</span>

@@ -122,3 +122,48 @@ button's centre. Reduced motion and platforms without the API commit the theme i
 requests for the active theme are ignored. Evidence: `ng test` 18 files / 143 tests green (4 new cases:
 the transition runs, the circle is staged, reduced motion skips it, a same-theme request is a no-op),
 `ng build` exit 0, and the compiled stylesheet contains `theme-reveal` / `view-transition-new`.
+
+**S13 — The portfolio sells the person, not only the program.**
+The CV (reviewed by the parent, not copied into the repo) shows a full-stack profile far wider
+than the current copy states: NestJS backend with Clean/Hexagonal architecture, DevOps with Docker,
+Kubernetes, GitHub Actions and an on-premise homelab, Angular with SSR and GSAP, and AI Solutions
+with custom skills, MCP and a self-built evaluation harness. The home screen must carry that breadth
+as **capabilities with evidence**, never as an unanchored keyword list.
+
+**S14 — Two new sections on the home screen: capabilities and other work.**
+Four capability families, each naming its technologies and the real work behind them (Architecture &
+backend, DevOps & infrastructure, Frontend, AI solutions). A second section lists the other projects
+with context: Centaurus Bot, Cyclop-Bot, Perfil-GG and the self-hosted homelab. Every claim comes
+from the CV; no invented metrics.
+
+**S15 — A dedicated `/about` page.**
+Profile, experience with dates, education, languages and the complete grouped stack. The home stays
+compact; the detail lives here.
+
+**S16 — Positioning and published contact.**
+The hero presents **"Desarrollador Full-Stack & DevOps" / "Full-Stack Developer & DevOps"**. Published
+contact is the owner's **email only**; GitHub, the previous portfolio site and the location stay off
+the page until the owner says otherwise. The `mailto:` is the single live channel; the other two
+channel slots keep their owner-supplies note instead of a fake address.
+
+**L6** — Owner instruction (verbatim): "Primero necesitos que me conozcas. quiero que revises mi cv que
+esta /home/bigboss/Documentos/Obsidian/CV/German Giorgio.pdf. Ya que te basas en lo que hice en el
+gmusic, y para que vean que tengo mas conocimientos y asi tambien poder venderme y que me puedan
+contratar mejor." Decisions taken with the owner: publish the email only; add capabilities and other
+work; structure home + `/about`; position as Full-Stack & DevOps. Not taken: GitHub link, previous
+portfolio link, location, CV download, education on the home screen. The parent read the CV read-only
+and transcribed the facts into the catalog; the PDF itself is not added to the repository.
+
+**L7** — S13-S16 landed. Catalog gained four capability families (architecture & backend, DevOps &
+infrastructure, frontend, AI solutions — each with its technology list and an evidence line), four
+other-work entries (Centaurus Bot, Cyclop-Bot, Perfil-GG, homelab), a `stackGroups` block and an
+`about` block with two experience periods, three education lines and two languages. The email channel
+is live as `mailto:`; GitHub, the previous portfolio site and the location stay off the page. The hero
+positioning is `Desarrollador Full-Stack & DevOps`. New route `/about` (lazy, declared before
+`apps/:slug`) and two home sections (`capabilities-overview`, `other-work`); the old about/progress
+block became Progress and links to the profile page; the shell header gained a `/about` link.
+The parent added the two stack groups the CV carries but the brief omitted — **Testing & QA**
+(Playwright, Vitest, unit, integration, test harness) and **Tools & version control** (Git, GitHub,
+Forgejo, npm, Bun, UML, Neovim) — taking the grouped stack from five to seven.
+Evidence: `ng test` 21 files / 193 tests green, `ng build` exit 0, `tsc --noEmit` clean (app and spec),
+and no `github.com/White`, `vercel.app` or location string anywhere in `src/`.

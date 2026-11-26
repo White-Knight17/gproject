@@ -108,10 +108,28 @@ describe('LanguageService', () => {
       'docs/ROADMAP.md',
     ]);
     expect(service.contactChannels().map((channel) => channel.href)).toEqual([
-      '#contact',
+      'mailto:germangiorgio1998@gmail.com',
       '#contact',
       '#contact',
     ]);
+  });
+
+  it('resolves the profile blocks through the same language signal', () => {
+    const service = new LanguageService();
+
+    expect(service.capabilityFamilies()).toHaveLength(4);
+    expect(service.otherWork()).toHaveLength(4);
+    expect(service.about().stack).toHaveLength(7);
+    expect(service.about().experience[0]?.period).toBe('October 2023 – present');
+
+    service.setLanguage('es');
+
+    expect(service.capabilityFamilies()[0]?.title).toBe('Arquitectura y backend');
+    expect(service.capabilityFamilies()[0]?.technologies[0]).toBe('Clean Architecture');
+    expect(service.otherWork()[0]?.summary).toContain('notificaciones');
+    expect(service.about().experience[0]?.period).toBe('Octubre 2023 – presente');
+    expect(service.about().languages[1]?.level).toBe('Lectura técnica y traducción');
+    expect(service.catalog.strings.aboutPage.experienceLabel.es).toBe('Experiencia');
   });
 
   it('still constructs when storage access throws', () => {

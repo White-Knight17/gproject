@@ -1,4 +1,4 @@
-import type { ShowcaseCatalog } from '../domain/models';
+import type { About, CapabilityFamily, OtherWorkEntry, ShowcaseCatalog, StackGroup } from '../domain/models';
 
 /**
  * PLACEHOLDER — the owner replaces this with the real first name and surname.
@@ -17,6 +17,311 @@ export const OWNER_NAME_PLACEHOLDER = 'Germán A. Giorgio';
  * come from the product repository, and the contact channels keep the artboard's
  * honest `#contact` placeholder until the owner supplies real addresses.
  */
+/**
+ * The four technology families of the profile (S13), with the work behind each.
+ *
+ * `technologies` is the complete list the profile establishes: nothing is added
+ * to make a family look wider. `evidence` and `evidenceSource` keep it anchored
+ * to a real project, so the home screen never shows a bare keyword list.
+ */
+const capabilityFamilies: readonly CapabilityFamily[] = [
+  {
+    id: 'architecture-backend',
+    title: { en: 'Architecture & backend', es: 'Arquitectura y backend' },
+    summary: {
+      en: 'Services built around Clean Architecture and Hexagonal boundaries: modules that can be replaced, patterns that survive the next feature.',
+      es: 'Servicios construidos sobre Clean Architecture y fronteras Hexagonales: módulos que se pueden reemplazar, patrones que sobreviven a la próxima función.',
+    },
+    technologies: [
+      'Clean Architecture',
+      'Hexagonal',
+      'Microservices',
+      'Modular architecture',
+      'Design patterns',
+      'NestJS',
+      'Express',
+      'Node.js',
+      'REST',
+      'WebSockets',
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB',
+      'Prisma',
+      'Mongoose',
+      'Drizzle',
+    ],
+    evidence: {
+      en: 'Centaurus Bot and Cyclop-Bot: NestJS services that keep domain, adapters and data access apart from each other.',
+      es: 'Centaurus Bot y Cyclop-Bot: servicios NestJS que mantienen separados el dominio, los adaptadores y el acceso a datos.',
+    },
+    evidenceSource: 'Centaurus Bot · Cyclop-Bot',
+  },
+  {
+    id: 'devops-infrastructure',
+    title: { en: 'DevOps & infrastructure', es: 'DevOps e infraestructura' },
+    summary: {
+      en: 'Images, pipelines and a server at home: the same container runs on my desk and on the machine that actually serves it.',
+      es: 'Imágenes, pipelines y un servidor en casa: el mismo contenedor corre en mi escritorio y en la máquina que realmente lo sirve.',
+    },
+    technologies: [
+      'Docker',
+      'Docker Compose',
+      'Kubernetes',
+      'GitHub Actions',
+      'CI/CD',
+      'n8n',
+      'Ubuntu Server',
+      'Arch Linux',
+      'On-premise homelab',
+    ],
+    evidence: {
+      en: 'A bare-metal server built on reused hardware (an Intel i3) runs Forgejo, Nextcloud, Navidrome, Taskview and n8n in containers.',
+      es: 'Un servidor bare-metal armado con hardware reutilizado (un Intel i3) corre Forgejo, Nextcloud, Navidrome, Taskview y n8n en contenedores.',
+    },
+    evidenceSource: 'Homelab · Intel i3',
+  },
+  {
+    id: 'frontend',
+    title: { en: 'Frontend', es: 'Frontend' },
+    summary: {
+      en: 'Angular interfaces that ship as real pages: typed, signal-driven and measured instead of guessed.',
+      es: 'Interfaces Angular que se publican como páginas reales: tipadas, con signals y medidas en lugar de supuestas.',
+    },
+    technologies: [
+      'Angular 21+',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'SCSS',
+      'Server-side rendering',
+      'Angular Material',
+      'GSAP',
+    ],
+    evidence: {
+      en: 'Perfil-GG renders on the server and animates with GSAP; this site is the same stack, written spec first.',
+      es: 'Perfil-GG se renderiza en el servidor y anima con GSAP; este sitio usa el mismo stack, escrito desde la especificación.',
+    },
+    evidenceSource: 'Perfil-GG · this site',
+  },
+  {
+    id: 'ai-solutions',
+    title: { en: 'AI solutions', es: 'Soluciones de IA' },
+    summary: {
+      en: 'Agents that take the repetitive part of the work, with a harness to tell whether they actually helped.',
+      es: 'Agentes que se llevan la parte repetitiva del trabajo, con un arnés para saber si de verdad ayudaron.',
+    },
+    technologies: [
+      'AI agents',
+      'Custom skills',
+      'Prompt engineering',
+      'Model Context Protocol',
+      'LLM APIs (OpenAI, Claude)',
+      'Self-built evaluation harness',
+    ],
+    evidence: {
+      en: 'Autonomous workflows in daily use: custom skills, MCP tools, and an evaluation harness I built to check the output.',
+      es: 'Flujos autónomos en uso diario: skills propias, herramientas MCP y un arnés de evaluación que construí para verificar la salida.',
+    },
+    evidenceSource: 'Daily workflows',
+  },
+];
+
+/**
+ * The complete stack of the profile, grouped: one group per family plus the
+ * method group the CV also establishes. The four family groups reuse the very
+ * same lists, so the two screens can never drift apart.
+ */
+const stackGroups: readonly StackGroup[] = [
+  ...capabilityFamilies.map((family) => ({
+    id: family.id,
+    label: family.title,
+    items: family.technologies,
+  })),
+  {
+    id: 'testing',
+    label: { en: 'Testing & QA', es: 'Testing y QA' },
+    items: [
+      'Playwright (E2E)',
+      'Vitest',
+      'Unit testing',
+      'Integration testing',
+      'Test harness',
+    ],
+  },
+  {
+    id: 'tools',
+    label: { en: 'Tools & version control', es: 'Herramientas y control de versiones' },
+    items: ['Git', 'GitHub', 'Forgejo', 'npm', 'Bun', 'UML', 'Neovim'],
+  },
+  {
+    id: 'methods',
+    label: { en: 'Methods & workflow', es: 'Métodos y flujo de trabajo' },
+    items: [
+      'Agile methods',
+      'Code review',
+      'Feature branches & pull requests',
+      'Spec-driven development assisted by AI agents',
+    ],
+  },
+];
+
+/** The projects outside the suite (S14): what they are, what they use, what they show. */
+const otherWork: readonly OtherWorkEntry[] = [
+  {
+    id: 'centaurus-bot',
+    title: 'Centaurus Bot',
+    summary: {
+      en: 'A Discord, Twitch and YouTube bot: real-time notifications pulled from third-party APIs, and turn-based gamification with leaderboards.',
+      es: 'Un bot de Discord, Twitch y YouTube: notificaciones en tiempo real tomadas de APIs de terceros y gamificación por turnos con tablas de posiciones.',
+    },
+    stack: ['NestJS', 'TypeScript', 'MongoDB', 'Clean Architecture', 'Docker', 'GitHub Actions'],
+    note: {
+      en: 'What it demonstrates: a modular backend that talks to three platforms at once, ships through a pipeline and keeps the game state consistent.',
+      es: 'Lo que demuestra: un backend modular que habla con tres plataformas a la vez, se publica por un pipeline y mantiene coherente el estado del juego.',
+    },
+  },
+  {
+    id: 'cyclop-bot',
+    title: 'Cyclop-Bot',
+    summary: {
+      en: 'An open-source bot: image generation of its own, XP and levels, and structured logging that can still be read after the fact.',
+      es: 'Un bot de código abierto: generación de imágenes propia, XP y niveles, y registro estructurado que se puede leer después de los hechos.',
+    },
+    stack: ['NestJS', 'Necord', 'Prisma', 'MongoDB', 'Custom image generation', 'Winston', 'Docker Compose'],
+    note: {
+      en: 'What it demonstrates: publishing an open-source project with its data layer, its logging and its containers kept in order.',
+      es: 'Lo que demuestra: publicar un proyecto abierto con su capa de datos, su registro y sus contenedores en orden.',
+    },
+  },
+  {
+    id: 'perfil-gg',
+    title: 'Perfil-GG',
+    summary: {
+      en: 'A portfolio built as a real front end: Angular 21 with server-side rendering for SEO, GSAP for the motion, and a Node/Express side.',
+      es: 'Un portafolio construido como front end real: Angular 21 con renderizado en servidor para SEO, GSAP para el movimiento y un lado Node/Express.',
+    },
+    stack: ['Angular 21', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Server-side rendering', 'GSAP'],
+    note: {
+      en: 'What it demonstrates: server-side rendering for SEO with a Lighthouse score of 95+ (the owner’s own report), and spec-driven development assisted by AI agents.',
+      es: 'Lo que demuestra: renderizado en servidor para SEO con 95+ en Lighthouse (dato del propio dueño) y desarrollo guiado por especificación asistido por agentes de IA.',
+    },
+  },
+  {
+    id: 'homelab',
+    title: 'Homelab',
+    summary: {
+      en: 'Self-hosted infrastructure on a bare-metal server built from reused hardware: Forgejo, Nextcloud, Navidrome, Taskview and n8n in containers.',
+      es: 'Infraestructura autoalojada en un servidor bare-metal armado con hardware reutilizado: Forgejo, Nextcloud, Navidrome, Taskview y n8n en contenedores.',
+    },
+    stack: ['Docker', 'Docker Compose', 'Ubuntu Server', 'Arch Linux', 'Bare-metal server'],
+    note: {
+      en: 'What it demonstrates: the services I depend on run on hardware I own, and I am the one on call when they fail.',
+      es: 'Lo que demuestra: los servicios de los que dependo corren en hardware propio, y soy yo quien atiende cuando fallan.',
+    },
+  },
+];
+
+/** The full profile behind `/about` (S15). Every line comes from the CV. */
+const about: About = {
+  profile: {
+    en: 'Full-stack developer working on Linux software, backend services and the infrastructure that runs them. I build with NestJS and Clean Architecture on the server, Angular on the client, Docker and GitHub Actions on the way out, and I keep a homelab where the same stack runs for real.',
+    es: 'Desarrollador full-stack trabajando en software Linux, servicios de backend y la infraestructura que los sostiene. Construyo con NestJS y Clean Architecture en el servidor, Angular en el cliente, Docker y GitHub Actions en la salida, y mantengo un homelab donde el mismo stack corre de verdad.',
+  },
+  experience: [
+    {
+      id: 'present',
+      period: { en: 'October 2023 – present', es: 'Octubre 2023 – presente' },
+      role: {
+        en: 'Autonomous full-stack developer & DevOps',
+        es: 'Desarrollador full-stack y DevOps autónomo',
+      },
+      bullets: [
+        {
+          en: 'Self-hosted homelab on a bare-metal server: Forgejo, Nextcloud, Navidrome, Taskview and n8n in containers, on Arch Linux and Ubuntu Server.',
+          es: 'Homelab autoalojado en un servidor bare-metal: Forgejo, Nextcloud, Navidrome, Taskview y n8n en contenedores, sobre Arch Linux y Ubuntu Server.',
+        },
+        {
+          en: 'AI solutions in daily use: agents, custom skills, MCP tools and an evaluation harness I built and maintain.',
+          es: 'Soluciones de IA en uso diario: agentes, skills propias, herramientas MCP y un arnés de evaluación que construí y mantengo.',
+        },
+        {
+          en: 'Centaurus Bot: Discord, Twitch and YouTube notifications over real-time third-party APIs, plus turn-based gamification.',
+          es: 'Centaurus Bot: notificaciones de Discord, Twitch y YouTube sobre APIs de terceros en tiempo real, más gamificación por turnos.',
+        },
+        {
+          en: 'Cyclop-Bot: an open-source bot with Prisma, MongoDB, custom image generation and Winston structured logging.',
+          es: 'Cyclop-Bot: un bot de código abierto con Prisma, MongoDB, generación de imágenes propia y registro estructurado con Winston.',
+        },
+        {
+          en: 'Perfil-GG: an Angular portfolio with server-side rendering for SEO, a Lighthouse score of 95+ and GSAP animation.',
+          es: 'Perfil-GG: un portafolio Angular con renderizado en servidor para SEO, 95+ en Lighthouse y animación con GSAP.',
+        },
+      ],
+    },
+    {
+      id: 'before-2023',
+      period: { en: 'Before October 2023', es: 'Antes de octubre de 2023' },
+      role: {
+        en: 'Full-stack developer, projects and open-source contributions',
+        es: 'Desarrollador full-stack, proyectos y contribuciones de código abierto',
+      },
+      bullets: [
+        {
+          en: 'REST APIs and third-party integrations on modular architectures.',
+          es: 'APIs REST e integraciones de terceros sobre arquitecturas modulares.',
+        },
+        {
+          en: 'Web performance work and refactoring of legacy code.',
+          es: 'Trabajo de rendimiento web y refactorización de código heredado.',
+        },
+        {
+          en: 'Agile methods, code review, feature branches and pull requests.',
+          es: 'Métodos ágiles, revisión de código, ramas de funcionalidad y pull requests.',
+        },
+      ],
+    },
+  ],
+  education: [
+    {
+      id: 'analista-en-sistemas',
+      title: { en: 'Analista en Sistemas', es: 'Analista en Sistemas' },
+      period: { en: '2020', es: '2020' },
+      detail: { en: 'Systems analysis degree.', es: 'Título en análisis de sistemas.' },
+    },
+    {
+      id: 'testing-and-ai',
+      title: {
+        en: 'Testing and AI-assisted development course',
+        es: 'Curso de testing y desarrollo asistido por IA',
+      },
+      detail: { en: 'From zero to production.', es: 'De cero a producción.' },
+    },
+    {
+      id: 'self-taught',
+      title: { en: 'Self-taught, continuous', es: 'Autodidacta, continuo' },
+      detail: {
+        en: 'Software architecture, DevOps and AI solutions, in ongoing self-directed work.',
+        es: 'Arquitectura de software, DevOps y soluciones de IA, en trabajo autodirigido y continuo.',
+      },
+    },
+  ],
+  languages: [
+    {
+      id: 'spanish',
+      name: { en: 'Spanish', es: 'Español' },
+      level: { en: 'Native', es: 'Nativo' },
+    },
+    {
+      id: 'english',
+      name: { en: 'English', es: 'Inglés' },
+      level: {
+        en: 'Technical reading and translation',
+        es: 'Lectura técnica y traducción',
+      },
+    },
+  ],
+  stack: stackGroups,
+};
+
 export const showcaseCatalog: ShowcaseCatalog = {
   neutral: {
     brandName: 'G·Production',
@@ -40,6 +345,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
       windows: { en: 'Windows', es: 'Ventanas' },
       acts: { en: 'Acts', es: 'Actos' },
       commission: { en: 'Commission', es: 'Encargo' },
+      site: { en: 'Site', es: 'Sitio' },
+      about: { en: 'About', es: 'Sobre mí' },
     },
     tools: {
       language: { en: 'Language: English / Spanish', es: 'Idioma: inglés / español' },
@@ -134,8 +441,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         es: 'Construyo software para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. Abierto a freelance y a tiempo completo.',
       },
       note: {
-        en: 'No address is shown here: the owner supplies the email, repository and chat links before this page publishes. Until then these buttons lead back to this section.',
-        es: 'Acá no hay direcciones: el dueño define el correo, los repositorios y el chat antes de publicar la página. Mientras tanto, estos botones vuelven a esta sección.',
+        en: 'The email above is live. The repository and chat links arrive when the owner supplies them; until then those two buttons lead back to this section.',
+        es: 'El correo de arriba está activo. Los enlaces de repositorio y chat llegan cuando el dueño los entregue; mientras tanto esos dos botones vuelven a esta sección.',
       },
     },
     footer: {
@@ -148,8 +455,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
     portfolio: {
       kicker: { en: 'Portfolio · White Knight', es: 'Portafolio · White Knight' },
       role: {
-        en: 'Software developer · Linux software · IA Solutions',
-        es: 'Desarrollador software · Linux · IA Solutions',
+        en: 'Full-Stack Developer & DevOps',
+        es: 'Desarrollador Full-Stack & DevOps',
       },
       intro: {
         en: 'I build Linux programs end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. G·Production is the roof they all sit under, and G-Music is the first one out of the door.',
@@ -185,15 +492,34 @@ export const showcaseCatalog: ShowcaseCatalog = {
         en: 'The seat is reserved and the page exists so the address never rots; the program itself is not announced, so there is nothing to show yet.',
         es: 'La butaca está reservada y la página existe para que la dirección no quede muerta; el programa no está anunciado, así que todavía no hay nada que mostrar.',
       },
-      about: {
-        kicker: { en: 'About', es: 'Sobre esto' },
-        title: { en: 'What this is,', es: 'Qué es esto,' },
+      capabilities: {
+        kicker: { en: 'Capabilities', es: 'Capacidades' },
+        title: { en: 'Four families,', es: 'Cuatro familias,' },
+        titleEmphasis: { en: 'each with the work behind it.', es: 'cada una con el trabajo detrás.' },
+        intro: {
+          en: 'Not a keyword list. Every family below names the stack it uses and points at the project or the machine where that stack actually runs.',
+          es: 'No es una lista de palabras clave. Cada familia de abajo nombra el stack que usa y señala el proyecto o la máquina donde ese stack corre de verdad.',
+        },
+      },
+      otherWork: {
+        kicker: { en: 'Other work', es: 'Otro trabajo' },
+        title: { en: 'More than', es: 'Más que' },
+        titleEmphasis: { en: 'one suite.', es: 'una sola suite.' },
+        intro: {
+          en: 'Bots, a portfolio and the server underneath all of it. Each card says what the project is, what it is built with, and what it demonstrates.',
+          es: 'Bots, un portafolio y el servidor que sostiene todo. Cada tarjeta dice qué es el proyecto, con qué está construido y qué demuestra.',
+        },
+      },
+      progress: {
+        kicker: { en: 'Progress', es: 'Progreso' },
+        title: { en: 'What this house is,', es: 'Qué es esta casa,' },
         titleEmphasis: { en: 'and where it stands.', es: 'y en qué punto está.' },
         intro: {
           en: 'G·Production is the umbrella for my Linux programs: one roof, one playbill, and one honest page per program. Each page says what the program does today and what it is still missing.',
           es: 'G·Production es el paraguas de mis programas Linux: un techo, un programa de mano y una página honesta por programa. Cada página dice lo que el programa hace hoy y lo que todavía le falta.',
         },
       },
+      aboutLink: { en: 'Read the full profile', es: 'Leer el perfil completo' },
       aboutNowLabel: { en: 'Right now', es: 'Ahora mismo' },
       aboutNow: {
         en: 'G-Music 3.0.0 is shipped and being polished from daily use. This site is growing into the portfolio that lists every program as it arrives. No date below was announced by anyone but the project itself.',
@@ -218,8 +544,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         },
       },
       ownerSupplies: {
-        en: 'No address is shown yet: the owner supplies the email, repository, chat and funding links before this page publishes. Until then these buttons return to this note.',
-        es: 'Todavía no hay direcciones: el dueño entrega el correo, los repositorios, el chat y los enlaces de apoyo antes de publicar esta página. Mientras tanto, estos botones vuelven a esta nota.',
+        en: 'No funding or repository address is shown yet: the owner supplies those links before these sections publish. Until then these buttons return to this note.',
+        es: 'Todavía no hay direcciones de repositorio ni de financiamiento: el dueño las entrega antes de publicar estas secciones. Mientras tanto, estos botones vuelven a esta nota.',
       },
       contact: {
         kicker: { en: 'Contact', es: 'Contacto' },
@@ -230,8 +556,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
           es: 'Construyo software Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. Abierto a freelance y a tiempo completo.',
         },
         note: {
-          en: 'No address is shown here: the owner supplies the email, repository and chat links before this page publishes. Until then these buttons lead back to this section.',
-          es: 'Acá no hay direcciones: el dueño define el correo, los repositorios y el chat antes de publicar la página. Mientras tanto, estos botones vuelven a esta sección.',
+          en: 'The email is live. The repository and chat links arrive when the owner supplies them; until then those two channels lead back to this section.',
+          es: 'El correo está activo. Los enlaces de repositorio y chat llegan cuando el dueño los entregue; mientras tanto esos dos canales vuelven a esta sección.',
         },
       },
       backHome: { en: 'Back to the portfolio', es: 'Volver al portafolio' },
@@ -244,6 +570,24 @@ export const showcaseCatalog: ShowcaseCatalog = {
         },
         action: { en: 'Back to the portfolio', es: 'Volver al portafolio' },
       },
+    },
+    aboutPage: {
+      kicker: { en: 'Profile', es: 'Perfil' },
+      title: { en: 'Full-stack,', es: 'Full-stack,' },
+      titleEmphasis: {
+        en: 'from the database to the server room.',
+        es: 'desde la base de datos hasta el cuarto de servidores.',
+      },
+      intro: {
+        en: 'Backend services, Angular interfaces, containers and the machine they run on. This page is the long version of the home screen: the periods, the education and the whole stack in one place.',
+        es: 'Servicios de backend, interfaces Angular, contenedores y la máquina donde corren. Esta página es la versión larga del inicio: los períodos, la formación y todo el stack en un mismo lugar.',
+      },
+      profileLabel: { en: 'Profile', es: 'Perfil' },
+      experienceLabel: { en: 'Experience', es: 'Experiencia' },
+      educationLabel: { en: 'Education', es: 'Formación' },
+      languagesLabel: { en: 'Languages', es: 'Idiomas' },
+      stackLabel: { en: 'Stack', es: 'Stack' },
+      backHome: { en: 'Back to the portfolio', es: 'Volver al portafolio' },
     },
   },
 
@@ -513,7 +857,7 @@ export const showcaseCatalog: ShowcaseCatalog = {
       kind: 'email',
       label: { en: 'Email', es: 'Correo' },
       action: { en: 'Write to me', es: 'Escribime' },
-      href: '#contact',
+      href: 'mailto:germangiorgio1998@gmail.com',
     },
     {
       id: 'code',
@@ -549,6 +893,9 @@ export const showcaseCatalog: ShowcaseCatalog = {
 
   portfolio: {
     ownerDisplayName: OWNER_NAME_PLACEHOLDER,
+    capabilitiesOverview: capabilityFamilies,
+    otherWork,
+    about,
     apps: [
       {
         slug: 'g-music',

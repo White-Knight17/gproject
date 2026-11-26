@@ -174,15 +174,32 @@ describe('showcaseCatalog media slots', () => {
 });
 
 describe('showcaseCatalog contact channels', () => {
-  it('offers the three artboard channels without inventing an address', () => {
+  it('publishes the owner email as the only live channel', () => {
     expect(showcaseCatalog.contactChannels.map((channel) => channel.kind)).toEqual([
       'email',
       'code',
       'chat',
     ]);
-    expect(
-      showcaseCatalog.contactChannels.filter((channel) => channel.href !== '#contact'),
-    ).toEqual([]);
+
+    const email = showcaseCatalog.contactChannels.find((channel) => channel.kind === 'email');
+
+    expect(email?.href).toBe('mailto:germangiorgio1998@gmail.com');
+  });
+
+  it('keeps the two channels the owner has not supplied on the in-page anchor', () => {
+    const pending = showcaseCatalog.contactChannels.filter((channel) => channel.kind !== 'email');
+
+    expect(pending.length).toBe(2);
+    expect(pending.filter((channel) => channel.href !== '#contact')).toEqual([]);
+  });
+
+  it('names no other address: no profile, no second mail, no place', () => {
+    const strings = collectStrings(showcaseCatalog).join('\n');
+
+    expect(strings).not.toContain('github.com');
+    expect(strings).not.toContain('http://');
+    expect(strings).not.toContain('https://');
+    expect(strings).not.toMatch(/\b(located in|based in|ubicad[oa] en)\b/i);
   });
 });
 
@@ -247,5 +264,220 @@ describe('showcaseCatalog portfolio', () => {
     expect(note.en.trim().length).toBeGreaterThan(0);
     expect(note.es.trim().length).toBeGreaterThan(0);
     expect(note.en).not.toBe(note.es);
+  });
+});
+
+describe('showcaseCatalog capability families', () => {
+  const families = showcaseCatalog.portfolio.capabilitiesOverview;
+
+  it('states the four families of the profile, in order', () => {
+    expect(families.map((family) => family.id)).toEqual([
+      'architecture-backend',
+      'devops-infrastructure',
+      'frontend',
+      'ai-solutions',
+    ]);
+  });
+
+  it('gives every family a title, a summary, evidence and the work behind it, in both idioms', () => {
+    for (const family of families) {
+      expect(family.title.en.trim().length).toBeGreaterThan(0);
+      expect(family.title.es.trim().length).toBeGreaterThan(0);
+      expect(family.summary.en.trim().length).toBeGreaterThan(0);
+      expect(family.summary.es.trim().length).toBeGreaterThan(0);
+      expect(family.evidence.en.trim().length).toBeGreaterThan(0);
+      expect(family.evidence.es.trim().length).toBeGreaterThan(0);
+      expect(family.evidenceSource.trim().length).toBeGreaterThan(0);
+      expect(family.summary.en).not.toBe(family.summary.es);
+    }
+  });
+
+  it('publishes exactly the technologies the profile establishes, adding none', () => {
+    expect(families[0]?.technologies).toEqual([
+      'Clean Architecture',
+      'Hexagonal',
+      'Microservices',
+      'Modular architecture',
+      'Design patterns',
+      'NestJS',
+      'Express',
+      'Node.js',
+      'REST',
+      'WebSockets',
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB',
+      'Prisma',
+      'Mongoose',
+      'Drizzle',
+    ]);
+
+    expect(families[1]?.technologies).toEqual([
+      'Docker',
+      'Docker Compose',
+      'Kubernetes',
+      'GitHub Actions',
+      'CI/CD',
+      'n8n',
+      'Ubuntu Server',
+      'Arch Linux',
+      'On-premise homelab',
+    ]);
+
+    expect(families[2]?.technologies).toEqual([
+      'Angular 21+',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'SCSS',
+      'Server-side rendering',
+      'Angular Material',
+      'GSAP',
+    ]);
+
+    expect(families[3]?.technologies).toEqual([
+      'AI agents',
+      'Custom skills',
+      'Prompt engineering',
+      'Model Context Protocol',
+      'LLM APIs (OpenAI, Claude)',
+      'Self-built evaluation harness',
+    ]);
+  });
+
+  it('points the infrastructure evidence at the homelab, never at a cloud account', () => {
+    const infrastructure = families.find((family) => family.id === 'devops-infrastructure');
+
+    expect(infrastructure?.evidence.en).toContain('Intel i3');
+    expect(infrastructure?.evidence.en).toContain('Forgejo');
+    expect(infrastructure?.evidence.en).toContain('Navidrome');
+    expect(infrastructure?.evidence.es).toContain('Intel i3');
+  });
+});
+
+describe('showcaseCatalog other work', () => {
+  const work = showcaseCatalog.portfolio.otherWork;
+
+  it('lists the four projects of the profile, in order', () => {
+    expect(work.map((entry) => entry.id)).toEqual([
+      'centaurus-bot',
+      'cyclop-bot',
+      'perfil-gg',
+      'homelab',
+    ]);
+    expect(work.map((entry) => entry.title)).toEqual([
+      'Centaurus Bot',
+      'Cyclop-Bot',
+      'Perfil-GG',
+      'Homelab',
+    ]);
+  });
+
+  it('gives every entry a summary, a non-empty stack and a note saying what it demonstrates', () => {
+    for (const entry of work) {
+      expect(entry.summary.en.trim().length).toBeGreaterThan(0);
+      expect(entry.summary.es.trim().length).toBeGreaterThan(0);
+      expect(entry.stack.length).toBeGreaterThan(0);
+      expect(entry.note.en.trim().length).toBeGreaterThan(0);
+      expect(entry.note.es.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('invents no participation metric and no date', () => {
+    const strings = ([] as string[]).concat(
+      ...work.map((entry) => [
+        entry.summary.en,
+        entry.summary.es,
+        entry.note.en,
+        entry.note.es,
+        ...entry.stack,
+      ]),
+    ).join('\n');
+
+    expect(strings).not.toMatch(/\d+\s*(stars?|downloads?|users?|estrellas?|descargas?|usuarios?)/i);
+    expect(strings).not.toMatch(/\b(19|20)\d{2}\b/);
+  });
+
+  it('keeps the GitHub Actions pipeline a technology, never a profile address', () => {
+    const stacks = work.flatMap((entry) => entry.stack);
+
+    expect(stacks).toContain('GitHub Actions');
+    expect(stacks.filter((item) => item.includes('github.com'))).toEqual([]);
+  });
+});
+
+describe('showcaseCatalog about profile', () => {
+  const about = showcaseCatalog.portfolio.about;
+
+  it('states a profile paragraph in both languages', () => {
+    expect(about.profile.en.trim().length).toBeGreaterThan(0);
+    expect(about.profile.es.trim().length).toBeGreaterThan(0);
+  });
+
+  it('carries the two experience periods with their roles and bullets', () => {
+    expect(about.experience.map((entry) => entry.id)).toEqual(['present', 'before-2023']);
+    expect(about.experience[0]?.period.en).toBe('October 2023 – present');
+    expect(about.experience[1]?.period.en).toBe('Before October 2023');
+
+    for (const entry of about.experience) {
+      expect(entry.role.en.trim().length).toBeGreaterThan(0);
+      expect(entry.role.es.trim().length).toBeGreaterThan(0);
+      expect(entry.bullets.length).toBeGreaterThan(0);
+
+      for (const bullet of entry.bullets) {
+        expect(bullet.en.trim().length).toBeGreaterThan(0);
+        expect(bullet.es.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('places the homelab, the AI work, Centaurus, Cyclop-Bot and Perfil-GG in the current period', () => {
+    const current = about.experience[0]?.bullets.map((bullet) => bullet.en).join(' ') ?? '';
+
+    for (const work of ['homelab', 'AI', 'Centaurus Bot', 'Cyclop-Bot', 'Perfil-GG']) {
+      expect(current).toContain(work);
+    }
+  });
+
+  it('states the education lines and the languages of the profile', () => {
+    expect(about.education.map((entry) => entry.id)).toEqual([
+      'analista-en-sistemas',
+      'testing-and-ai',
+      'self-taught',
+    ]);
+    expect(about.education[0]?.title.en).toBe('Analista en Sistemas');
+    expect(about.education[0]?.period?.en).toBe('2020');
+    expect(about.education[1]?.title.en).toContain('Testing and AI-assisted development');
+
+    expect(about.languages.map((entry) => entry.id)).toEqual(['spanish', 'english']);
+    expect(about.languages[0]?.level.en).toBe('Native');
+    expect(about.languages[1]?.level.en).toBe('Technical reading and translation');
+  });
+
+  it('groups the complete stack: one group per family plus testing, tools and methods', () => {
+    const families = showcaseCatalog.portfolio.capabilitiesOverview;
+    const stack = about.stack;
+
+    expect(stack.length).toBe(7);
+    expect(stack.slice(4).map((group) => group.id)).toEqual(['testing', 'tools', 'methods']);
+    expect(stack.slice(0, 4).map((group) => group.items)).toEqual(
+      families.map((family) => [...family.technologies]),
+    );
+    expect(stack.slice(0, 4).map((group) => group.label)).toEqual(
+      families.map((family) => family.title),
+    );
+    expect(stack[4]?.items.length).toBeGreaterThan(0);
+    expect(stack[4]?.label.en.trim().length).toBeGreaterThan(0);
+    expect(stack[4]?.label.es.trim().length).toBeGreaterThan(0);
+  });
+});
+
+describe('showcaseCatalog positioning', () => {
+  it('presents the owner as a full-stack developer and DevOps engineer', () => {
+    expect(showcaseCatalog.strings.portfolio.role.en).toBe('Full-Stack Developer & DevOps');
+    expect(showcaseCatalog.strings.portfolio.role.es).toBe('Desarrollador Full-Stack & DevOps');
+  });
+
+  it('keeps the owner display name exactly as the placeholder constant', () => {
+    expect(showcaseCatalog.portfolio.ownerDisplayName).toBe(OWNER_NAME_PLACEHOLDER);
   });
 });

@@ -1,0 +1,86 @@
+<main id="main" tabindex="-1">
+  <div class="page-shell">
+    <section class="about-hero" aria-labelledby="about-heading">
+      <div appReveal>
+        <p class="sec-kicker">{{ t(copy.kicker) }}</p>
+        <h1 id="about-heading" class="about-title">
+          <span>{{ t(copy.title) }}</span>
+          <em>{{ t(copy.titleEmphasis) }}</em>
+        </h1>
+        <p class="about-lede">{{ t(copy.intro) }}</p>
+        <p class="about-profile">{{ about().profile }}</p>
+
+        <a class="back" routerLink="/">
+          <span aria-hidden="true">←</span>
+          {{ t(copy.backHome) }}
+        </a>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="block-title">{{ t(copy.experienceLabel) }}</h2>
+
+      <ol class="timeline">
+        @for (entry of about().experience; track entry.id; let index = $index) {
+          <li class="job" appReveal [appRevealDelay]="index * 80">
+            <p class="period">{{ entry.period }}</p>
+            <h3 class="role">{{ entry.role }}</h3>
+            <ul class="bullets">
+              @for (bullet of entry.bullets; track $index) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="education-heading">
+      <h2 id="education-heading" class="block-title">{{ t(copy.educationLabel) }}</h2>
+
+      <ul class="schools">
+        @for (entry of about().education; track entry.id; let index = $index) {
+          <li class="school" appReveal [appRevealDelay]="index * 70">
+            <div class="school-head">
+              <h3>{{ entry.title }}</h3>
+              @if (entry.period) {
+                <span class="school-period">{{ entry.period }}</span>
+              }
+            </div>
+            <p class="school-detail">{{ entry.detail }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="languages-heading">
+      <h2 id="languages-heading" class="block-title">{{ t(copy.languagesLabel) }}</h2>
+
+      <ul class="languages">
+        @for (entry of about().languages; track entry.id) {
+          <li class="language">
+            <span class="language-name">{{ entry.name }}</span>
+            <span class="language-level">{{ entry.level }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="stack-heading">
+      <h2 id="stack-heading" class="block-title">{{ t(copy.stackLabel) }}</h2>
+
+      <div class="stack-groups">
+        @for (group of about().stack; track group.id; let index = $index) {
+          <div class="stack-group" appReveal [appRevealDelay]="index * 60">
+            <h3>{{ group.label }}</h3>
+            <ul class="stack-items">
+              @for (item of group.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</main>

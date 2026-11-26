@@ -1,0 +1,27 @@
+<section id="other-work" class="work-sec" aria-labelledby="other-work-heading">
+  <div class="sec-h" appReveal>
+    <p class="sec-kicker">{{ t(copy.otherWork.kicker) }}</p>
+    <h2 id="other-work-heading" class="sec-title">
+      <span>{{ t(copy.otherWork.title) }}</span>
+      <em>{{ t(copy.otherWork.titleEmphasis) }}</em>
+    </h2>
+    <p class="sec-intro">{{ t(copy.otherWork.intro) }}</p>
+  </div>
+
+  <ul class="work">
+    @for (entry of entries(); track entry.id; let index = $index) {
+      <li class="work-card" appReveal [appRevealDelay]="index * 70">
+        <h3>{{ entry.title }}</h3>
+        <p class="work-summary">{{ entry.summary }}</p>
+
+        <ul class="stack">
+          @for (item of entry.stack; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+
+        <p class="work-note">{{ entry.note }}</p>
+      </li>
+    }
+  </ul>
+</section>

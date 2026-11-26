@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { LanguageService } from '../../application/language.service';
 import { SiteHeader } from './site-header';
 
 function buttonsIn(host: HTMLElement): HTMLButtonElement[] {
@@ -20,7 +22,7 @@ describe('SiteHeader', () => {
     localStorage.clear();
     document.documentElement.setAttribute('data-theme', 'dark');
     document.documentElement.lang = 'en';
-    TestBed.configureTestingModule({ imports: [SiteHeader] });
+    TestBed.configureTestingModule({ imports: [SiteHeader], providers: [provideRouter([])] });
   });
 
   afterEach(() => {
@@ -44,13 +46,42 @@ describe('SiteHeader', () => {
     expect(host.textContent).not.toContain('G Desktop');
   });
 
-  it('links only the main landmark: the section nav lives on the page that owns those sections', () => {
+  it('links the profile route from the shell, so /about is reachable from every page', () => {
     const { host } = render();
-    const anchors = Array.from(host.querySelectorAll('a[href]')) as HTMLAnchorElement[];
+    const nav = host.querySelector('nav');
+    const links = Array.from(nav?.querySelectorAll('a[href]') ?? []) as HTMLAnchorElement[];
 
-    expect(anchors.length).toBe(1);
-    expect(anchors[0]?.getAttribute('href')).toBe('#main');
-    expect(host.querySelector('nav')).toBeNull();
+    expect(nav).not.toBeNull();
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/about']);
+    expect(links[0]?.textContent?.trim()).toBe('About');
+  });
+
+  it('offers no dead in-page anchor: the only fragment link is the main landmark', () => {
+    const { host } = render();
+    const fragments = Array.from(host.querySelectorAll('a[href^="#"]')).map((anchor) =>
+      anchor.getAttribute('href'),
+    );
+
+    expect(fragments).toEqual(['#main']);
+  });
+
+  it('names the shell navigation and translates it with the rest of the header', () => {
+    const language = TestBed.inject(LanguageService);
+    const { fixture, host } = render();
+
+    expect(host.querySelector('nav')?.getAttribute('aria-label')).toBe(
+      language.catalog.strings.nav.site.en,
+    );
+
+    buttonLabelled(host, 'EN / ES').click();
+    fixture.detectChanges();
+
+    expect(host.querySelector('nav')?.getAttribute('aria-label')).toBe(
+      language.catalog.strings.nav.site.es,
+    );
+    expect(host.querySelector('nav a')?.textContent?.trim()).toBe(
+      language.catalog.strings.nav.about.es,
+    );
   });
 
   it('flips the document theme and its own aria-pressed when the theme toggle is clicked', () => {

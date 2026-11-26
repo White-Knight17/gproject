@@ -14,15 +14,24 @@
 
     <app-applications-index />
 
-    <section id="about" class="about-sec" aria-labelledby="about-heading">
-      <div class="about-grid">
+    <app-capabilities-overview />
+
+    <app-other-work />
+
+    <section id="progress" class="progress-sec" aria-labelledby="progress-heading">
+      <div class="progress-grid">
         <div appReveal>
-          <p class="sec-kicker">{{ t(copy.about.kicker) }}</p>
-          <h2 id="about-heading" class="sec-title">
-            <span>{{ t(copy.about.title) }}</span>
-            <em>{{ t(copy.about.titleEmphasis) }}</em>
+          <p class="sec-kicker">{{ t(copy.progress.kicker) }}</p>
+          <h2 id="progress-heading" class="sec-title">
+            <span>{{ t(copy.progress.title) }}</span>
+            <em>{{ t(copy.progress.titleEmphasis) }}</em>
           </h2>
-          <p class="sec-intro">{{ t(copy.about.intro) }}</p>
+          <p class="sec-intro">{{ t(copy.progress.intro) }}</p>
+
+          <a class="profile-link" routerLink="/about">
+            {{ t(copy.aboutLink) }}
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         <div class="now" appReveal [appRevealDelay]="120">

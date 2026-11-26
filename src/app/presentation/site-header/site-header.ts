@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LanguageService } from '../../application/language.service';
 import { ThemeService } from '../../application/theme.service';
 import type { LocalizedText } from '../../domain/models';
@@ -8,6 +9,7 @@ import { splitWordmark } from '../wordmark';
   selector: 'app-site-header',
   templateUrl: './site-header.html',
   styleUrl: './site-header.css',
+  imports: [RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SiteHeader {
@@ -15,6 +17,7 @@ export class SiteHeader {
   protected readonly theme = inject(ThemeService);
 
   protected readonly strings = this.language.catalog.strings;
+  protected readonly nav = this.language.catalog.strings.nav;
   protected readonly neutral = this.language.catalog.neutral;
   protected readonly wordmark = computed(() => splitWordmark(this.neutral.brandName));
 

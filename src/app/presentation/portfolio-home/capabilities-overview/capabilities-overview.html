@@ -1,0 +1,34 @@
+<section id="capabilities" class="cap-sec" aria-labelledby="capabilities-heading">
+  <div class="sec-h" appReveal>
+    <p class="sec-kicker">{{ t(copy.capabilities.kicker) }}</p>
+    <h2 id="capabilities-heading" class="sec-title">
+      <span>{{ t(copy.capabilities.title) }}</span>
+      <em>{{ t(copy.capabilities.titleEmphasis) }}</em>
+    </h2>
+    <p class="sec-intro">{{ t(copy.capabilities.intro) }}</p>
+  </div>
+
+  <ul class="families">
+    @for (family of families(); track family.id; let index = $index) {
+      <li class="family" appReveal [appRevealDelay]="index * 80">
+        <div class="family-head">
+          <h3>{{ family.title }}</h3>
+          <span class="family-rule" aria-hidden="true"></span>
+        </div>
+
+        <p class="family-summary">{{ family.summary }}</p>
+
+        <ul class="tech">
+          @for (technology of family.technologies; track technology) {
+            <li>{{ technology }}</li>
+          }
+        </ul>
+
+        <p class="evidence">
+          <span class="evidence-source">{{ family.evidenceSource }}</span>
+          <span class="evidence-body">{{ family.evidence }}</span>
+        </p>
+      </li>
+    }
+  </ul>
+</section>

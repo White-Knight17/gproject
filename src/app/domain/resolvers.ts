@@ -1,21 +1,31 @@
 import { resolveText } from './language';
 import type {
+  About,
   AppStatusCopy,
   AppSummary,
   Capability,
+  CapabilityFamily,
   ContactChannel,
   Language,
   LocalizedText,
   MediaSlot,
+  OtherWorkEntry,
   PortfolioApp,
   PortfolioAppStatus,
+  ResolvedAbout,
   ResolvedAppSummary,
   ResolvedCapability,
+  ResolvedCapabilityFamily,
   ResolvedContactChannel,
+  ResolvedEducation,
+  ResolvedExperience,
+  ResolvedLanguage,
   ResolvedMediaSlot,
+  ResolvedOtherWork,
   ResolvedPortfolioApp,
   ResolvedRoadmapAct,
   ResolvedSpecRow,
+  ResolvedStackGroup,
   ResolvedSupportEntry,
   RoadmapAct,
   SpecRow,
@@ -106,6 +116,87 @@ export function resolveApps(
     status: resolveText(app.status, language),
     href: app.href,
   }));
+}
+
+/**
+ * Resolves one capability family, keeping the technologies and the evidence
+ * source as they are: those are technical names, not copy.
+ */
+export function resolveCapabilityFamilies(
+  families: readonly CapabilityFamily[],
+  language: Language,
+): readonly ResolvedCapabilityFamily[] {
+  return families.map((family) => ({
+    id: family.id,
+    title: resolveText(family.title, language),
+    summary: resolveText(family.summary, language),
+    technologies: [...family.technologies],
+    evidence: resolveText(family.evidence, language),
+    evidenceSource: family.evidenceSource,
+  }));
+}
+
+/** Resolves the other-work cards; the project name and the stack do not translate. */
+export function resolveOtherWork(
+  entries: readonly OtherWorkEntry[],
+  language: Language,
+): readonly ResolvedOtherWork[] {
+  return entries.map((entry) => ({
+    id: entry.id,
+    title: entry.title,
+    summary: resolveText(entry.summary, language),
+    stack: [...entry.stack],
+    note: resolveText(entry.note, language),
+  }));
+}
+
+/** Resolves the profile page: periods, bullets, education, languages and stack. */
+export function resolveAbout(about: About, language: Language): ResolvedAbout {
+  const experience: readonly ResolvedExperience[] = about.experience.map((entry) => ({
+    id: entry.id,
+    period: resolveText(entry.period, language),
+    role: resolveText(entry.role, language),
+    bullets: entry.bullets.map((bullet) => resolveText(bullet, language)),
+  }));
+
+  const education: readonly ResolvedEducation[] = about.education.map((entry) => {
+    const resolved: {
+      id: string;
+      title: string;
+      detail: string;
+      period?: string;
+    } = {
+      id: entry.id,
+      title: resolveText(entry.title, language),
+      detail: resolveText(entry.detail, language),
+    };
+
+    if (entry.period !== undefined) {
+      resolved.period = resolveText(entry.period, language);
+    }
+
+    return resolved;
+  });
+
+  const languages: readonly ResolvedLanguage[] = about.languages.map((entry) => ({
+    id: entry.id,
+    name: resolveText(entry.name, language),
+    level: resolveText(entry.level, language),
+  }));
+
+  const stack: readonly ResolvedStackGroup[] = about.stack.map((group) => ({
+    id: group.id,
+    label: resolveText(group.label, language),
+    items: [...group.items],
+  }));
+
+  return {
+    profile: resolveText(about.profile, language),
+    experience,
+    education,
+    languages,
+    stack,
+  };
 }
 
 /** The chip text of a program state, so the label has one source. */

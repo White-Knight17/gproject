@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.work-sec {
+  padding: clamp(2.2rem, 5vw, 3.8rem) 0;
+  scroll-margin-top: 4.5rem;
+}
+
+.work {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(0.9rem, 2vw, 1.3rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.work-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--ink-2) 62%, transparent),
+      color-mix(in srgb, var(--panel) 88%, transparent)
+    );
+  transition:
+    border-color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.work-card::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.work-card:hover {
+  border-color: var(--line-2);
+  transform: translateY(-2px);
+}
+
+.work-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.work-summary {
+  margin: 0;
+  color: var(--dim);
+  font-size: 0.89rem;
+}
+
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.stack li {
+  font-family: var(--mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  padding-bottom: 0.08rem;
+}
+
+.work-note {
+  margin: 0.2rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card:hover {
+    transform: none;
+  }
+}

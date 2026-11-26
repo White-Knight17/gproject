@@ -120,6 +120,52 @@ describe('PortfolioHome', () => {
     expect(host.textContent).not.toContain(copy.suiteStatus.en);
   });
 
+  it('positions the hero as a full-stack developer and DevOps engineer', () => {
+    const language = TestBed.inject(LanguageService);
+    const copy = language.catalog.strings.portfolio;
+    const { fixture, host } = render();
+    const role = host.querySelector('.role');
+
+    expect(copy.role.en).toBe('Full-Stack Developer & DevOps');
+    expect(role?.textContent?.trim()).toBe(copy.role.en);
+
+    language.setLanguage('es');
+    fixture.detectChanges();
+
+    expect(copy.role.es).toBe('Desarrollador Full-Stack & DevOps');
+    expect(role?.textContent?.trim()).toBe(copy.role.es);
+  });
+
+  it('adds the capability families and the other work between the index and contact', () => {
+    const { host } = render();
+    const capabilities = host.querySelector('app-capabilities-overview');
+    const otherWork = host.querySelector('app-other-work');
+    const index = host.querySelector('app-applications-index');
+    const contact = host.querySelector('#contact');
+
+    expect(index).not.toBeNull();
+    expect(capabilities).not.toBeNull();
+    expect(otherWork).not.toBeNull();
+    expect(contact).not.toBeNull();
+
+    const position = (node: Element | null): number =>
+      node === null ? -1 : Array.from(host.querySelectorAll('*')).indexOf(node);
+
+    expect(position(index)).toBeLessThan(position(capabilities));
+    expect(position(capabilities)).toBeLessThan(position(otherWork));
+    expect(position(otherWork)).toBeLessThan(position(contact));
+  });
+
+  it('links the full profile page from the progress block', () => {
+    const language = TestBed.inject(LanguageService);
+    const copy = language.catalog.strings.portfolio;
+    const { host } = render();
+    const link = host.querySelector('a.profile-link');
+
+    expect(link?.getAttribute('href')).toBe('/about');
+    expect(link?.textContent).toContain(copy.aboutLink.en);
+  });
+
   it('exposes the owner-supplies note on the contributions and cafecito sections, in both languages', () => {
     const language = TestBed.inject(LanguageService);
     const copy = language.catalog.strings.portfolio;
@@ -136,7 +182,7 @@ describe('PortfolioHome', () => {
     expect(host.querySelector('#contributions')?.textContent).not.toContain(copy.ownerSupplies.en);
   });
 
-  it('never invents a funding or contact address: every support and contact link stays on the page', () => {
+  it('publishes only the owner email: every other link stays on the page or routes in-app', () => {
     const { host } = render();
     const links = Array.from(host.querySelectorAll('a[href]')) as HTMLAnchorElement[];
 
@@ -144,9 +190,14 @@ describe('PortfolioHome', () => {
 
     for (const link of links) {
       const href = link.getAttribute('href') ?? '';
-      expect(href.startsWith('#') || href.startsWith('/')).toBe(true);
-      expect(href).not.toContain('mailto:');
+
+      expect(
+        href.startsWith('#') ||
+          href.startsWith('/') ||
+          href === 'mailto:germangiorgio1998@gmail.com',
+      ).toBe(true);
       expect(href).not.toContain('http');
+      expect(href).not.toContain('github');
     }
   });
 
@@ -156,13 +207,16 @@ describe('PortfolioHome', () => {
     expect(host.querySelectorAll('h1').length).toBe(1);
     expect(host.querySelector('main#main')).not.toBeNull();
     expect(host.querySelector('#apps')).not.toBeNull();
-    expect(host.querySelector('#about')).not.toBeNull();
+    expect(host.querySelector('#progress')).not.toBeNull();
     expect(host.querySelector('#contact')).not.toBeNull();
   });
 
-  it('never renders the retired "G Desktop" brand', () => {
+  it('never renders the retired "G Desktop" brand or a location', () => {
     const { host } = render();
+    const text = host.textContent ?? '';
 
-    expect(host.textContent).not.toContain('G Desktop');
+    expect(text).not.toContain('G Desktop');
+    expect(text).not.toContain('github.com');
+    expect(text).not.toMatch(/\b(located in|based in|ubicad[oa] en)\b/i);
   });
 });

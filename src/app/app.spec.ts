@@ -65,6 +65,24 @@ describe('App shell', () => {
     expect(host.querySelector('a.back[href="/"]')).not.toBeNull();
   });
 
+  it('serves the profile page on its own route, with a single main landmark and one h1', async () => {
+    const { host } = await renderAt('/about');
+
+    expect(host.querySelector('app-about-page')).not.toBeNull();
+    expect(host.querySelector('app-portfolio-home')).toBeNull();
+    expect(host.querySelectorAll('main').length).toBe(1);
+    expect(host.querySelector('main#main')).not.toBeNull();
+    expect(host.querySelectorAll('h1').length).toBe(1);
+  });
+
+  it('reaches /about from the shell header of every route', async () => {
+    for (const url of ['/', '/about', '/apps/g-music']) {
+      const { host } = await renderAt(url);
+
+      expect(host.querySelector('app-site-header a[href="/about"]')).not.toBeNull();
+    }
+  });
+
   it('redirects an unknown url to the home screen instead of leaving an empty shell', async () => {
     const { router, host } = await renderAt('/nowhere/at/all');
 
@@ -73,14 +91,27 @@ describe('App shell', () => {
     expect(host.querySelector('app-app-detail')).toBeNull();
   });
 
-  it('never renders the retired "G Desktop" brand on either page', async () => {
-    const home = await renderAt('/');
+  it('never renders the retired "G Desktop" brand on any page', async () => {
+    for (const url of ['/', '/about', '/apps/g-music']) {
+      const { host } = await renderAt(url);
 
-    expect(home.host.textContent).not.toContain('G Desktop');
+      expect(host.textContent).not.toContain('G Desktop');
+    }
+  });
 
-    const detail = await renderAt('/apps/g-music');
+  it('keeps GitHub and the location off every page: no profile URL, no place claimed', async () => {
+    for (const url of ['/', '/about', '/apps/g-music']) {
+      const { host } = await renderAt(url);
+      const text = host.textContent ?? '';
+      const external = Array.from(host.querySelectorAll('a[href]'))
+        .map((anchor) => anchor.getAttribute('href') ?? '')
+        .filter((href) => !href.startsWith('#') && !href.startsWith('/'));
 
-    expect(detail.host.textContent).not.toContain('G Desktop');
+      expect(text).not.toContain('github.com');
+      expect(text).not.toMatch(/\b(located in|based in|ubicad[oa] en)\b/i);
+      // The owner email is the only external address any page may publish.
+      expect(external.filter((href) => href !== 'mailto:germangiorgio1998@gmail.com')).toEqual([]);
+    }
   });
 
   it('announces the document language once, from the shared services', async () => {
