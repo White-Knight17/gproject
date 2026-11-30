@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LanguageService } from '../../application/language.service';
 import { ThemeService } from '../../application/theme.service';
 import type { LocalizedText } from '../../domain/models';
+import { RouteCurtain } from '../route-curtain';
 import { splitWordmark } from '../wordmark';
 
 @Component({
@@ -15,6 +16,15 @@ import { splitWordmark } from '../wordmark';
 export class SiteHeader {
   protected readonly language = inject(LanguageService);
   protected readonly theme = inject(ThemeService);
+
+  /**
+   * The route curtain watches navigations, so it has to be created where the shell
+   * lives and outlive every routed page: the header is the only always-mounted
+   * navigation surface. It also gets released here before a theme change, because
+   * the circle runs its own transition and must never replay the curtain
+   * (`presentation/route-curtain.ts` owns the whole rule).
+   */
+  private readonly curtain = inject(RouteCurtain);
 
   protected readonly strings = this.language.catalog.strings;
   protected readonly nav = this.language.catalog.strings.nav;
@@ -33,6 +43,7 @@ export class SiteHeader {
     const fallbackX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
     const fallbackY = rect ? rect.top + rect.height / 2 : 0;
 
+    this.curtain.release();
     this.theme.toggle({
       x: event.clientX || fallbackX,
       y: event.clientY || fallbackY,

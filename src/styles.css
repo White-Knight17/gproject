@@ -41,11 +41,18 @@
 
   /* View-transition contract (`src/app/presentation/motion.ts` documents it).
      `--page-in` / `--page-out` name the keyframes the routed page runs on a
-     navigation; `--theme-reveal-animation` names the one the `root` snapshot
+     navigation; `--curtain-sweep` names the one the `curtain` band runs and is
+     `none` unless `RouteCurtain` armed it for a navigation between two routes that
+     share no element; `--theme-reveal-animation` names the one the `root` snapshot
      runs on a theme change and is unset (`none`) otherwise. Exactly one surface
-     animates per change, so neither can replay the other. */
+     animates per change, so none can replay another.
+
+     The four names, one owner each: `root` = the theme circle, `page` = the routed
+     page, `app-<slug>` = the card-to-hero morph, `curtain` = the route curtain. No
+     fifth name without updating this comment and the contract in `motion.ts`. */
   --page-in: page-turn-in;
   --page-out: page-turn-out;
+  --curtain-sweep: none;
   --theme-reveal-animation: none;
 }
 
@@ -198,6 +205,23 @@
 }
 
 /* ==========================================================================
+   Shared elements (S18): an application card becomes the program's hero.
+
+   The card in the applications index and the hero of that program's page carry
+   the same `app-<slug>` name (`presentation/shared-element.directive.ts`), so the
+   browser morphs one into the other while the routed page keeps its own `page`
+   turn underneath. `*` is the only way to name that family of names — a
+   stylesheet cannot enumerate slugs — and it only sets the timing, so the morph
+   itself is the platform's resize-and-cross-fade, the move the design wants.
+   Nothing is named when motion is still, so no group exists to time then.
+   ========================================================================== */
+
+::view-transition-group(*) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* ==========================================================================
    Route transitions (S18): an editorial page turn for a playbill. The incoming
    page settles from a small upward offset, the outgoing page drifts up and
    fades; both are short, and the shell's header, grain, ground and footer own no
@@ -243,16 +267,68 @@
   }
 }
 
+/* ==========================================================================
+   The route curtain (S18): a gold rule that sweeps across while the page changes
+   between two routes that share no element (the home and the profile).
+
+   It owns the `curtain` name. The band is painted on the group's own box rather
+   than captured from the page — `.curtain` in `app.css` is invisible — so it needs
+   no pixels from the document and stays a thin rule instead of a full-screen
+   wipe: reading is never blocked. `RouteCurtain` publishes `--curtain-sweep` for
+   those navigations only and releases it after the turn; with the property at
+   `none` (its default) the group stays invisible, which is also what a theme
+   change and a card-to-hero navigation see. `none` again under reduced motion and
+   in the still state.
+   ========================================================================== */
+
+::view-transition-group(curtain) {
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--gold-2) 40%, var(--gold) 60%, transparent);
+  animation-name: var(--curtain-sweep, none);
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+  animation-fill-mode: both;
+}
+
+/* The element itself paints nothing, so its captured image is dropped. */
+::view-transition-old(curtain),
+::view-transition-new(curtain) {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes curtain-sweep {
+  from {
+    opacity: 0;
+    transform: translateX(-30vw);
+  }
+
+  14% {
+    opacity: 1;
+  }
+
+  86% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(100vw);
+  }
+}
+
 /* Navigation is instant when motion is reduced, or when the document asks for
    the still state explicitly: no keyframes, so the new page is simply there. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --page-in: none;
     --page-out: none;
+    --curtain-sweep: none;
   }
 }
 
 :root[data-motion='still'] {
   --page-in: none;
   --page-out: none;
+  --curtain-sweep: none;
 }

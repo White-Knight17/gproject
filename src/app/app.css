@@ -76,3 +76,23 @@ app-site-footer {
   z-index: 1;
   view-transition-name: page;
 }
+
+/* The route curtain (S18): a gold rule that sweeps across while a navigation
+   between two routes without a shared element changes the page.
+
+   It owns the `curtain` name and nothing else. The band is painted and swept on
+   `::view-transition-group(curtain)` in `src/styles.css`, so this element carries
+   no ink of its own (`opacity: 0`): it can never cover reading, and it needs no
+   visible state when no transition is running. `RouteCurtain` arms the sweep for
+   those navigations alone, and the strip sits just under the shell header
+   (`min-height: 3.25rem` + `padding-block: 0.5rem` + its 1px rule). */
+.curtain {
+  position: fixed;
+  top: 4.3rem;
+  left: 0;
+  width: 30vw;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  view-transition-name: curtain;
+}

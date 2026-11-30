@@ -2,6 +2,23 @@ import { DestroyRef } from '@angular/core';
 import { cubicBezier } from 'animejs/easings';
 import { createScope } from 'animejs/scope';
 import type { Scope } from 'animejs/scope';
+import { MOTION_SLOW_MS } from './motion-tokens';
+
+/**
+ * The motion foundations that need no engine — the timing tokens of
+ * `src/styles.css` and the reduced-motion decision — are re-exported here, so a
+ * component has exactly one module to import from. They are defined in
+ * `motion-tokens.ts` because the shell (`RouteCurtain`) needs them without
+ * pulling anime.js into the initial bundle.
+ */
+export {
+  MOTION_FAST_MS,
+  MOTION_PAGE_MS,
+  MOTION_SLOW_MS,
+  REDUCED_MOTION_QUERY,
+  motionIsStill,
+  prefersReducedMotion,
+} from './motion-tokens';
 
 /**
  * The motion foundation of the site: anime.js v4 behind one small surface.
@@ -14,8 +31,9 @@ import type { Scope } from 'animejs/scope';
  *
  * ## View-transition ownership
  *
- * `styles.css` animates two document-level names, and each name has exactly one
- * owner. Never introduce a third, and never let one owner adopt the other's name:
+ * `styles.css` and `app.css` animate four document-level names, and each name has
+ * exactly one owner. Never introduce a fifth, and never let one owner adopt
+ * another's name:
  *
  * - **`root`** — the whole document. Only a theme change animates it, and only
  *   while `ThemeService.stageReveal()` has published `--theme-reveal-animation:
@@ -26,44 +44,26 @@ import type { Scope } from 'animejs/scope';
  *   `page-turn-*` keyframes through `--page-in` / `--page-out`; a theme change
  *   mutes both so the page does not fade behind the circle. Shell pieces (header,
  *   grain, ground, footer) own no name at all: they cannot move with the page.
+ * - **`app-<slug>`** — a shared element, not a surface: the application card of
+ *   the home index and the hero of that program's page carry the same name
+ *   (`presentation/shared-element.directive.ts`), so the card becomes the page
+ *   while `page` keeps its own turn underneath. It is never applied under reduced
+ *   motion or the still state, so no morph is created at all then.
+ * - **`curtain`** — the route curtain's band in the shell (`app.css`). A gold rule
+ *   is painted on `::view-transition-group(curtain)` and swept across, and only
+ *   `RouteCurtain` (`presentation/route-curtain.ts`) arms it, for a navigation
+ *   between two routes that share no element. Like `app-<slug>` it is never armed
+ *   when motion is still, and a theme change finds `--curtain-sweep: none`.
  *
- * Pointer motion is separate from both: `PointerResponseDirective` transforms the
- * element it is attached to, inside a scope created here.
+ * Pointer motion is separate from all four: `PointerResponseDirective` transforms
+ * the element it is attached to, inside a scope created here.
  */
-
-/** The same media query `styles.css` and `RevealDirective` already honour. */
-export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-/**
- * `--motion-slow` of `src/styles.css`, read here as milliseconds because the
- * anime.js engine measures time in numbers, not CSS strings.
- */
-export const MOTION_SLOW_MS = 700;
-
-/** `--motion-fast` of `src/styles.css`, in the same unit. */
-export const MOTION_FAST_MS = 160;
 
 /**
  * `--motion-ease` of `src/styles.css`, as a real v4 easing function:
  * `cubic-bezier(0.2, 0.8, 0.3, 1)`.
  */
 export const HOUSE_EASE = cubicBezier(0.2, 0.8, 0.3, 1);
-
-/**
- * Whether motion must stay still.
- *
- * A platform that cannot answer the query (server render, a test environment
- * without `matchMedia`, an old browser) is treated as asking for reduced motion:
- * the final state is rendered and no animation is created, so nothing can be
- * left hidden by a decision this code could not make.
- */
-export function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return true;
-  }
-
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
 
 /**
  * Runs `setup` inside a scope anchored at `root` and reverts it on destroy.

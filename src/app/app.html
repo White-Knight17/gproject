@@ -22,10 +22,22 @@
   view-transition name. The header above and the footer below are outside this
   element, so they keep their place while the page turns. `root` belongs to the
   theme circle and is named nowhere in markup (see `presentation/motion.ts` for
-  the contract).
+  the whole contract: `root`, `page`, `app-<slug>` and `curtain` — nothing else).
 -->
 <div class="page-view">
   <router-outlet />
 </div>
+
+<!--
+  The route curtain: a decorative gold rule that sweeps across while a navigation
+  between two routes without a shared element changes the page. It lives outside
+  `.page-view` on purpose — a named descendant cannot be swept while its ancestor
+  is turning — and it holds no ink of its own: `app.css` gives it the `curtain`
+  name and a thin strip of geometry, `src/styles.css` paints and sweeps the band on
+  `::view-transition-group(curtain)`, and `RouteCurtain` arms it for those
+  navigations alone. Decorative, so it is hidden from assistive technology, and
+  with no JavaScript it never animates at all.
+-->
+<div class="curtain" aria-hidden="true"></div>
 
 <app-site-footer />

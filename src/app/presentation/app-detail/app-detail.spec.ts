@@ -24,10 +24,20 @@ describe('AppDetail', () => {
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
+    document.documentElement.removeAttribute('data-motion');
     document.documentElement.lang = 'en';
   });
+
+  function heroName(host: HTMLElement): string {
+    return (
+      (host.querySelector('app-hero') as HTMLElement | null)?.style.getPropertyValue(
+        'view-transition-name',
+      ) ?? ''
+    );
+  }
 
   function render(slug: string): {
     fixture: ReturnType<typeof TestBed.createComponent<AppDetail>>;
@@ -110,6 +120,31 @@ describe('AppDetail', () => {
 
     expect(host.querySelector('h1')?.textContent).toContain(copy.title.es);
     expect(host.textContent).not.toContain(copy.title.en);
+  });
+
+  it('hands the routed program the shared name, so its card can become this hero', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+    const { host } = render('g-music');
+
+    expect(host.querySelector('app-hero')).not.toBeNull();
+    expect(heroName(host)).toBe('app-g-music');
+  });
+
+  it('names no hero for a program that has no page to come from', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+    const host = renderUnannounced();
+
+    expect(host.querySelector('app-hero')).toBeNull();
+    expect(heroName(host)).toBe('');
+  });
+
+  it('names no hero under reduced motion or in the explicit still state', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, media: '' }));
+    expect(heroName(render('g-music').host)).toBe('');
+
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+    document.documentElement.setAttribute('data-motion', 'still');
+    expect(heroName(render('g-music').host)).toBe('');
   });
 
   it('never renders the retired "G Desktop" brand', () => {
