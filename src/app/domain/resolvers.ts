@@ -6,6 +6,8 @@ import type {
   Capability,
   CapabilityFamily,
   ContactChannel,
+  Ecosystem,
+  EcosystemNode,
   Language,
   LocalizedText,
   MediaSlot,
@@ -17,6 +19,9 @@ import type {
   ResolvedCapability,
   ResolvedCapabilityFamily,
   ResolvedContactChannel,
+  ResolvedEcosystem,
+  ResolvedEcosystemGroup,
+  ResolvedEcosystemNode,
   ResolvedEducation,
   ResolvedExperience,
   ResolvedLanguage,
@@ -148,6 +153,28 @@ export function resolveOtherWork(
     stack: [...entry.stack],
     note: resolveText(entry.note, language),
   }));
+}
+
+/** Resolves one ecosystem node; a proper name is the same in both languages. */
+function resolveEcosystemNode(node: EcosystemNode, language: Language): ResolvedEcosystemNode {
+  return { id: node.id, name: resolveText(node.name, language) };
+}
+
+/**
+ * Resolves the ecosystem map (S17). The node order is the catalog order, so the
+ * choreography and the list read in the same sequence.
+ */
+export function resolveEcosystem(ecosystem: Ecosystem, language: Language): ResolvedEcosystem {
+  const groups: readonly ResolvedEcosystemGroup[] = ecosystem.groups.map((group) => ({
+    id: group.id,
+    label: resolveText(group.label, language),
+    nodes: group.nodes.map((node) => resolveEcosystemNode(node, language)),
+  }));
+
+  return {
+    center: resolveEcosystemNode(ecosystem.center, language),
+    groups,
+  };
 }
 
 /** Resolves the profile page: periods, bullets, education, languages and stack. */

@@ -135,6 +135,29 @@ export interface OtherWorkEntry {
   readonly note: LocalizedText;
 }
 
+/**
+ * One node of the ecosystem map (S17): a program I publish or a service that
+ * actually runs, never a placeholder for an idea.
+ */
+export interface EcosystemNode {
+  readonly id: string;
+  /** Proper names repeat in both languages; a generic label translates. */
+  readonly name: LocalizedText;
+}
+
+/** One group of the ecosystem map, with the label that names the family. */
+export interface EcosystemGroup {
+  readonly id: string;
+  readonly label: LocalizedText;
+  readonly nodes: readonly EcosystemNode[];
+}
+
+/** The real ecosystem behind the house: the centre node and its groups. */
+export interface Ecosystem {
+  readonly center: EcosystemNode;
+  readonly groups: readonly EcosystemGroup[];
+}
+
 /** One period of the profile, with the role held and what it involved. */
 export interface ExperienceEntry {
   readonly id: string;
@@ -184,6 +207,8 @@ export interface About {
 export interface Portfolio {
   readonly ownerDisplayName: string;
   readonly apps: readonly PortfolioApp[];
+  /** The node map of the real ecosystem: the house, its programs and its services. */
+  readonly ecosystem: Ecosystem;
   /** The technology families of the profile, each with its evidence (S13). */
   readonly capabilitiesOverview: readonly CapabilityFamily[];
   /** The projects outside the suite (S14). */
@@ -273,6 +298,22 @@ export interface ResolvedOtherWork {
   readonly summary: string;
   readonly stack: readonly string[];
   readonly note: string;
+}
+
+export interface ResolvedEcosystemNode {
+  readonly id: string;
+  readonly name: string;
+}
+
+export interface ResolvedEcosystemGroup {
+  readonly id: string;
+  readonly label: string;
+  readonly nodes: readonly ResolvedEcosystemNode[];
+}
+
+export interface ResolvedEcosystem {
+  readonly center: ResolvedEcosystemNode;
+  readonly groups: readonly ResolvedEcosystemGroup[];
 }
 
 export interface ResolvedExperience {
@@ -419,6 +460,7 @@ export interface PortfolioCopy {
   readonly notAnnouncedBody: LocalizedText;
   readonly capabilities: SectionHeadingCopy;
   readonly otherWork: SectionHeadingCopy;
+  readonly ecosystem: SectionHeadingCopy;
   readonly progress: SectionHeadingCopy;
   readonly aboutNowLabel: LocalizedText;
   readonly aboutNow: LocalizedText;

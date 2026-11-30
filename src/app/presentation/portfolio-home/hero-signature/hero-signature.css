@@ -7,6 +7,8 @@
  *
  * The letters are decorative to assistive technology (the parent carries the
  * same name in one string), so a screen reader reads a name, not an alphabet.
+ * The settles are an anime.js timeline; the base state here is the finished
+ * signature, so markup alone is always readable.
  */
 .sig {
   display: block;
@@ -20,30 +22,4 @@
   display: inline-block;
   white-space: pre;
   color: var(--gold-2);
-  animation: ink-in var(--motion-slow) var(--motion-ease) both;
-  animation-delay: var(--ink-delay, 0ms);
-}
-
-@keyframes ink-in {
-  from {
-    opacity: 0;
-    filter: blur(5px);
-    transform: translateY(0.14em);
-  }
-
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: none;
-  }
-}
-
-/* Reduced motion removes the travel and the stagger, never the name. */
-@media (prefers-reduced-motion: reduce) {
-  .sig-letter {
-    animation: none;
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
 }

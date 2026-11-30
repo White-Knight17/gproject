@@ -10,7 +10,7 @@
 
   <ul class="apps">
     @for (app of apps(); track app.slug; let index = $index) {
-      <li class="app-card" [attr.data-status]="app.status" appReveal [appRevealDelay]="index * 90">
+      <li class="app-card" [attr.data-status]="app.status" appPointer="lift" appReveal [appRevealDelay]="index * 90">
         <div class="shot" [attr.data-slot]="app.imageSlotId">
           <span class="stamp">{{ t(copy.imagePending) }}</span>
           <svg class="shot-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">

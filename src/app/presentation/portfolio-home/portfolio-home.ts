@@ -6,15 +6,16 @@ import { ContactCard } from '../contact-card/contact-card';
 import { RevealDirective } from '../reveal.directive';
 import { ApplicationsIndex } from './applications-index/applications-index';
 import { CapabilitiesOverview } from './capabilities-overview/capabilities-overview';
+import { EcosystemMap } from './ecosystem-map/ecosystem-map';
 import { HomeHero } from './home-hero/home-hero';
 import { OtherWork } from './other-work/other-work';
 import { SupportSections } from './support-sections/support-sections';
 
 /**
  * The portfolio home: the person, the applications index, the capability
- * families, the other work, the progress block, the support sections and
- * contact. Each section is its own component and every string comes from the
- * catalog, so a language switch needs no second source.
+ * families, the other work, the ecosystem map, the progress block, the support
+ * sections and contact. Each section is its own component and every string comes
+ * from the catalog, so a language switch needs no second source.
  *
  * The profile detail lives on `/about`; this screen only links there, so the two
  * pages never repeat the same paragraphs.
@@ -29,6 +30,7 @@ import { SupportSections } from './support-sections/support-sections';
     ApplicationsIndex,
     CapabilitiesOverview,
     OtherWork,
+    EcosystemMap,
     SupportSections,
     ContactCard,
     RevealDirective,

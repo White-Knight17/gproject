@@ -1,0 +1,34 @@
+<section id="ecosystem" class="eco-sec" aria-labelledby="ecosystem-heading">
+  <div class="sec-h" appReveal>
+    <p class="sec-kicker">{{ t(copy.ecosystem.kicker) }}</p>
+    <h2 id="ecosystem-heading" class="sec-title">
+      <span>{{ t(copy.ecosystem.title) }}</span>
+      <em>{{ t(copy.ecosystem.titleEmphasis) }}</em>
+    </h2>
+    <p class="sec-intro">{{ t(copy.ecosystem.intro) }}</p>
+  </div>
+
+  <div class="eco-map" #map>
+    <svg class="eco-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="eco-link" d="M50 50 C50 40 50 30 50 20" />
+      <path class="eco-link" d="M44 50 C36 50 30 50 20 50" />
+      <path class="eco-link" d="M56 50 C64 50 70 50 80 50" />
+      <circle class="eco-pin" cx="50" cy="50" r="1.4" />
+    </svg>
+
+    <ul class="eco-list">
+      <li class="eco-node eco-centre">{{ ecosystem().center.name }}</li>
+
+      @for (group of ecosystem().groups; track group.id) {
+        <li class="eco-group" [attr.data-group]="group.id">
+          <h3 class="eco-group-label">{{ group.label }}</h3>
+          <ul class="eco-nodes">
+            @for (node of group.nodes; track node.id) {
+              <li class="eco-node">{{ node.name }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

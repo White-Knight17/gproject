@@ -471,6 +471,69 @@ describe('showcaseCatalog about profile', () => {
   });
 });
 
+describe('showcaseCatalog ecosystem', () => {
+  const ecosystem = showcaseCatalog.portfolio.ecosystem;
+
+  it('maps the real ecosystem: the house at the centre and three groups of real work', () => {
+    expect(ecosystem.center.name.en).toBe('G·Production');
+    expect(ecosystem.groups.map((group) => group.id)).toEqual([
+      'applications',
+      'infrastructure',
+      'automation-ai',
+    ]);
+    expect(
+      ecosystem.groups.flatMap((group) => group.nodes.map((node) => node.name.en)),
+    ).toEqual([
+      'G-Music',
+      'Forgejo',
+      'Nextcloud',
+      'Navidrome',
+      'Taskview',
+      'n8n',
+      'Centaurus Bot',
+      'Cyclop-Bot',
+      'AI workflows',
+    ]);
+  });
+
+  it('translates the group labels and the generic node, and keeps proper names as they are', () => {
+    for (const group of ecosystem.groups) {
+      expect(group.label.en.trim().length).toBeGreaterThan(0);
+      expect(group.label.es.trim().length).toBeGreaterThan(0);
+      expect(group.label.en).not.toBe(group.label.es);
+    }
+
+    for (const name of ['G·Production', 'G-Music', 'Forgejo', 'n8n', 'Cyclop-Bot']) {
+      const node = [ecosystem.center, ...ecosystem.groups.flatMap((group) => group.nodes)].find(
+        (entry) => entry.name.en === name,
+      );
+
+      expect(node, `no node named ${name}`).toBeDefined();
+      expect(node?.name.es).toBe(name);
+    }
+
+    expect(ecosystem.groups[2]?.nodes[2]?.name.es).not.toBe('AI workflows');
+  });
+
+  it('gives every node a unique id', () => {
+    const ids = [ecosystem.center, ...ecosystem.groups.flatMap((group) => group.nodes)].map(
+      (node) => node.id,
+    );
+
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('states the ecosystem heading in both languages', () => {
+    const copy = showcaseCatalog.strings.portfolio.ecosystem;
+
+    for (const text of [copy.kicker, copy.title, copy.titleEmphasis, copy.intro]) {
+      expect(text.en.trim().length).toBeGreaterThan(0);
+      expect(text.es.trim().length).toBeGreaterThan(0);
+      expect(text.en).not.toBe(text.es);
+    }
+  });
+});
+
 describe('showcaseCatalog positioning', () => {
   it('presents the owner as a full-stack developer and DevOps engineer', () => {
     expect(showcaseCatalog.strings.portfolio.role.en).toBe('Full-Stack Developer & DevOps');

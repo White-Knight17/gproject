@@ -4,6 +4,12 @@
   z-index: 1;
 }
 
+/*
+ * The emblem ships drawn. The entrance is an anime.js timeline created by the
+ * component, so this file carries no hidden state: without JavaScript, and under
+ * `prefers-reduced-motion`, the finished drawing is what remains.
+ */
+
 .draw {
   display: block;
   width: 100%;
@@ -73,53 +79,4 @@
 .leaf {
   fill: var(--celadon);
   opacity: 0.5;
-}
-
-.draw .ink {
-  stroke-dasharray: 1800;
-  stroke-dashoffset: 1800;
-  animation: emblem-draw 2.6s ease forwards;
-}
-
-.draw .d2 {
-  animation-delay: 0.3s;
-}
-
-.draw .d3 {
-  animation-delay: 0.6s;
-}
-
-.draw .pane {
-  opacity: 0;
-  animation: emblem-settle 1.8s ease 0.15s forwards;
-}
-
-.draw .appear {
-  opacity: 0;
-  animation: emblem-settle 1.5s ease 0.9s forwards;
-}
-
-@keyframes emblem-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes emblem-settle {
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .draw .ink {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-
-  .draw .pane,
-  .draw .appear {
-    animation: none;
-    opacity: 1;
-  }
 }

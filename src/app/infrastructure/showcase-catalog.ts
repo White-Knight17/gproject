@@ -1,4 +1,11 @@
-import type { About, CapabilityFamily, OtherWorkEntry, ShowcaseCatalog, StackGroup } from '../domain/models';
+import type {
+  About,
+  CapabilityFamily,
+  Ecosystem,
+  OtherWorkEntry,
+  ShowcaseCatalog,
+  StackGroup,
+} from '../domain/models';
 
 /**
  * PLACEHOLDER — the owner replaces this with the real first name and surname.
@@ -219,6 +226,48 @@ const otherWork: readonly OtherWorkEntry[] = [
     },
   },
 ];
+
+/**
+ * The real ecosystem behind the house (S17): the node map the home screen draws.
+ *
+ * Every node is a program that ships or a service that runs on the owner's own
+ * server; nothing is added to fill the diagram. Proper names repeat in both
+ * languages, and only the generic label (the automation family's "AI workflows")
+ * translates.
+ */
+const ecosystem: Ecosystem = {
+  center: {
+    id: 'g-production',
+    name: { en: 'G·Production', es: 'G·Production' },
+  },
+  groups: [
+    {
+      id: 'applications',
+      label: { en: 'Applications', es: 'Aplicaciones' },
+      nodes: [{ id: 'g-music', name: { en: 'G-Music', es: 'G-Music' } }],
+    },
+    {
+      id: 'infrastructure',
+      label: { en: 'Infrastructure', es: 'Infraestructura' },
+      nodes: [
+        { id: 'forgejo', name: { en: 'Forgejo', es: 'Forgejo' } },
+        { id: 'nextcloud', name: { en: 'Nextcloud', es: 'Nextcloud' } },
+        { id: 'navidrome', name: { en: 'Navidrome', es: 'Navidrome' } },
+        { id: 'taskview', name: { en: 'Taskview', es: 'Taskview' } },
+        { id: 'n8n', name: { en: 'n8n', es: 'n8n' } },
+      ],
+    },
+    {
+      id: 'automation-ai',
+      label: { en: 'Automation & AI', es: 'Automatización e IA' },
+      nodes: [
+        { id: 'centaurus-bot', name: { en: 'Centaurus Bot', es: 'Centaurus Bot' } },
+        { id: 'cyclop-bot', name: { en: 'Cyclop-Bot', es: 'Cyclop-Bot' } },
+        { id: 'ai-workflows', name: { en: 'AI workflows', es: 'Flujos de IA' } },
+      ],
+    },
+  ],
+};
 
 /** The full profile behind `/about` (S15). Every line comes from the CV. */
 const about: About = {
@@ -508,6 +557,18 @@ export const showcaseCatalog: ShowcaseCatalog = {
         intro: {
           en: 'Bots, a portfolio and the server underneath all of it. Each card says what the project is, what it is built with, and what it demonstrates.',
           es: 'Bots, un portafolio y el servidor que sostiene todo. Cada tarjeta dice qué es el proyecto, con qué está construido y qué demuestra.',
+        },
+      },
+      ecosystem: {
+        kicker: { en: 'The ecosystem', es: 'El ecosistema' },
+        title: { en: 'One house,', es: 'Una casa,' },
+        titleEmphasis: {
+          en: 'a whole workshop behind it.',
+          es: 'un taller completo detrás.',
+        },
+        intro: {
+          en: 'G·Production at the centre: the programs I publish, the services I self-host and the automation that runs between them. Every node below is a real project or a service running on my own server.',
+          es: 'G·Production al centro: los programas que publico, los servicios que autoalojo y la automatización que corre entre ellos. Cada nodo de abajo es un proyecto real o un servicio que corre en mi propio servidor.',
         },
       },
       progress: {
@@ -896,6 +957,7 @@ export const showcaseCatalog: ShowcaseCatalog = {
     capabilitiesOverview: capabilityFamilies,
     otherWork,
     about,
+    ecosystem,
     apps: [
       {
         slug: 'g-music',

@@ -1,12 +1,28 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
+import { createTimeline } from 'animejs/timeline';
+import { stagger } from 'animejs/utils';
+import { createMotionScope, prefersReducedMotion } from '../../motion';
+
+/** How far apart the glyphs ink themselves, in milliseconds. */
+const GLYPH_STAGGER_MS = 55;
 
 /**
- * The reserved signature of the home hero.
+ * The signature of the home hero.
  *
- * Today it renders the display name as per-letter spans with a staggered ink
- * reveal. The final version draws a cursive line as an animated SVG stroke and
- * replaces only this component's body: the parent keeps passing the same
- * `input()`, so no page changes when it lands.
+ * The name is rendered as per-letter spans and settled in by one anime.js
+ * timeline: each glyph rises a little and its ink sharpens, staggered. The
+ * letters stay decorative to assistive technology (`aria-hidden`), so a screen
+ * reader reads the single `sr-only` name instead of an alphabet. Without
+ * JavaScript, or under reduced motion, the letters are simply inked.
  */
 @Component({
   selector: 'app-hero-signature',
@@ -24,6 +40,36 @@ export class HeroSignature {
    */
   protected readonly letters = computed(() => Array.from(this.name()));
 
-  /** The stagger index as a CSS custom property, held to a readable budget. */
-  protected readonly stagger = (index: number): string => `${index * 55}ms`;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    afterNextRender(() => this.choreograph());
+  }
+
+  private mark(state: 'still' | 'animated'): void {
+    this.host.nativeElement.setAttribute('data-motion', state);
+  }
+
+  private choreograph(): void {
+    const glyphs = this.host.nativeElement.querySelectorAll<HTMLElement>('.sig-letter');
+
+    if (prefersReducedMotion() || glyphs.length === 0) {
+      this.mark('still');
+      return;
+    }
+
+    this.mark('animated');
+
+    createMotionScope(this.host.nativeElement, this.destroyRef, () => {
+      createTimeline()
+        .add(glyphs, {
+          opacity: [0, 1],
+          y: [7, 0],
+          filter: ['blur(4px)', 'blur(0px)'],
+          duration: 520,
+          delay: stagger(GLYPH_STAGGER_MS),
+        });
+    });
+  }
 }

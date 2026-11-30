@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../../application/language.service';
 import type { LocalizedText } from '../../../domain/models';
 import { RevealDirective } from '../../reveal.directive';
+import { PointerResponseDirective } from '../../pointer-response.directive';
 
 /**
  * The applications index: one card per catalog program, with a reserved image
@@ -15,7 +16,7 @@ import { RevealDirective } from '../../reveal.directive';
   selector: 'app-applications-index',
   templateUrl: './applications-index.html',
   styleUrls: ['./applications-index.css', '../../section.css', '../../reveal.css'],
-  imports: [RouterLink, RevealDirective],
+  imports: [RouterLink, RevealDirective, PointerResponseDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ApplicationsIndex {

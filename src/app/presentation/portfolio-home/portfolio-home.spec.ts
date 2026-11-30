@@ -156,6 +156,22 @@ describe('PortfolioHome', () => {
     expect(position(otherWork)).toBeLessThan(position(contact));
   });
 
+  it('places the ecosystem map after the other work and before the progress block', () => {
+    const { host } = render();
+    const ecosystem = host.querySelector('app-ecosystem-map');
+    const otherWork = host.querySelector('app-other-work');
+    const progress = host.querySelector('#progress');
+
+    expect(ecosystem).not.toBeNull();
+    expect(ecosystem?.querySelector('section#ecosystem')).not.toBeNull();
+
+    const position = (node: Element | null): number =>
+      node === null ? -1 : Array.from(host.querySelectorAll('*')).indexOf(node);
+
+    expect(position(otherWork)).toBeLessThan(position(ecosystem));
+    expect(position(ecosystem)).toBeLessThan(position(progress));
+  });
+
   it('links the full profile page from the progress block', () => {
     const language = TestBed.inject(LanguageService);
     const copy = language.catalog.strings.portfolio;

@@ -10,6 +10,7 @@ import type {
   ResolvedCapabilityFamily,
   ResolvedOtherWork,
   ResolvedContactChannel,
+  ResolvedEcosystem,
   ResolvedMediaSlot,
   ResolvedPortfolioApp,
   ResolvedRoadmapAct,
@@ -22,6 +23,7 @@ import {
   resolveApps,
   resolveCapabilities,
   resolveCapabilityFamilies,
+  resolveEcosystem,
   resolveOtherWork,
   resolveContactChannels,
   resolveMediaSlots,
@@ -96,6 +98,11 @@ export class LanguageService {
   /** The projects outside the suite. */
   readonly otherWork: Signal<readonly ResolvedOtherWork[]> = computed(() =>
     resolveOtherWork(this.catalog.portfolio.otherWork, this.current()),
+  );
+
+  /** The node map of the real ecosystem, resolved in the active language. */
+  readonly ecosystem: Signal<ResolvedEcosystem> = computed(() =>
+    resolveEcosystem(this.catalog.portfolio.ecosystem, this.current()),
   );
 
   /** The whole profile page, resolved in the active language. */

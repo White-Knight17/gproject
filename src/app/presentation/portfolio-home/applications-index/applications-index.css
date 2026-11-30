@@ -39,6 +39,14 @@
   border-color: var(--gold);
 }
 
+/* The pointer response writes `transform` on every frame; letting CSS transition
+   it as well would smooth away each write and land the card late, so the
+   transform is taken out of the transition while the follow is live
+   (`PointerResponseDirective` marks its host `data-pointer="active"`). */
+.app-card[data-pointer='active'] {
+  transition-property: border-color, box-shadow;
+}
+
 .app-card[data-status='planned'] {
   border-style: dashed;
   background: transparent;
