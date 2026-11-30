@@ -96,4 +96,38 @@ describe('RevealDirective', () => {
 
     expect(host.querySelectorAll(`.${REVEAL_VISIBLE_CLASS}`).length).toBe(pending.length);
   });
+
+  it('publishes the hidden state before the render instead of after it', () => {
+    vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+
+    const fixture = TestBed.createComponent(Hero);
+    const host = fixture.nativeElement as HTMLElement;
+
+    fixture.detectChanges();
+
+    // The class is on the host as soon as the directive is constructed, so the
+    // first painted frame is already the hidden one; nothing flashes.
+    expect(host.querySelectorAll(`.${REVEAL_PENDING_CLASS}`).length).toBeGreaterThan(0);
+
+    TestBed.inject(ApplicationRef).tick();
+
+    expect(FakeIntersectionObserver.instances.length).toBeGreaterThan(0);
+  });
+
+  it('keeps the block visible when the observer refuses to be created', () => {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor() {
+          throw new Error('no observer here');
+        }
+      },
+    );
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+
+    const { host } = renderHero();
+
+    expect(host.querySelectorAll(`.${REVEAL_PENDING_CLASS}`).length).toBe(0);
+  });
 });

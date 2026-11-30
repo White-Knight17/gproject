@@ -111,8 +111,7 @@ describe('EcosystemMap', () => {
     expect(host.querySelectorAll('[style*="opacity: 0"]').length).toBe(0);
   });
 
-  it('keeps the section heading, the lede and the ecosystem section landmark', () => {
-    const language = TestBed.inject(LanguageService);
+  it('keeps the section heading, the lede and the ecosystem section landmark', () => {    const language = TestBed.inject(LanguageService);
     const copy = language.catalog.strings.portfolio;
     const { host } = render();
 
@@ -126,5 +125,34 @@ describe('EcosystemMap', () => {
     const { host } = render();
 
     expect(host.textContent).not.toContain('G Desktop');
+  });
+
+  it('publishes the pending gate before the first render and never leaves it armed', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+
+    const fixture = TestBed.createComponent(EcosystemMap);
+    const host = fixture.nativeElement as HTMLElement;
+
+    // The map is below the fold, so its entrance waits for the scroll trigger; the
+    // hidden state has to be published before the first paint to be honest.
+    expect(host.getAttribute('data-motion')).toBe('pending');
+
+    fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+
+    // Released in the same task that writes the start values, whichever path the
+    // platform allowed, so the gate can never be what keeps the map hidden.
+    expect(host.getAttribute('data-motion')).not.toBe('pending');
+  });
+
+  it('gates the connecting layer and the node list, never the section heading', () => {
+    const { host } = render();
+    const gated = Array.from(host.querySelectorAll('.motion-gate'));
+    const heading = host.querySelector('.sec-h');
+
+    expect(gated.length).toBe(2);
+    expect(host.querySelector('svg.eco-links')?.classList.contains('motion-gate')).toBe(true);
+    expect(host.querySelector('ul.eco-list')?.classList.contains('motion-gate')).toBe(true);
+    expect(heading?.classList.contains('motion-gate')).toBe(false);
   });
 });

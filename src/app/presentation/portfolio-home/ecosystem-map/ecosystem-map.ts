@@ -10,6 +10,7 @@ import {
 import { onScroll } from 'animejs/events';
 import { createDrawable } from 'animejs/svg';
 import { createTimeline } from 'animejs/timeline';
+import type { Timeline } from 'animejs/timeline';
 import { set as setValues, stagger } from 'animejs/utils';
 import { LanguageService } from '../../../application/language.service';
 import type { LocalizedText } from '../../../domain/models';
@@ -23,6 +24,14 @@ import { RevealDirective } from '../../reveal.directive';
 const NODE_STAGGER_MS = 60;
 
 /**
+ * The safety net of the scroll trigger, in milliseconds. The nodes wait for the
+ * trigger at their invisible start values, so a platform, a tab or a deep link
+ * that never delivers the first scroll update would leave them hidden for good.
+ * Well before that becomes a lie, the entrance simply plays.
+ */
+const TRIGGER_FAILSAFE_MS = 10000;
+
+/**
  * The ecosystem map (S17): G·Production at the centre and the real projects and
  * services around it.
  *
@@ -32,11 +41,18 @@ const NODE_STAGGER_MS = 60;
  * positioned `svg` layer (`aria-hidden`) that draws itself when the map enters
  * the viewport; reduced motion receives the drawn state and the final node
  * values with no animation created.
+ *
+ * The scroll entrance is gated before the first paint (`data-motion="pending"`
+ * from the constructor, see `motion-gate.css`), because the map sits below the
+ * fold: without the gate the finished nodes painted for a frame, and with a gate
+ * that waited for the trigger the map could stay hidden behind an observer that
+ * never fires. The gate is therefore released in the same task that writes the
+ * animated start values, and {@link TRIGGER_FAILSAFE_MS} covers the trigger.
  */
 @Component({
   selector: 'app-ecosystem-map',
   templateUrl: './ecosystem-map.html',
-  styleUrls: ['./ecosystem-map.css', '../../section.css', '../../reveal.css'],
+  styleUrls: ['./ecosystem-map.css', '../../section.css', '../../reveal.css', '../../motion-gate.css'],
   imports: [RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -51,16 +67,19 @@ export class EcosystemMap {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly map = viewChild.required<ElementRef<HTMLElement>>('map');
+  private readonly motionAllowed = !prefersReducedMotion();
 
   constructor() {
+    this.mark(this.motionAllowed ? 'pending' : 'still');
     afterNextRender(() => this.choreograph());
   }
 
   /**
-   * Publishes the motion state the styles and the tests read: `still` when the
-   * final values are rendered directly, `animated` when the entrance is created.
+   * Publishes the motion state the styles and the tests read: `pending` before the
+   * first paint, `still` when the final values are rendered directly, `animated`
+   * when the entrance has been created and holds its own start values.
    */
-  private mark(state: 'still' | 'animated'): void {
+  private mark(state: 'pending' | 'still' | 'animated'): void {
     this.host.nativeElement.setAttribute('data-motion', state);
   }
 
@@ -70,24 +89,20 @@ export class EcosystemMap {
     const labels = root.querySelectorAll<HTMLElement>('.eco-group-label');
     const connectors = root.querySelectorAll<SVGPathElement>('.eco-link');
 
-    if (prefersReducedMotion()) {
+    if (!this.motionAllowed) {
       this.mark('still');
       this.settle(nodes, labels, connectors);
       return;
     }
 
-    this.mark('animated');
-
-    let scope: ReturnType<typeof createMotionScope> | null = null;
-
     try {
-      scope = createMotionScope(root, this.destroyRef, () => {
+      createMotionScope(root, this.destroyRef, () => {
         const drawables = createDrawable('.eco-link');
 
         setValues(nodes, { opacity: 0, scale: 0.88 });
         setValues(labels, { opacity: 0 });
 
-        createTimeline({
+        const timeline = createTimeline({
           autoplay: onScroll({
             target: root,
             enter: 'bottom 88%',
@@ -101,13 +116,30 @@ export class EcosystemMap {
             { opacity: [0, 1], scale: [0.88, 1], duration: 520, delay: stagger(NODE_STAGGER_MS) },
             240,
           );
+
+        // The dash offsets and the hidden node values are written, so the gate can
+        // be released here without a frame of the finished map.
+        this.mark('animated');
+        this.guardTrigger(timeline);
       });
     } catch {
       // A browser that refuses the choreography must not leave the map hidden.
-      scope?.revert();
       this.mark('still');
       this.settle(nodes, labels, connectors);
     }
+  }
+
+  /** Plays the entrance if the scroll trigger never reaches the timeline. */
+  private guardTrigger(timeline: Timeline): void {
+    const failsafe = setTimeout(() => {
+      if (timeline.began) {
+        return;
+      }
+
+      timeline.play();
+    }, TRIGGER_FAILSAFE_MS);
+
+    this.destroyRef.onDestroy(() => clearTimeout(failsafe));
   }
 
   /** The reduced-motion path: final values, applied at once, no animation kept. */

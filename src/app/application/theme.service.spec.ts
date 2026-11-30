@@ -174,7 +174,18 @@ describe('ThemeService', () => {
     });
 
     it('stages the circle centre and a radius that reaches the farthest corner', () => {
-      stubViewTransition();
+      // The geometry is staged for the snapshot and released when the circle
+      // settles, so it is observed while the transition is still open.
+      const finished = new Promise<void>(() => undefined);
+      Object.defineProperty(document, 'startViewTransition', {
+        configurable: true,
+        writable: true,
+        value: (update: () => void) => {
+          update();
+          return { finished };
+        },
+      });
+
       const service = new ThemeService();
 
       service.toggle({ x: 120, y: 40 });
@@ -220,6 +231,149 @@ describe('ThemeService', () => {
 
       expect(spy).not.toHaveBeenCalled();
       expect(service.theme()).toBe('dark');
+    });
+
+    it('ignores a second request while a circle is still open', async () => {
+      let finish: () => void = () => undefined;
+      const finished = new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+      const spy = vi.fn((update: () => void) => {
+        update();
+        return { finished };
+      });
+      Object.defineProperty(document, 'startViewTransition', {
+        configurable: true,
+        writable: true,
+        value: spy,
+      });
+
+      const service = new ThemeService();
+
+      service.toggle({ x: 10, y: 10 });
+      service.toggle({ x: 10, y: 10 });
+
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(service.theme()).toBe('light');
+
+      // The guard is released with the circle, so the next click works again.
+      finish();
+      await finished;
+      await Promise.resolve();
+
+      service.toggle({ x: 10, y: 10 });
+
+      expect(spy).toHaveBeenCalledTimes(2);
+      expect(service.theme()).toBe('dark');
+    });
+
+    it('clears the circle geometry and both transition surfaces once it settles', async () => {
+      let finish: () => void = () => undefined;
+      const finished = new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+      Object.defineProperty(document, 'startViewTransition', {
+        configurable: true,
+        writable: true,
+        value: (update: () => void) => {
+          update();
+          return { finished };
+        },
+      });
+
+      const service = new ThemeService();
+
+      service.toggle({ x: 30, y: 60 });
+
+      const style = document.documentElement.style;
+      expect(style.getPropertyValue('--theme-reveal-x')).toBe('30px');
+
+      finish();
+      await finished;
+      await Promise.resolve();
+
+      for (const property of [
+        '--theme-reveal-x',
+        '--theme-reveal-y',
+        '--theme-reveal-radius',
+        '--theme-reveal-animation',
+        '--page-in',
+        '--page-out',
+      ]) {
+        expect(style.getPropertyValue(property)).toBe('');
+      }
+    });
+
+    it('clears everything when the platform hands back no promise at all', () => {
+      Object.defineProperty(document, 'startViewTransition', {
+        configurable: true,
+        writable: true,
+        value: (update: () => void) => {
+          update();
+          return undefined;
+        },
+      });
+
+      const service = new ThemeService();
+
+      service.toggle({ x: 8, y: 9 });
+
+      const style = document.documentElement.style;
+      for (const property of [
+        '--theme-reveal-x',
+        '--theme-reveal-y',
+        '--theme-reveal-radius',
+        '--theme-reveal-animation',
+        '--page-in',
+        '--page-out',
+      ]) {
+        expect(style.getPropertyValue(property)).toBe('');
+      }
+
+      // Nothing is left armed, so the next navigation still turns the page.
+      expect(service.theme()).toBe('light');
+    });
+
+    it('clears everything when the transition rejects, including a rejected `ready`', async () => {
+      const failure = new Error('transition refused');
+      let rejectReady: (error: Error) => void = () => undefined;
+      const ready = new Promise<void>((_resolve, reject) => {
+        rejectReady = reject;
+      });
+      // A `finished` that never settles: only the rejected `ready` can release the
+      // properties here, which is exactly the platform failure this guards.
+      const finished = new Promise<void>(() => undefined);
+
+      Object.defineProperty(document, 'startViewTransition', {
+        configurable: true,
+        writable: true,
+        value: (update: () => void) => {
+          update();
+          return { ready, finished };
+        },
+      });
+
+      const service = new ThemeService();
+
+      service.toggle({ x: 4, y: 5 });
+
+      const style = document.documentElement.style;
+      expect(style.getPropertyValue('--theme-reveal-animation')).toBe('theme-reveal');
+
+      rejectReady(failure);
+      await ready.catch(() => undefined);
+      await Promise.resolve();
+
+      for (const property of [
+        '--theme-reveal-x',
+        '--theme-reveal-y',
+        '--theme-reveal-radius',
+        '--theme-reveal-animation',
+        '--page-in',
+        '--page-out',
+      ]) {
+        expect(style.getPropertyValue(property)).toBe('');
+      }
     });
   });
 });

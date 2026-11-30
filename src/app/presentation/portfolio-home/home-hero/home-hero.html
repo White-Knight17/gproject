@@ -1,17 +1,22 @@
 <section class="home-hero" aria-labelledby="home-title">
-  <div class="hero-copy" appReveal>
-    <p class="kicker">
+  <div class="hero-copy">
+    <p class="kicker" appReveal>
       <span class="dot" aria-hidden="true"></span>
       <span class="caps">{{ t(copy.kicker) }}</span>
     </p>
 
+    <!--
+      The signature is deliberately outside `appReveal`: it owns its own entrance
+      (the first glyph falls and the name is formed by the impact). Letting the
+      parent fade it would land the impact at partial opacity.
+    -->
     <h1 id="home-title" class="hero-name">
       <app-hero-signature [name]="ownerName" />
     </h1>
 
-    <p class="role">{{ t(copy.role) }}</p>
-    <p class="lede">{{ t(copy.intro) }}</p>
-    <p class="suite-status">{{ t(copy.suiteStatus) }}</p>
+    <p class="role" appReveal>{{ t(copy.role) }}</p>
+    <p class="lede" appReveal>{{ t(copy.intro) }}</p>
+    <p class="suite-status" appReveal>{{ t(copy.suiteStatus) }}</p>
   </div>
 
   <figure class="portrait">

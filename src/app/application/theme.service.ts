@@ -16,11 +16,16 @@ type RevealDocument = Document & {
 };
 
 /** The transition object the platform hands back, as far as this service uses it. */
-type RevealTransition = { finished?: Promise<unknown> } | null | undefined;
+type RevealTransition =
+  | { readonly ready?: Promise<unknown>; readonly finished?: Promise<unknown> }
+  | null
+  | undefined;
 
 const REVEAL_X = '--theme-reveal-x';
 const REVEAL_Y = '--theme-reveal-y';
 const REVEAL_RADIUS = '--theme-reveal-radius';
+/** The circle's own geometry: meaningless again once the snapshot is gone. */
+const REVEAL_GEOMETRY = [REVEAL_X, REVEAL_Y, REVEAL_RADIUS] as const;
 /** The custom property that arms the `theme-reveal` keyframes on `root`. */
 const REVEAL_ANIMATION = '--theme-reveal-animation';
 /** The keyframes name `styles.css` animates when this property is set. */
@@ -46,6 +51,12 @@ const NO_ANIMATION = 'none';
  * `--theme-reveal-animation` names the circle. Both are released when the
  * transition finishes, so a later navigation turns the page and leaves `root`
  * still. `presentation/motion.ts` states the whole contract.
+ *
+ * Only one circle can be open: a second request while a transition is in flight
+ * (a double click on the toggle, a click during a navigation) is dropped instead
+ * of stacking a snapshot on top of the running one. Whatever the outcome —
+ * settled, rejected, or a platform that hands back no promise at all — the
+ * staging properties and the guard are released together.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -54,6 +65,12 @@ export class ThemeService {
   readonly theme: Signal<Theme> = this.current.asReadonly();
 
   readonly isLight: Signal<boolean> = computed(() => this.current() === 'light');
+
+  /** Token of the circle that is open right now, or `null` when none is. */
+  private revealToken: number | null = null;
+
+  /** Ids handed out to reveals, so a late platform callback cannot clear a newer one. */
+  private revealSequence = 0;
 
   constructor() {
     this.paint(this.current());
@@ -71,8 +88,27 @@ export class ThemeService {
       return;
     }
 
+    if (this.revealToken !== null) {
+      return;
+    }
+
+    const token = ++this.revealSequence;
+    this.revealToken = token;
     this.stageReveal(doc, origin);
-    this.releaseWhenSettled(doc, doc.startViewTransition(() => this.commit(theme)));
+
+    let transition: unknown;
+
+    try {
+      transition = doc.startViewTransition(() => this.commit(theme));
+    } catch {
+      // A platform that refuses the snapshot must not cost the theme change, nor
+      // leave the surfaces armed and the toggle dead for the rest of the session.
+      this.commit(theme);
+      this.release(doc, token);
+      return;
+    }
+
+    this.releaseWhenSettled(doc, token, transition);
   }
 
   toggle(origin?: ThemeRevealOrigin): void {
@@ -134,25 +170,46 @@ export class ThemeService {
    *
    * A platform without a `finished` promise (a stub, an old engine) is released
    * immediately: there is nothing to wait for, and leaving the properties armed
-   * would mute the next route change.
+   * would mute the next route change. A platform whose `ready` rejects — the
+   * snapshot itself failed — is released the same way, even when `finished` says
+   * nothing, because an armed surface with no animation behind it is worse than
+   * no animation at all.
    */
-  private releaseWhenSettled(doc: RevealDocument, transition: unknown): void {
-    const clear = (): void => {
-      const style = doc.documentElement.style;
-      style.removeProperty(REVEAL_ANIMATION);
-
-      for (const property of PAGE_ANIMATIONS) {
-        style.removeProperty(property);
-      }
-    };
-
-    const finished = (transition as RevealTransition)?.finished;
+  private releaseWhenSettled(doc: RevealDocument, token: number, transition: unknown): void {
+    const handle = transition as RevealTransition;
+    const finished = handle?.finished;
+    const ready = handle?.ready;
 
     if (finished === undefined) {
-      clear();
+      this.release(doc, token);
       return;
     }
 
+    const clear = (): void => this.release(doc, token);
+
     finished.then(clear, clear);
+
+    if (ready !== undefined) {
+      ready.catch(clear);
+    }
+  }
+
+  /**
+   * Releases everything the circle staged, once — and only for the circle it
+   * belongs to, so a platform callback that arrives after a newer reveal started
+   * cannot strip that newer reveal's properties.
+   */
+  private release(doc: RevealDocument, token: number): void {
+    if (this.revealToken !== token) {
+      return;
+    }
+
+    this.revealToken = null;
+
+    const style = doc.documentElement.style;
+
+    for (const property of [...REVEAL_GEOMETRY, REVEAL_ANIMATION, ...PAGE_ANIMATIONS]) {
+      style.removeProperty(property);
+    }
   }
 }

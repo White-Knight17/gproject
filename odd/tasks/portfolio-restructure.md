@@ -199,3 +199,19 @@ clean, and no v3 API anywhere (`anime({`, `anime.timeline(`, `anime.stagger(` al
 `Perfil-GG` is deliberately **not** a node: it is a previous portfolio, not part of the running
 ecosystem, so S17's node list is corrected here to the nine services and programs that actually exist.
 Route transitions and pointer response (the rest of `S18`) are assigned to the next slice.
+
+**L10** — The owner's intro landed: `HeroSignature` runs one timeline in which the first non-space glyph
+falls from −200 px, lands, squashes and bounces twice, and the remaining glyphs assemble on the first
+impact, finishing at 1400 ms for a 17-glyph name. The entrance flash was removed by publishing the
+hidden state before the paint: `motion-gate.css` hides only the animating parts while the host carries
+`data-motion="pending"`, which each constructor sets, and the gate is dropped in the same task that
+writes the real start values. `RevealDirective` had the same defect and now adds its class in the
+constructor. `ThemeService` ignores a second toggle while a circle is open and releases the reveal
+geometry, `--theme-reveal-animation` and `--page-in/out` on every outcome (settled, rejected `finished`,
+rejected `ready`, or no promise). The parent then moved `appReveal` off the hero wrapper onto the
+individual lines, because the parent's 700 ms fade landed the impact at partial opacity.
+The header returned to the layout the owner preferred — profile link left, wordmark centred, tools
+right — centred by equal flex growth on both halves instead of by grid columns.
+Evidence: `ng test` 28 files / 244 tests green, `ng build` exit 0 at 300.41 kB raw / 82.50 kB transfer
+(+0.40 kB against 300.01 kB), `tsc --noEmit` clean, no v3 anime.js API, engine-level run of the
+choreography confirming the 1400 ms total and the squash at impact.

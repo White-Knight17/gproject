@@ -3,23 +3,36 @@
 }
 
 /*
- * The signature: per-letter spans that ink themselves in, staggered.
+ * The signature: per-glyph spans, one of which falls from the sky and forms the
+ * name by landing. The letters are decorative to assistive technology (the parent
+ * carries the same name in one string), so a screen reader reads a name, not an
+ * alphabet.
  *
- * The letters are decorative to assistive technology (the parent carries the
- * same name in one string), so a screen reader reads a name, not an alphabet.
- * The settles are an anime.js timeline; the base state here is the finished
- * signature, so markup alone is always readable.
+ * The base state here is the finished signature, so markup alone is always
+ * readable, and `overflow` stays visible all the way up: the falling glyph starts
+ * 200 px above its line, and nothing between it and the viewport may clip it.
  */
 .sig {
   display: block;
+  overflow: visible;
 }
 
 .sig-ink {
   display: inline-block;
+  overflow: visible;
 }
 
 .sig-letter {
   display: inline-block;
   white-space: pre;
   color: var(--gold-2);
+}
+
+/*
+ * The falling glyph gets its own line box height (it is still an inline-block in
+ * the flow), so the drop, the squash and the bounces never reflow the line: only
+ * `transform` moves, and the paragraph keeps the height it reserved up front.
+ */
+.sig-drop {
+  transform-origin: 50% 100%;
 }

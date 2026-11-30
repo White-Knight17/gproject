@@ -1,0 +1,23 @@
+/*
+ * The pre-paint gate of a choreographed entrance.
+ *
+ * A component that writes its hidden state with `utils.set()` *after* the first
+ * render paints the finished artwork for one frame and then hides it — the flash
+ * the owner reported, at page start and again whenever the theme changes. The fix
+ * is to publish the hidden state before the browser paints:
+ *
+ * 1. the component's constructor sets `data-motion="pending"` on its host;
+ * 2. this partial hides the parts the entrance will animate (`.motion-gate`);
+ * 3. the component writes the real start values and flips `data-motion` to
+ *    `animated` (or `still`) in the same task, so the gate is never what keeps
+ *    content hidden for longer than the frame it covers.
+ *
+ * The attribute exists only because JavaScript added it: markup rendered without
+ * JavaScript, and the reduced-motion path — which never sets it — stays visible.
+ * Marking the animated parts is opt-in per element, so a decorative layer can be
+ * gated while nearby readable content never is.
+ */
+
+:host([data-motion='pending']) .motion-gate {
+  opacity: 0;
+}

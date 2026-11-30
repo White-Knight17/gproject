@@ -57,4 +57,29 @@ describe('HeroEmblem', () => {
     expect(host.getAttribute('data-motion')).toBe('still');
     expect(host.querySelectorAll('[style*="opacity: 0"]').length).toBe(0);
   });
+
+  it('publishes the pending gate before the first render and drops it once the motion starts', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+
+    const fixture = TestBed.createComponent(HeroEmblem);
+    const host = fixture.nativeElement as HTMLElement;
+
+    // The finished emblem never paints before its entrance: the whole drawing is
+    // gated from the constructor, not after the render.
+    expect(host.getAttribute('data-motion')).toBe('pending');
+
+    fixture.componentRef.setInput('label', 'Stained-glass emblem');
+    fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+
+    expect(host.getAttribute('data-motion')).toBe('animated');
+  });
+
+  it('gates the drawing itself, so no stroke paints before the choreography exists', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, media: '' }));
+
+    const { host } = render();
+
+    expect(host.querySelector('svg.draw')?.classList.contains('motion-gate')).toBe(true);
+  });
 });

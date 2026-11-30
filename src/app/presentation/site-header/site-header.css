@@ -14,6 +14,10 @@
  * columns, one extra child (or one stale column definition) drops onto an
  * implicit second row, which is how the nav once ended up floating under the
  * wordmark. A flex row cannot do that.
+ *
+ * The wordmark is centred because the left and the right halves are given equal
+ * flex growth, so the brand lands in the middle by measure and not by a fixed
+ * column count.
  */
 .top {
   border-bottom: 1px solid var(--line);
@@ -33,7 +37,6 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-right: auto;
   flex: none;
 }
 
@@ -61,7 +64,8 @@
 .top-nav {
   display: flex;
   align-items: center;
-  flex: none;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .nav-link {
@@ -91,7 +95,9 @@
 .tools {
   display: flex;
   gap: 0.3rem;
-  flex: none;
+  flex: 1 1 0;
+  justify-content: flex-end;
+  min-width: 0;
 }
 
 .tgl {
@@ -130,11 +136,11 @@
   /* On a narrow screen the profile link moves to its own line under the tools. */
   .top-nav {
     order: 3;
-    width: 100%;
+    flex: 1 1 100%;
   }
 
-  .brand {
-    margin-right: auto;
+  .tools {
+    flex: 0 1 auto;
   }
 }
 

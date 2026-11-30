@@ -16,6 +16,12 @@ const OBSERVER_OPTIONS: IntersectionObserverInit = { threshold: 0.12, rootMargin
  * content visible without JavaScript, without an `IntersectionObserver`, and
  * when the visitor asks for reduced motion. Every one of those cases returns
  * before the class is applied.
+ *
+ * The class is applied in the constructor — before the browser paints the
+ * element — and not after the render: writing it later showed the block for one
+ * frame and then hid it, which is the flash the owner reported at page start.
+ * The observer itself is still created after the render, and a browser that
+ * refuses it drops the class again in the same turn.
  */
 @Directive({
   selector: '[appReveal]',
@@ -29,6 +35,11 @@ export class RevealDirective {
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
+    if (!motionAllowed()) {
+      return;
+    }
+
+    this.host.nativeElement.classList.add(REVEAL_PENDING_CLASS);
     afterNextRender(() => this.observe());
   }
 
@@ -38,10 +49,6 @@ export class RevealDirective {
 
   private observe(): void {
     const element = this.host.nativeElement;
-
-    if (!motionAllowed()) {
-      return;
-    }
 
     try {
       const observer = new IntersectionObserver((entries) => {
@@ -57,7 +64,6 @@ export class RevealDirective {
 
       this.destroyRef.onDestroy(() => observer.disconnect());
 
-      element.classList.add(REVEAL_PENDING_CLASS);
       observer.observe(element);
     } catch {
       // A browser that refuses the observer must not leave content hidden.
