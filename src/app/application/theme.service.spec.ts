@@ -117,9 +117,49 @@ describe('ThemeService', () => {
         delete (document as { startViewTransition?: unknown }).startViewTransition;
         staged = undefined;
       }
-      for (const property of ['--theme-reveal-x', '--theme-reveal-y', '--theme-reveal-radius']) {
+      for (const property of [
+        '--theme-reveal-x',
+        '--theme-reveal-y',
+        '--theme-reveal-radius',
+        '--theme-reveal-animation',
+        '--page-in',
+        '--page-out',
+      ]) {
         document.documentElement.style.removeProperty(property);
       }
+    });
+
+    it('keeps the theme circle and the route transition from animating together', async () => {
+      let finish: () => void = () => undefined;
+      const finished = new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+
+      Object.defineProperty(document, 'startViewTransition', {
+        configurable: true,
+        writable: true,
+        value: (update: () => void) => {
+          update();
+          return { finished };
+        },
+      });
+
+      const service = new ThemeService();
+
+      service.toggle({ x: 10, y: 10 });
+
+      const style = document.documentElement.style;
+      expect(style.getPropertyValue('--theme-reveal-animation')).toBe('theme-reveal');
+      expect(style.getPropertyValue('--page-in')).toBe('none');
+      expect(style.getPropertyValue('--page-out')).toBe('none');
+
+      finish();
+      await finished;
+      await Promise.resolve();
+
+      expect(style.getPropertyValue('--theme-reveal-animation')).toBe('');
+      expect(style.getPropertyValue('--page-in')).toBe('');
+      expect(style.getPropertyValue('--page-out')).toBe('');
     });
 
     it('plays the change through the view transition when the platform offers it', () => {

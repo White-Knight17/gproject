@@ -34,7 +34,19 @@
 
   --motion-fast: 160ms;
   --motion-slow: 700ms;
+  /* A route change is shorter than a section entrance on purpose: navigation
+     must never feel delayed. Both page snapshots run this at once. */
+  --motion-page: 420ms;
   --motion-ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  /* View-transition contract (`src/app/presentation/motion.ts` documents it).
+     `--page-in` / `--page-out` name the keyframes the routed page runs on a
+     navigation; `--theme-reveal-animation` names the one the `root` snapshot
+     runs on a theme change and is unset (`none`) otherwise. Exactly one surface
+     animates per change, so neither can replay the other. */
+  --page-in: page-turn-in;
+  --page-out: page-turn-out;
+  --theme-reveal-animation: none;
 }
 
 [data-theme='light'] {
@@ -145,10 +157,11 @@
 
 /* ==========================================================================
    Theme change: a circle of the new theme opens from the toggle button.
-   `ThemeService.stageReveal()` publishes the centre and the radius before the
-   snapshot; the new document is clipped to that circle while the old one stays
-   still underneath. Unlayered on purpose: view-transition pseudo-elements must
-   win over the layered base styles.
+   `ThemeService.stageReveal()` publishes the centre, the radius and the name of
+   the `theme-reveal` keyframes before the snapshot, and mutes the route
+   transition while the circle runs; the new document is clipped to that circle
+   while the old one stays still underneath. Unlayered on purpose:
+   view-transition pseudo-elements must win over the layered base styles.
    ========================================================================== */
 
 ::view-transition-old(root),
@@ -157,8 +170,13 @@
   mix-blend-mode: normal;
 }
 
+/* `--theme-reveal-animation` is `none` unless a theme change armed it, so a
+   navigation never replays the circle over the `root` snapshot. */
 ::view-transition-new(root) {
-  animation: theme-reveal var(--motion-slow) var(--motion-ease) both;
+  animation-name: var(--theme-reveal-animation, none);
+  animation-duration: var(--motion-slow);
+  animation-timing-function: var(--motion-ease);
+  animation-fill-mode: both;
 }
 
 @keyframes theme-reveal {
@@ -177,4 +195,64 @@
   ::view-transition-new(root) {
     animation: none;
   }
+}
+
+/* ==========================================================================
+   Route transitions (S18): an editorial page turn for a playbill. The incoming
+   page settles from a small upward offset, the outgoing page drifts up and
+   fades; both are short, and the shell's header, grain, ground and footer own no
+   name, so they stay put. `root` is never touched here.
+   ========================================================================== */
+
+::view-transition-old(page),
+::view-transition-new(page) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+  animation-fill-mode: both;
+}
+
+::view-transition-old(page) {
+  animation-name: var(--page-out, none);
+}
+
+::view-transition-new(page) {
+  animation-name: var(--page-in, none);
+}
+
+@keyframes page-turn-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes page-turn-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation is instant when motion is reduced, or when the document asks for
+   the still state explicitly: no keyframes, so the new page is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --page-in: none;
+    --page-out: none;
+  }
+}
+
+:root[data-motion='still'] {
+  --page-in: none;
+  --page-out: none;
 }

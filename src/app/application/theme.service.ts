@@ -15,9 +15,19 @@ type RevealDocument = Document & {
   startViewTransition?: (update: () => void) => unknown;
 };
 
+/** The transition object the platform hands back, as far as this service uses it. */
+type RevealTransition = { finished?: Promise<unknown> } | null | undefined;
+
 const REVEAL_X = '--theme-reveal-x';
 const REVEAL_Y = '--theme-reveal-y';
 const REVEAL_RADIUS = '--theme-reveal-radius';
+/** The custom property that arms the `theme-reveal` keyframes on `root`. */
+const REVEAL_ANIMATION = '--theme-reveal-animation';
+/** The keyframes name `styles.css` animates when this property is set. */
+const REVEAL_KEYFRAMES = 'theme-reveal';
+/** The route-transition names, muted while the circle opens (they are `none`). */
+const PAGE_ANIMATIONS = ['--page-in', '--page-out'] as const;
+const NO_ANIMATION = 'none';
 
 /**
  * Owns the active theme.
@@ -30,6 +40,12 @@ const REVEAL_RADIUS = '--theme-reveal-radius';
  * the new theme is revealed as a circle that opens from the toggle. The radius is
  * measured to the farthest viewport corner, so the reveal never stalls at an edge,
  * and reduced motion switches instantly instead.
+ *
+ * The circle owns the `root` name, and nothing else does: while it runs, the
+ * route transition's keyframes are muted (`--page-in` / `--page-out: none`) and
+ * `--theme-reveal-animation` names the circle. Both are released when the
+ * transition finishes, so a later navigation turns the page and leaves `root`
+ * still. `presentation/motion.ts` states the whole contract.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -56,7 +72,7 @@ export class ThemeService {
     }
 
     this.stageReveal(doc, origin);
-    doc.startViewTransition(() => this.commit(theme));
+    this.releaseWhenSettled(doc, doc.startViewTransition(() => this.commit(theme)));
   }
 
   toggle(origin?: ThemeRevealOrigin): void {
@@ -85,9 +101,13 @@ export class ThemeService {
   }
 
   /**
-   * Publishes the circle's centre and radius as custom properties. They must be on
-   * the document element before the transition snapshots the page, because the
-   * `::view-transition-new(root)` pseudo-element reads them.
+   * Publishes the circle's centre, radius and keyframes name as custom
+   * properties. They must be on the document element before the transition
+   * snapshots the page, because the `::view-transition-new(root)` pseudo-element
+   * reads them.
+   *
+   * The two route-transition names are muted in the same breath: the routed page
+   * is a named element too, and a theme change must not turn it.
    */
   private stageReveal(doc: RevealDocument, origin?: ThemeRevealOrigin): void {
     const root = doc.documentElement;
@@ -102,5 +122,37 @@ export class ThemeService {
     root.style.setProperty(REVEAL_X, `${Math.round(x)}px`);
     root.style.setProperty(REVEAL_Y, `${Math.round(y)}px`);
     root.style.setProperty(REVEAL_RADIUS, `${Math.ceil(radius)}px`);
+    root.style.setProperty(REVEAL_ANIMATION, REVEAL_KEYFRAMES);
+
+    for (const property of PAGE_ANIMATIONS) {
+      root.style.setProperty(property, NO_ANIMATION);
+    }
+  }
+
+  /**
+   * Hands the two view-transition surfaces back once the circle is over.
+   *
+   * A platform without a `finished` promise (a stub, an old engine) is released
+   * immediately: there is nothing to wait for, and leaving the properties armed
+   * would mute the next route change.
+   */
+  private releaseWhenSettled(doc: RevealDocument, transition: unknown): void {
+    const clear = (): void => {
+      const style = doc.documentElement.style;
+      style.removeProperty(REVEAL_ANIMATION);
+
+      for (const property of PAGE_ANIMATIONS) {
+        style.removeProperty(property);
+      }
+    };
+
+    const finished = (transition as RevealTransition)?.finished;
+
+    if (finished === undefined) {
+      clear();
+      return;
+    }
+
+    finished.then(clear, clear);
   }
 }

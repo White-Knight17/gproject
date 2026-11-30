@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import type { LocalizedText } from '../../domain/models';
 import { RevealDirective } from '../reveal.directive';
+import { PointerResponseDirective } from '../pointer-response.directive';
 import { LanguageService } from '../../application/language.service';
 import { HeroEmblem } from './hero-emblem/hero-emblem';
 
@@ -8,7 +9,7 @@ import { HeroEmblem } from './hero-emblem/hero-emblem';
   selector: 'app-hero',
   templateUrl: './hero.html',
   styleUrls: ['./hero.css', '../reveal.css'],
-  imports: [HeroEmblem, RevealDirective],
+  imports: [HeroEmblem, RevealDirective, PointerResponseDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {

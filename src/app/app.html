@@ -17,6 +17,15 @@
 
 <app-site-header />
 
-<router-outlet />
+<!--
+  The routed page is the only surface a navigation turns: it carries the `page`
+  view-transition name. The header above and the footer below are outside this
+  element, so they keep their place while the page turns. `root` belongs to the
+  theme circle and is named nowhere in markup (see `presentation/motion.ts` for
+  the contract).
+-->
+<div class="page-view">
+  <router-outlet />
+</div>
 
 <app-site-footer />

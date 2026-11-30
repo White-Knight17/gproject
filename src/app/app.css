@@ -68,3 +68,11 @@ app-site-footer {
   position: relative;
   z-index: 1;
 }
+
+/* The routed page owns the `page` view-transition name; `src/styles.css` animates
+   that name alone, and only a navigation arms it. */
+.page-view {
+  position: relative;
+  z-index: 1;
+  view-transition-name: page;
+}

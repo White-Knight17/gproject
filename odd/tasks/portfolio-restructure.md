@@ -167,3 +167,35 @@ The parent added the two stack groups the CV carries but the brief omitted — *
 Forgejo, npm, Bun, UML, Neovim) — taking the grouped stack from five to seven.
 Evidence: `ng test` 21 files / 193 tests green, `ng build` exit 0, `tsc --noEmit` clean (app and spec),
 and no `github.com/White`, `vercel.app` or location string anywhere in `src/`.
+
+**S17 — An animated ecosystem map, expressed through anime.js.**
+Owner's words: "vamos a mejorar un poco mas para que sea mas vistoso la pagina… Cargue/arme unas skill
+sobre anime.js… lo vamos hacer que la pagina se vea profecional y mostrar un hermoso ecocistema."
+The home gains a node map of the real ecosystem: G·Production at the centre, G-Music, the self-hosted
+homelab services (Forgejo, Nextcloud, Navidrome, Taskview, n8n), the two bots (Centaurus, Cyclop) and
+Perfil-GG, with connectors drawn on scroll and nodes entering in sequence. Every node is a real
+project or service; nothing is invented to fill the diagram. The map never carries information alone:
+a plain list of the same nodes is always available to assistive technology, and on narrow screens the
+diagram degrades to that list.
+
+**S18 — Motion intensity: expressive, with route transitions.**
+Owner's answer: "Expresivo + transiciones de ruta". Timeline choreography, SVG drawing, staggered
+entrances, subtle pointer response, and a transition between routes. Nothing bounces, spins or delays
+reading. Reduced motion receives final values instantly, never hidden content.
+
+**L8** — Decision and dependency: the owner authorised `animejs@4.5.0` (MIT). It is imported by subpath
+(`animejs/animation`, `/timeline`, `/scope`, `/svg`, `/utils`, `/events`) so only the used surface
+ships, and it is registered inside `createScope()` with `revert()` on destroy. Baseline before the
+change: initial 291.36 kB raw / 80.25 kB transfer against a 500 kB warning budget.
+
+**L9** — Ecosystem map landed (`S17` + motion half of `S18`): `presentation/motion.ts` is the single
+motion surface (reduced-motion predicate, `createScope` wrapper that reverts on destroy, timing and
+ease mirrored from the CSS tokens), and `EcosystemMap` renders the nine real nodes as a nested list
+with an `aria-hidden` connector SVG that draws on scroll. `HeroEmblem` now enters as one overlapping
+timeline (arch+trellis → G → clef → rose) and `HeroSignature` settles each glyph through anime.js.
+Evidence: `ng test` 24 files / 214 tests green, `ng build` exit 0 at 293.98 kB raw / 80.93 kB transfer
+(+2.62 kB raw against the 291.36 kB baseline; anime.js lands in the lazy home chunk), `tsc --noEmit`
+clean, and no v3 API anywhere (`anime({`, `anime.timeline(`, `anime.stagger(` all absent).
+`Perfil-GG` is deliberately **not** a node: it is a previous portfolio, not part of the running
+ecosystem, so S17's node list is corrected here to the nine services and programs that actually exist.
+Route transitions and pointer response (the rest of `S18`) are assigned to the next slice.
