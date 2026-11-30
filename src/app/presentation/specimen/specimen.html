@@ -9,7 +9,7 @@
       <div class="spec">
         <dt>{{ row.label }}</dt>
         <dd>
-          {{ row.value }}
+          <app-figure-count [value]="row.value" />
           @if (row.note) {
             <small>{{ row.note }}</small>
           }

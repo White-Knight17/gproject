@@ -146,24 +146,6 @@
   justify-items: end;
 }
 
-/* A hover-only float: the map rests still while it is read. */
-@media (prefers-reduced-motion: no-preference) {
-  .eco-node:hover {
-    animation: eco-float 2400ms var(--motion-ease) infinite alternate;
-    border-color: color-mix(in srgb, var(--celadon) 55%, var(--line-2));
-  }
-}
-
-@keyframes eco-float {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-3px);
-  }
-}
-
 /* the narrow layout is the same list, stacked */
 @media (max-width: 720px) {
   .eco-links {
@@ -191,5 +173,83 @@
   .eco-nodes,
   .eco-group[data-group='automation-ai'] .eco-nodes {
     justify-items: stretch;
+  }
+}
+
+/* ------------------------------------------------- the node that lights itself
+ *
+ * One node is singled out at a time, by the pointer or by the keyboard, and the
+ * diagram answers: that node, its family label and its own connector light, and
+ * the rest is dimmed — never hidden, so the map can still be read while one node
+ * holds the light. The dimmed parts keep well over half of their ink.
+ *
+ * `filter: opacity()` rather than `opacity` because the entrance writes `opacity`
+ * inline on these elements; a dim written in the same property would lose.
+ */
+.eco-map[data-active] .eco-node:not(.is-lit) {
+  filter: opacity(0.55);
+}
+
+.eco-map[data-active] .eco-group-label:not(.is-lit) {
+  filter: opacity(0.6);
+}
+
+.eco-map[data-active] .eco-link:not(.is-lit) {
+  opacity: 0.16;
+}
+
+.eco-node.is-lit {
+  border-color: color-mix(in srgb, var(--gold) 70%, var(--line-2));
+  background: color-mix(in srgb, var(--gold) 12%, var(--ink-2));
+  color: var(--gold-2);
+}
+
+.eco-centre.is-lit {
+  border-color: var(--gold);
+}
+
+.eco-group-label.is-lit {
+  color: var(--gold-2);
+}
+
+.eco-link.is-lit {
+  opacity: 1;
+  stroke-width: 1.9;
+}
+
+/* Focus parity with hover: the same highlight, plus the ring a keyboard needs.
+   The ring is only ever added here, never removed. */
+.eco-node:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* A hover-only float: the map rests still while it is read. */
+@media (prefers-reduced-motion: no-preference) {
+  .eco-node:hover {
+    animation: eco-float 2400ms var(--motion-ease) infinite alternate;
+    border-color: color-mix(in srgb, var(--celadon) 55%, var(--line-2));
+  }
+
+  /* Reduced motion keeps the same highlight, only without the cross-fade. */
+  .eco-map[data-active] .eco-node,
+  .eco-map[data-active] .eco-group-label,
+  .eco-map[data-active] .eco-link {
+    transition:
+      filter var(--motion-fast) var(--motion-ease),
+      opacity var(--motion-fast) var(--motion-ease),
+      border-color var(--motion-fast) var(--motion-ease),
+      background-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+}
+
+@keyframes eco-float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-3px);
   }
 }

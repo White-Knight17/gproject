@@ -1,0 +1,8 @@
+@if (count() !== null) {
+  <span class="fig">
+    <span #visual class="fig-count" aria-hidden="true">{{ value() }}</span>
+    <span class="sr-only">{{ value() }}</span>
+  </span>
+} @else {
+  <span class="fig-plain">{{ value() }}</span>
+}

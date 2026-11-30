@@ -3,8 +3,55 @@
 }
 
 .cap-sec {
+  position: relative;
+  isolation: isolate;
   padding: clamp(2.2rem, 5vw, 3.8rem) 0;
   scroll-margin-top: 4.5rem;
+}
+
+/*
+ * The spotlight of S18: a soft radial light that follows the pointer across the
+ * grid. It is a background layer — under the cards, never over their text — and
+ * the amplitude is deliberately low: the section still reads as paper, with the
+ * light only lifting the ground under the pointer.
+ *
+ * The position comes from two custom properties the component writes at most once
+ * per frame; the layer stays at zero opacity until the pointer has actually
+ * entered, so the section never opens with a stray highlight.
+ */
+.cap-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: var(--r-card);
+  background: radial-gradient(
+    22rem 20rem at var(--spot-x, 50%) var(--spot-y, 0%),
+    color-mix(in srgb, var(--celadon) 14%, transparent),
+    transparent 72%
+  );
+  transition: opacity var(--motion-slow) var(--motion-ease);
+}
+
+:host([data-spot='on']) .cap-sec::before {
+  opacity: 1;
+}
+
+/* A touch screen has no hover to follow, and reduced motion leaves the section
+   still: the layer does not exist at all there. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cap-sec::before {
+    display: none;
+  }
+}
+
+/* The content stays above the light. */
+.sec-h,
+.families {
+  position: relative;
+  z-index: 1;
 }
 
 .families {

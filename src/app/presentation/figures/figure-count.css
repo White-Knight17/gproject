@@ -1,0 +1,16 @@
+:host {
+  display: inline;
+}
+
+/*
+ * The counter keeps its own width honest while it runs: tabular figures are the
+ * same width in every digit, so the number does not jitter between frames.
+ */
+.fig {
+  display: inline-block;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.fig-plain {
+  display: inline;
+}
