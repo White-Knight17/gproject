@@ -10,6 +10,7 @@ import { CapabilityLadder } from '../capability-ladder/capability-ladder';
 import { ContactCard } from '../contact-card/contact-card';
 import { Hero } from '../hero/hero';
 import { MediaWindows } from '../media-windows/media-windows';
+import { OrnamentReinkDirective } from '../ornament-reink.directive';
 import { RoadmapActs } from '../roadmap-acts/roadmap-acts';
 import { SharedElementDirective } from '../shared-element.directive';
 import { Specimen } from '../specimen/specimen';
@@ -41,6 +42,7 @@ import { Specimen } from '../specimen/specimen';
     AppSuite,
     ContactCard,
     SharedElementDirective,
+    OrnamentReinkDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

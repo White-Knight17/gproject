@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../application/language.service';
 import type { LocalizedText } from '../../domain/models';
 import { ContactCard } from '../contact-card/contact-card';
+import { OrnamentReinkDirective } from '../ornament-reink.directive';
 import { RevealDirective } from '../reveal.directive';
 import { ApplicationsIndex } from './applications-index/applications-index';
 import { CapabilitiesOverview } from './capabilities-overview/capabilities-overview';
@@ -34,6 +35,7 @@ import { SupportSections } from './support-sections/support-sections';
     SupportSections,
     ContactCard,
     RevealDirective,
+    OrnamentReinkDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

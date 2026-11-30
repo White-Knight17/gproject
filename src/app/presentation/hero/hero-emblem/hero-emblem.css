@@ -16,6 +16,9 @@
   max-width: 420px;
   height: auto;
   margin-inline: auto;
+  /* The frame is the viewBox: the parallax drift and the bloom move inside it and
+     can never spill into the layout around the emblem. */
+  overflow: hidden;
 }
 
 .ink {
@@ -76,7 +79,36 @@
   stroke: color-mix(in srgb, var(--rose) 45%, var(--ink));
 }
 
+/*
+ * The petals of the rose (S18). Each one is its own element so the bloom can
+ * open them one at a time; `transform-box: fill-box` makes the fold happen
+ * around the petal itself instead of the viewBox origin, which would throw every
+ * petal towards the same corner of the drawing. The fill gets lighter towards the
+ * heart, which is the oxblood-to-rose depth the drawn rose had.
+ */
+.petal {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.petal[data-whorl='outer'] {
+  fill: color-mix(in srgb, var(--rose) 88%, var(--ink));
+}
+
+.petal[data-whorl='middle'] {
+  fill: color-mix(in srgb, var(--rose) 62%, var(--rose-2));
+}
+
+.petal[data-whorl='inner'] {
+  fill: var(--rose-2);
+}
+
 .leaf {
   fill: var(--celadon);
   opacity: 0.5;
+}
+
+.em-rose .leaf {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
 }

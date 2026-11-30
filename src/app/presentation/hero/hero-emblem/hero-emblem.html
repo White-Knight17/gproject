@@ -44,18 +44,35 @@
 
     <text class="em-g" x="160" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="168">G</text>
 
-    <g class="em-rose" transform="translate(160 352)">
-      <circle class="rose-fill" r="34" opacity="0.92" />
-      <g class="rose-ink" stroke-width="1.8">
-        <path d="M-26 -6 C-26 -26 26 -26 26 -6 C26 12 -26 12 -26 -6" />
-        <path d="M-18 -2 C-18 -16 18 -16 18 -2 C18 10 -18 10 -18 -2" />
-        <path d="M-10 1 C-10 -8 10 -8 10 1 C10 7 -10 7 -10 1" />
-        <path d="M-4 0 C-4 -4 4 -4 4 0" />
-      </g>
-      <g class="leaf">
-        <path d="M-4 30 C-18 38 -30 40 -38 50 C-26 52 -12 46 -4 38Z" />
-        <path d="M6 30 C20 36 32 40 40 48 C28 52 14 46 6 38Z" />
-      </g>
+    <!--
+      The rose is twelve petals in three whorls, not one outline: the entrance
+      opens them one by one. The translate lives on `rose-anchor` so `em-rose`
+      itself carries no transform attribute — a layer the parallax drives needs an
+      element whose transform is free, because a CSS transform would replace the
+      attribute outright. Document order is the bloom order: outer whorl first.
+    -->
+    <g class="rose-anchor" transform="translate(160 352)">
+      <g class="em-rose">
+        <circle class="rose-fill" r="34" opacity="0.92" />
+        <g class="rose-ink" stroke-width="1.8">
+          <path class="petal" data-petal="1" data-whorl="outer" d="M 0 9 C -15 2 -17 -13 -9 -26 C -4 -34 4 -34 9 -26 C 17 -13 15 2 0 9 Z" />
+          <path class="petal" data-petal="2" data-whorl="outer" d="M -8.6 2.8 C -6.5 -13.6 7.1 -20.2 21.9 -16.6 C 31.1 -14.3 33.6 -6.7 27.5 0.5 C 17.6 12.2 2.7 14.9 -8.6 2.8 Z" />
+          <path class="petal" data-petal="3" data-whorl="outer" d="M -5.3 -7.3 C 11 -10.4 21.4 0.5 22.6 15.7 C 23.2 25.2 16.7 29.9 8 26.3 C -6.1 20.5 -13.3 7.2 -5.3 -7.3 Z" />
+          <path class="petal" data-petal="4" data-whorl="outer" d="M 5.3 -7.3 C 13.3 7.2 6.1 20.5 -8 26.3 C -16.7 29.9 -23.2 25.2 -22.6 15.7 C -21.4 0.5 -11 -10.4 5.3 -7.3 Z" />
+          <path class="petal" data-petal="5" data-whorl="outer" d="M 8.6 2.8 C -2.7 14.9 -17.6 12.2 -27.5 0.5 C -33.6 -6.7 -31.1 -14.3 -21.9 -16.6 C -7.1 -20.2 6.5 -13.6 8.6 2.8 Z" />
+          <path class="petal" data-petal="6" data-whorl="middle" d="M -3.8 5.2 C -9.6 -5.2 -4.4 -14.8 5.8 -19 C 12.1 -21.5 16.7 -18.1 16.2 -11.3 C 15.4 -0.4 7.9 7.5 -3.8 5.2 Z" />
+          <path class="petal" data-petal="7" data-whorl="middle" d="M -5.2 -3.8 C 5.2 -9.6 14.8 -4.4 19 5.8 C 21.5 12.1 18.1 16.7 11.3 16.2 C 0.4 15.4 -7.5 7.9 -5.2 -3.8 Z" />
+          <path class="petal" data-petal="8" data-whorl="middle" d="M 3.8 -5.2 C 9.6 5.2 4.4 14.8 -5.8 19 C -12.1 21.5 -16.7 18.1 -16.2 11.3 C -15.4 0.4 -7.9 -7.5 3.8 -5.2 Z" />
+          <path class="petal" data-petal="9" data-whorl="middle" d="M 5.2 3.8 C -5.2 9.6 -14.8 4.4 -19 -5.8 C -21.5 -12.1 -18.1 -16.7 -11.3 -16.2 C -0.4 -15.4 7.5 -7.9 5.2 3.8 Z" />
+          <path class="petal" data-petal="10" data-whorl="inner" d="M -1.3 3.9 C -6.8 -1.3 -5.6 -8.1 -0.2 -12.7 C 3.1 -15.4 6.6 -14.3 7.6 -10.1 C 9.3 -3.3 6.3 3 -1.3 3.9 Z" />
+          <path class="petal" data-petal="11" data-whorl="inner" d="M -2.8 -3.1 C 4.5 -5.3 9.8 -0.8 11.1 6.1 C 11.8 10.4 9.1 12.9 4.9 11.7 C -1.8 9.7 -5.7 3.9 -2.8 -3.1 Z" />
+          <path class="petal" data-petal="12" data-whorl="inner" d="M 4 -0.9 C 2.3 6.6 -4.2 8.9 -10.8 6.5 C -14.9 5.1 -15.7 1.5 -12.6 -1.6 C -7.5 -6.4 -0.5 -6.9 4 -0.9 Z" />
+        </g>
+        <g class="leaf">
+          <path d="M-4 30 C-18 38 -30 40 -38 50 C-26 52 -12 46 -4 38Z" />
+          <path d="M6 30 C20 36 32 40 40 48 C28 52 14 46 6 38Z" />
+        </g>
+        </g>
     </g>
   </g>
 </svg>
