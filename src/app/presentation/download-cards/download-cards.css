@@ -1,0 +1,196 @@
+/*
+ * Download cards (S5). Three glass cards on a textured ground; the hover is
+ * the one designed effect — a gold-lit border with a soft lift — and nothing
+ * glows at rest, so the gold stays a highlight (AGENTS.md restraint rule).
+ */
+.dl {
+  padding-block: 4rem;
+}
+
+.dl-head {
+  margin-bottom: 2.25rem;
+  text-align: center;
+}
+
+.dl-kicker {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.5rem;
+}
+
+.dl-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.75rem;
+  color: var(--text);
+  margin: 0;
+  position: relative;
+  display: inline-block;
+}
+
+.dl-title em {
+  display: block;
+  font-style: italic;
+  color: var(--gold-2);
+}
+
+/*
+ * Motion (S8): a gold rule draws itself under the centered heading once the
+ * section has been revealed — a highlight, not a glow (AGENTS.md restraint).
+ * The reveal directive owns the trigger class; only the line lives here.
+ */
+.dl-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.55rem;
+  width: 5.5rem;
+  height: 1px;
+  background: var(--gold);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform var(--motion-slow) var(--motion-ease) 240ms;
+}
+
+.dl-head.reveal-visible .dl-title::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-title::after {
+    transition: none;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+.dl-intro {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--dim);
+  margin: 0.8rem auto 0;
+  max-width: 44rem;
+}
+
+.dl-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.1rem;
+}
+
+/*
+ * Motion (S8): each card rises with a slight settle instead of the shared
+ * straight rise. The reveal directive owns the trigger; only the pending
+ * transform is redirected here.
+ */
+.dl-card.reveal {
+  transform: translateY(22px) scale(0.97);
+}
+
+.dl-card.reveal.reveal-visible {
+  transform: none;
+}
+
+.dl-card {
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  border-radius: var(--r-card);
+  padding: 1.4rem 1.3rem;
+  transition:
+    border-color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) ease;
+}
+
+.dl-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px color-mix(in srgb, #000 34%, transparent);
+}
+
+.dl-card:focus-within {
+  border-color: var(--gold);
+}
+
+.dl-name {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--celadon-2);
+}
+
+.dl-note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--dim);
+  margin: 0;
+}
+
+.dl-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
+}
+
+.dl-btn:hover {
+  color: var(--on-gold);
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 84%, transparent);
+}
+
+/* The arrow answers the hover with a one-beat nudge, not a loop. */
+.dl-btn span {
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.dl-btn:hover span {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-btn span {
+    transition: none;
+  }
+}
+
+.dl-note-line {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 1.5rem 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-card,
+  .dl-btn {
+    transition: none;
+  }
+
+  .dl-card:hover {
+    transform: none;
+  }
+}

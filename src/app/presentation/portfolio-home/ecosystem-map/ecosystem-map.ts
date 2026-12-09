@@ -36,7 +36,7 @@ const NODE_STAGGER_MS = 60;
 const TRIGGER_FAILSAFE_MS = 10000;
 
 /**
- * The ecosystem map (S17): G·Production at the centre and the real projects and
+ * The ecosystem map (S17): G Project at the centre and the real projects and
  * services around it.
  *
  * The list is the content: every node is a list item rendered from the catalog,

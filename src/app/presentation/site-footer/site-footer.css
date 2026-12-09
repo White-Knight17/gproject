@@ -4,15 +4,21 @@
 
 .site-foot {
   border-top: 1px solid var(--line);
-  padding: 1.5rem 0 2.1rem;
+  padding: 1.6rem 0 2.1rem;
 }
 
+/* Two sides: the wordmark block on the left, the link column on the right. */
 .foot {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 0.9rem 1.2rem;
+  align-items: flex-start;
+  gap: 1.2rem 1.6rem;
   flex-wrap: wrap;
+}
+
+.foot-brand {
+  display: grid;
+  gap: 0.35rem;
 }
 
 .fbrand {
@@ -29,7 +35,8 @@
   color: var(--celadon);
 }
 
-.foot span {
+.foot-line,
+.foot-stack {
   font-family: var(--mono);
   font-size: 0.55rem;
   letter-spacing: 0.14em;
@@ -37,10 +44,40 @@
   color: var(--muted);
 }
 
+.foot-nav {
+  display: grid;
+  justify-items: end;
+  gap: 0.45rem;
+}
+
+.foot-link {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.1rem;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.foot-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--gold);
+}
+
 @media (max-width: 560px) {
   .foot {
-    align-items: flex-start;
     flex-direction: column;
-    gap: 0.5rem;
+  }
+
+  .foot-nav {
+    justify-items: start;
   }
 }

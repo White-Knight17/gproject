@@ -1,19 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { LanguageService } from '../../application/language.service';
 import { findPortfolioApp } from '../../domain/resolvers';
 import type { LocalizedText } from '../../domain/models';
-import { AppSuite } from '../app-suite/app-suite';
-import { CapabilityLadder } from '../capability-ladder/capability-ladder';
 import { ContactCard } from '../contact-card/contact-card';
+import { DownloadCards } from '../download-cards/download-cards';
+import { FeatureStrip } from '../feature-strip/feature-strip';
 import { Hero } from '../hero/hero';
-import { MediaWindows } from '../media-windows/media-windows';
 import { OrnamentReinkDirective } from '../ornament-reink.directive';
-import { RoadmapActs } from '../roadmap-acts/roadmap-acts';
 import { SharedElementDirective } from '../shared-element.directive';
-import { Specimen } from '../specimen/specimen';
 
 /**
  * One page per program.
@@ -33,13 +30,9 @@ import { Specimen } from '../specimen/specimen';
   templateUrl: './app-detail.html',
   styleUrls: ['./app-detail.css', '../reveal.css'],
   imports: [
-    RouterLink,
     Hero,
-    Specimen,
-    CapabilityLadder,
-    MediaWindows,
-    RoadmapActs,
-    AppSuite,
+    FeatureStrip,
+    DownloadCards,
     ContactCard,
     SharedElementDirective,
     OrnamentReinkDirective,

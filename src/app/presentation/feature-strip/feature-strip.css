@@ -1,0 +1,144 @@
+/*
+ * Alternating feature rows (S4). Odd rows flip the image to the left, so the
+ * section reads as a walk down the page and not one repeated card. The image
+ * slots stay honest placeholders (AGENTS.md: never a fake screenshot) and use
+ * only system tokens.
+ */
+.strip {
+  padding-block: 4.5rem 2.5rem;
+}
+
+.strip-heading {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  margin: 0 0 2.25rem;
+}
+
+.frow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: 1.75rem;
+}
+
+/*
+ * Motion (S8): each row slides in from its own image side instead of the
+ * shared rise. The reveal directive still owns the timing and the visible
+ * state (`reveal.css`); only the pending transform is redirected here, so the
+ * reduced-motion and no-JS answers stay exactly the ones it already renders.
+ */
+.frow.reveal {
+  transform: translateX(2.5rem);
+}
+
+.frow-flip.reveal {
+  transform: translateX(-2.5rem);
+}
+
+.frow.reveal.reveal-visible {
+  transform: none;
+}
+
+/* The flip: image starts on the right; every second row mirrors it. */
+.frow-flip {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.frow-flip .fshot {
+  order: 2;
+}
+
+.fshot {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  border-radius: var(--r-card);
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.55rem;
+  justify-items: center;
+  transition:
+    border-color var(--motion-fast) ease,
+    transform var(--motion-slow) var(--motion-ease);
+}
+
+.fshot svg {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  display: block;
+}
+
+.fshot-line {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1.2;
+}
+
+.fshot-wave {
+  fill: none;
+  stroke: var(--celadon);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.fshot-dot {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+}
+
+.fshot figcaption {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.fbody h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--text);
+  margin: 0 0 0.6rem;
+}
+
+.fbody p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--dim);
+  margin: 0;
+  max-width: 34rem;
+}
+
+/* Narrow screens: image first, copy below, no side-by-side squeeze. */
+@media (max-width: 720px) {
+  .frow,
+  .frow-flip {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .frow-flip .fshot {
+    order: 0;
+  }
+
+  /* On one column the horizontal slide becomes the shared rise again. */
+  .frow.reveal,
+  .frow-flip.reveal {
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fshot {
+    transition: none;
+  }
+}

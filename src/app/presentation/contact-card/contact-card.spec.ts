@@ -26,31 +26,32 @@ describe('ContactCard', () => {
     return Array.from(host.querySelectorAll('a[href]')) as HTMLAnchorElement[];
   }
 
-  it('publishes the owner email as the single live channel', () => {
-    const { host } = render();
-    const email = host.querySelector('a[href^="mailto:"]');
-
-    expect(email?.getAttribute('href')).toBe('mailto:germangiorgio1998@gmail.com');
-  });
-
-  it('keeps the two channels the owner has not supplied pointing back at this section', () => {
+  it('keeps every channel the owner has not supplied pointing back at this section', () => {
     const language = TestBed.inject(LanguageService);
     const { host } = render();
     const channels = channelsIn(host);
-    const placeholder = channels.filter((channel) => channel.getAttribute('href') === '#contact');
 
     expect(channels.length).toBe(language.contactChannels().length);
     expect(channels.length).toBe(3);
-    expect(placeholder.length).toBe(2);
+    expect(channels.every((channel) => channel.getAttribute('href') === '#contact')).toBe(true);
+    expect(channels.map((channel) => channel.textContent ?? '').join(' ')).toContain('Cafecito');
   });
 
-  it('invents no other address: no tel, http or second mailto link', () => {
+  it('offers the three owner-ordered ways: cafecito, linkedin, official page', () => {
     const { host } = render();
-    const anchors = channelsIn(host);
-    const mailtos = anchors.filter((anchor) => (anchor.getAttribute('href') ?? '').startsWith('mailto:'));
+    const labels = channelsIn(host).map((channel) => channel.textContent ?? '');
 
-    expect(mailtos.length).toBe(1);
-    expect(host.querySelectorAll('a[href^="tel:"], a[href^="http"]').length).toBe(0);
+    expect(labels.join(' ')).toContain('Cafecito');
+    expect(labels.join(' ')).toContain('LinkedIn');
+    expect(labels.join(' ')).toContain('Official page');
+  });
+
+  it('invents no address at all: no tel, http or mailto link until the owner supplies one', () => {
+    const { host } = render();
+
+    expect(
+      host.querySelectorAll('a[href^="tel:"], a[href^="http"], a[href^="mailto:"]').length,
+    ).toBe(0);
   });
 
   it('keeps the owner-supplies note visible beside the live email, in both languages', () => {
@@ -105,7 +106,7 @@ describe('ContactCard page copy', () => {
     expect(host.textContent).not.toContain(
       TestBed.inject(LanguageService).catalog.strings.commission.title.en,
     );
-    expect(host.querySelectorAll('a[href="#contact"]').length).toBe(2);
-    expect(host.querySelectorAll('a[href^="mailto:"]').length).toBe(1);
+    expect(host.querySelectorAll('a[href="#contact"]').length).toBe(3);
+    expect(host.querySelectorAll('a[href^="mailto:"]').length).toBe(0);
   });
 });

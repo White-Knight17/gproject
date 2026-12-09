@@ -77,7 +77,7 @@ describe('appConfig', () => {
     await router.navigateByUrl('/about');
     expect(transition.calls).toBe(1);
 
-    await router.navigateByUrl('/apps/g-music');
+    await router.navigateByUrl('/apps/next-program');
     expect(transition.calls).toBe(2);
 
     fixture.destroy();
@@ -90,17 +90,17 @@ describe('appConfig', () => {
     const host = fixture.nativeElement as HTMLElement;
 
     const tour = [
-      { url: '/', selector: 'app-portfolio-home' },
-      { url: '/about', selector: 'app-about-page' },
-      { url: '/apps/g-music', selector: 'app-app-detail' },
+      { url: '/', final: '/apps/g-music', selector: 'app-app-detail' },
+      { url: '/about', final: '/apps/g-music', selector: 'app-app-detail' },
+      { url: '/apps/g-music', final: '/apps/g-music', selector: 'app-app-detail' },
     ] as const;
 
-    for (const { url, selector } of tour) {
+    for (const { url, final, selector } of tour) {
       await router.navigateByUrl(url);
       await fixture.whenStable();
       fixture.detectChanges();
 
-      expect(router.url).toBe(url);
+      expect(router.url).toBe(final);
       expect(host.querySelector(selector)).not.toBeNull();
       expect(host.querySelectorAll('main').length).toBe(1);
     }
@@ -122,7 +122,7 @@ describe('appConfig', () => {
     expect(page).not.toBeNull();
     // The header, the grain and the footer are siblings of the named page, so a
     // route change cannot move them.
-    expect(page?.querySelector('app-portfolio-home')).not.toBeNull();
+    expect(page?.querySelector('app-app-detail')).not.toBeNull();
     expect(page?.querySelector('app-site-header')).toBeNull();
     expect(page?.querySelector('app-site-footer')).toBeNull();
 

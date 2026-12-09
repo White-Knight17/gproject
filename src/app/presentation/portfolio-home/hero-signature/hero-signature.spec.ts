@@ -46,12 +46,12 @@ describe('HeroSignature', () => {
   });
 
   it('keeps the letters in the order of the name', () => {
-    const { host } = render('G·Production');
+    const { host } = render('G Project');
     const letters = Array.from(host.querySelectorAll('.sig-letter')).map(
       (letter) => letter.textContent ?? '',
     );
 
-    expect(letters.join('')).toBe('G·Production');
+    expect(letters.join('')).toBe('G Project');
   });
 
   it('leaves every glyph inked when reduced motion is asked for', () => {

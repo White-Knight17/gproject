@@ -1,0 +1,30 @@
+<section id="features" aria-labelledby="features-heading" class="strip">
+  <div class="mx-auto w-full max-w-[1160px] px-5">
+    <h2 id="features-heading" class="strip-heading" appReveal>
+      {{ t(copy.heading) }}
+    </h2>
+
+    @for (row of copy.rows; track row.id; let index = $index) {
+      <article
+        class="frow"
+        [class.frow-flip]="index % 2 === 1"
+        appReveal
+        [appRevealDelay]="index * 80"
+      >
+        <figure class="fshot" appPointer="lift">
+          <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">
+            <rect x="0.75" y="0.75" width="158.5" height="98.5" rx="2" class="fshot-line" />
+            <path d="M0 78 L34 52 L62 72 L96 38 L128 60 L160 34" class="fshot-wave" />
+            <circle cx="80" cy="50" r="9" class="fshot-dot" />
+          </svg>
+          <figcaption>{{ t(copy.placeholderNote) }}</figcaption>
+        </figure>
+
+        <div class="fbody">
+          <h3>{{ t(row.heading) }}</h3>
+          <p>{{ t(row.body) }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

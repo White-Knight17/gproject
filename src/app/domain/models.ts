@@ -1,5 +1,5 @@
 /**
- * Content model of the G·Production showcase.
+ * Content model of the G Project showcase.
  *
  * Pure types only: no Angular, no DOM, no HTTP. Every user-facing sentence is a
  * `LocalizedText` record so a language switch never needs a second content source.
@@ -60,7 +60,7 @@ export interface MediaSlot {
   readonly note: LocalizedText;
 }
 
-export type ContactKind = 'email' | 'code' | 'chat';
+export type ContactKind = 'email' | 'code' | 'chat' | 'cafecito' | 'linkedin' | 'site';
 
 /**
  * A way to reach the owner.
@@ -368,9 +368,9 @@ export interface NavCopy {
   readonly windows: LocalizedText;
   readonly acts: LocalizedText;
   readonly commission: LocalizedText;
-  /** Accessible name of the shell navigation, which links the profile page. */
+  /** Accessible name of the shell navigation, which links the G-Music player. */
   readonly site: LocalizedText;
-  readonly about: LocalizedText;
+  readonly player: LocalizedText;
 }
 
 export interface ToolsCopy {
@@ -390,6 +390,39 @@ export interface HeroCopy {
 
 export interface SpecimenCopy {
   readonly heading: LocalizedText;
+}
+
+/** One alternating image-and-copy row of the feature strip. */
+export interface FeatureRow {
+  readonly id: string;
+  readonly heading: LocalizedText;
+  readonly body: LocalizedText;
+  readonly imageAlt: LocalizedText;
+}
+
+export interface FeatureStripCopy {
+  readonly heading: LocalizedText;
+  /** Marks the image slots until the owner records the real screenshots. */
+  readonly placeholderNote: LocalizedText;
+  readonly rows: readonly FeatureRow[];
+}
+
+/** One downloadable package card. Hrefs stay owner-supplied. */
+export interface DownloadPackage {
+  readonly id: string;
+  readonly name: string;
+  readonly note: LocalizedText;
+  readonly action: LocalizedText;
+  readonly href: string;
+}
+
+export interface DownloadCardsCopy {
+  readonly kicker: LocalizedText;
+  readonly title: LocalizedText;
+  readonly titleEmphasis: LocalizedText;
+  readonly intro: LocalizedText;
+  readonly note: LocalizedText;
+  readonly packages: readonly DownloadPackage[];
 }
 
 export interface SectionHeadingCopy {
@@ -477,6 +510,8 @@ export interface PortfolioCopy {
 export interface FooterCopy {
   readonly suite: LocalizedText;
   readonly linux: LocalizedText;
+  readonly contactLink: LocalizedText;
+  readonly downloadsLink: LocalizedText;
 }
 
 export interface ShowcaseStrings {
@@ -485,9 +520,11 @@ export interface ShowcaseStrings {
   readonly tools: ToolsCopy;
   readonly hero: HeroCopy;
   readonly specimen: SpecimenCopy;
+  readonly features: FeatureStripCopy;
   readonly programme: SectionHeadingCopy;
   readonly windows: WindowsCopy;
   readonly acts: SectionHeadingCopy;
+  readonly downloads: DownloadCardsCopy;
   readonly house: HouseCopy;
   readonly commission: CommissionCopy;
   readonly footer: FooterCopy;
@@ -502,6 +539,8 @@ export interface ShowcaseStrings {
  */
 export interface NeutralCopy {
   readonly brandName: string;
+  /** The one live external address; owner-supplied. */
+  readonly ownerEmail: string;
   readonly documentTitle: string;
   readonly heroMeta: string;
   readonly specimenBadge: string;

@@ -59,7 +59,7 @@ describe('route transitions', () => {
     }
   });
 
-  it('gives the home card and the program hero the same name, so one becomes the other', async () => {
+  it('names the program hero app-g-music, ready to share with a future suite card', async () => {
     const home = transitionNamesIn(await render('/'));
     const program = transitionNamesIn(await render('/apps/g-music'));
 
@@ -83,7 +83,7 @@ describe('route transitions', () => {
     expect(transitionNamesIn(await render('/apps/g-music'))).toEqual([]);
   });
 
-  it('keeps the curtain outside the routed page, so it can sweep while the page turns', async () => {
+  it('keeps the route curtain outside the routed page, so it can sweep while the page turns', async () => {
     const host = await render('/');
 
     expect(host.querySelector('.curtain')).not.toBeNull();
@@ -91,7 +91,7 @@ describe('route transitions', () => {
     expect(host.querySelector('.curtain')?.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('lands on the program page and back home with no View Transitions API at all', async () => {
+  it('lands on the G-Music panel from every address, with no View Transitions API at all', async () => {
     const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(App);
 
@@ -100,20 +100,15 @@ describe('route transitions', () => {
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    expect(host.querySelector('app-applications-index')).not.toBeNull();
-
-    await router.navigateByUrl('/apps/g-music');
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    expect(host.querySelector('app-capability-ladder')).not.toBeNull();
+    expect(router.url).toBe('/apps/g-music');
+    expect(host.querySelector('app-feature-strip')).not.toBeNull();
     expect(host.querySelector('app-applications-index')).toBeNull();
 
-    await router.navigateByUrl('/');
+    await router.navigateByUrl('/nowhere');
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(host.querySelector('app-applications-index')).not.toBeNull();
-    expect(host.querySelector('app-capability-ladder')).toBeNull();
+    expect(router.url).toBe('/apps/g-music');
+    expect(host.querySelector('app-feature-strip')).not.toBeNull();
   });
 });

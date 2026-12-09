@@ -1,5 +1,9 @@
 <header class="top">
   <div class="mx-auto w-full max-w-[1160px] px-5 top-in">
+    <nav class="top-nav" [attr.aria-label]="t(nav.site)">
+      <a class="nav-link" routerLink="/apps/g-music" routerLinkActive="is-current" ariaCurrentWhenActive="page">{{ t(nav.player) }}</a>
+    </nav>
+
     <a class="brand no-underline text-text" href="#main">
       <svg class="brand-mark" viewBox="0 0 30 34" aria-hidden="true" focusable="false">
         <path d="M4 32 V18 C4 8 10 2 15 2 C20 2 26 8 26 18 V32" fill="none" stroke="currentColor" stroke-width="1.3" />
@@ -7,10 +11,6 @@
       </svg>
       <span class="brand-name">{{ wordmark().lead }}@if (wordmark().dot) {<i class="brand-dot">{{ wordmark().dot }}</i>}{{ wordmark().tail }}</span>
     </a>
-
-    <nav class="top-nav" [attr.aria-label]="t(nav.site)">
-      <a class="nav-link" routerLink="/about" routerLinkActive="is-current" ariaCurrentWhenActive="page">{{ t(nav.about) }}</a>
-    </nav>
 
     <div class="tools">
       <button class="tgl" type="button" [attr.aria-pressed]="language.isSpanish()" (click)="language.toggle()">

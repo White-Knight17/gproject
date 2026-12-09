@@ -11,7 +11,7 @@
 
     <div class="acts-grid">
       @for (act of acts(); track act.id; let index = $index) {
-        <article class="curtain" [attr.data-state]="act.state" appReveal [appRevealDelay]="index * 70">
+        <article class="act-curtain" [attr.data-state]="act.state" appReveal [appRevealDelay]="index * 70">
           <span class="act-label">{{ act.label }}</span>
           <h3>{{ act.title }}</h3>
           <ul>

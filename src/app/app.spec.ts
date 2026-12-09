@@ -45,14 +45,14 @@ describe('App shell', () => {
     expect(host.querySelector('router-outlet')).not.toBeNull();
   });
 
-  it('renders the portfolio home at the root route', async () => {
-    const { host } = await renderAt('/');
+  it('redirects the root to the G-Music panel while the ecosystem is not ready to present', async () => {
+    const { router, host } = await renderAt('/');
 
-    expect(host.querySelector('app-portfolio-home')).not.toBeNull();
+    expect(router.url).toBe('/apps/g-music');
+    expect(host.querySelector('app-app-detail')).not.toBeNull();
+    expect(host.querySelector('app-portfolio-home')).toBeNull();
     expect(host.querySelector('main#main')).not.toBeNull();
-    expect(host.querySelectorAll('header').length).toBe(1);
     expect(host.querySelectorAll('main').length).toBe(1);
-    expect(host.querySelectorAll('footer').length).toBe(1);
   });
 
   it('serves the preserved G-Music page behind its own route', async () => {
@@ -60,35 +60,38 @@ describe('App shell', () => {
 
     expect(host.querySelector('app-app-detail')).not.toBeNull();
     expect(host.querySelector('app-hero-emblem svg')).not.toBeNull();
-    expect(host.querySelector('app-capability-ladder')).not.toBeNull();
-    expect(host.querySelector('app-media-windows')).not.toBeNull();
-    expect(host.querySelector('a.back[href="/"]')).not.toBeNull();
+    expect(host.querySelector('app-capability-ladder')).toBeNull();
+    expect(host.querySelector('app-media-windows')).toBeNull();
+    expect(host.querySelector('app-feature-strip')).not.toBeNull();
+    expect(host.querySelector('app-download-cards')).not.toBeNull();
+    expect(host.querySelector('app-app-suite')).toBeNull();
   });
 
-  it('serves the profile page on its own route, with a single main landmark and one h1', async () => {
-    const { host } = await renderAt('/about');
+  it('redirects the profile route to the G-Music panel for now, keeping the page in the tree', async () => {
+    const { router, host } = await renderAt('/about');
 
-    expect(host.querySelector('app-about-page')).not.toBeNull();
+    expect(router.url).toBe('/apps/g-music');
+    expect(host.querySelector('app-about-page')).toBeNull();
     expect(host.querySelector('app-portfolio-home')).toBeNull();
     expect(host.querySelectorAll('main').length).toBe(1);
     expect(host.querySelector('main#main')).not.toBeNull();
     expect(host.querySelectorAll('h1').length).toBe(1);
   });
 
-  it('reaches /about from the shell header of every route', async () => {
+  it('reaches the G-Music player link from the shell header of every route', async () => {
     for (const url of ['/', '/about', '/apps/g-music']) {
       const { host } = await renderAt(url);
 
-      expect(host.querySelector('app-site-header a[href="/about"]')).not.toBeNull();
+      expect(host.querySelector('app-site-header a[href="/apps/g-music"]')).not.toBeNull();
     }
   });
 
-  it('redirects an unknown url to the home screen instead of leaving an empty shell', async () => {
+  it('redirects an unknown url to the G-Music panel instead of leaving an empty shell', async () => {
     const { router, host } = await renderAt('/nowhere/at/all');
 
-    expect(router.url).toBe('/');
-    expect(host.querySelector('app-portfolio-home')).not.toBeNull();
-    expect(host.querySelector('app-app-detail')).toBeNull();
+    expect(router.url).toBe('/apps/g-music');
+    expect(host.querySelector('app-app-detail')).not.toBeNull();
+    expect(host.querySelector('app-portfolio-home')).toBeNull();
   });
 
   it('never renders the retired "G Desktop" brand on any page', async () => {

@@ -1,0 +1,29 @@
+<section id="downloads" aria-labelledby="downloads-heading" class="dl">
+  <div class="mx-auto w-full max-w-[1160px] px-5">
+    <div class="dl-head" appReveal>
+      <p class="dl-kicker">{{ t(copy.kicker) }}</p>
+      <h2 id="downloads-heading" class="dl-title">
+        <span>{{ t(copy.title) }}</span>
+        <em>{{ t(copy.titleEmphasis) }}</em>
+      </h2>
+      <p class="dl-intro">{{ t(copy.intro) }}</p>
+    </div>
+
+    <ul class="dl-grid">
+      @for (card of copy.packages; track card.id; let index = $index) {
+        <li>
+          <article class="dl-card" appReveal [appRevealDelay]="index * 70">
+            <span class="dl-name" aria-hidden="true">{{ card.name }}</span>
+            <p class="dl-note">{{ t(card.note) }}</p>
+            <a class="dl-btn" [href]="card.href">
+              {{ t(card.action) }}
+              <span aria-hidden="true">↓</span>
+            </a>
+          </article>
+        </li>
+      }
+    </ul>
+
+    <p id="downloads-note" class="dl-note-line" appReveal>{{ t(copy.note) }}</p>
+  </div>
+</section>

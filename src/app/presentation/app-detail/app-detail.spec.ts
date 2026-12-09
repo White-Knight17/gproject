@@ -65,8 +65,8 @@ describe('AppDetail', () => {
 
     expect(host.querySelector('main#main')).not.toBeNull();
     expect(host.querySelector('app-hero-emblem svg')).not.toBeNull();
-    expect(host.querySelector('app-capability-ladder')).not.toBeNull();
-    expect(host.querySelector('app-media-windows')).not.toBeNull();
+    expect(host.querySelector('app-feature-strip')).not.toBeNull();
+    expect(host.querySelector('app-download-cards')).not.toBeNull();
     expect(host.querySelectorAll('h1').length).toBe(1);
   });
 
@@ -80,13 +80,15 @@ describe('AppDetail', () => {
     expect(context?.textContent).toContain(app?.statusLabel ?? 'missing');
   });
 
-  it('offers a back link to the portfolio home', () => {
+  it('offers no in-page travel bar and no back link: the visitor scrolls the program', () => {
     const { host } = render('g-music');
-    const copy = TestBed.inject(LanguageService).catalog.strings.portfolio;
-    const back = host.querySelector('a.back');
 
-    expect(back?.getAttribute('href')).toBe('/');
-    expect(back?.textContent).toContain(copy.backHome.en);
+    expect(host.querySelector('.context-bar')).toBeNull();
+    expect(host.querySelector('.page-index')).toBeNull();
+    expect(host.querySelector('a.back')).toBeNull();
+    expect(host.querySelector('app-feature-strip')).not.toBeNull();
+    expect(host.querySelector('app-download-cards')).not.toBeNull();
+    expect(host.querySelector('app-app-suite')).toBeNull();
   });
 
   it('shows an honest not-found state for a slug the suite does not know', () => {
@@ -96,7 +98,7 @@ describe('AppDetail', () => {
     expect(host.querySelector('main#main')).not.toBeNull();
     expect(host.querySelector('h1')?.textContent).toContain(copy.title.en);
     expect(host.textContent).toContain(copy.body.en);
-    expect(host.querySelector(`a[href="/"]`)).not.toBeNull();
+    expect(host.querySelector('a.back')).toBeNull();
     expect(host.querySelector('app-capability-ladder')).toBeNull();
     expect(host.querySelector('app-hero-emblem')).toBeNull();
   });

@@ -1,8 +1,21 @@
 <footer class="site-foot">
   <div class="mx-auto w-full max-w-[1160px] px-5 foot">
-    <a class="fbrand" href="#main">{{ wordmark().lead }}@if (wordmark().dot) {<i class="fbrand-dot">{{ wordmark().dot }}</i>}{{ wordmark().tail }}</a>
-    <span>{{ t(copy.suite) }}</span>
-    <span>{{ t(copy.linux) }}</span>
-    <span>{{ neutral.footerStack }}</span>
+    <div class="foot-brand">
+      <a class="fbrand" href="#main">{{ wordmark().lead }}@if (wordmark().dot) {<i class="fbrand-dot">{{ wordmark().dot }}</i>}{{ wordmark().tail }}</a>
+      <span class="foot-line">{{ t(copy.suite) }}</span>
+      <span class="foot-line">{{ t(copy.linux) }}</span>
+    </div>
+
+    <nav class="foot-nav" [attr.aria-label]="t(navSite)">
+      <a class="foot-link" [href]="'mailto:' + neutral.ownerEmail">
+        <span aria-hidden="true">✉</span>
+        {{ t(copy.contactLink) }}
+      </a>
+      <a class="foot-link" href="#downloads">
+        <span aria-hidden="true">↓</span>
+        {{ t(copy.downloadsLink) }}
+      </a>
+      <span class="foot-stack">{{ neutral.footerStack }}</span>
+    </nav>
   </div>
 </footer>

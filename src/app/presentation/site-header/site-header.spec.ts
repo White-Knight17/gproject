@@ -37,23 +37,23 @@ describe('SiteHeader', () => {
     return { fixture, host: fixture.nativeElement as HTMLElement };
   }
 
-  it('carries the G·Production wordmark and links back to the top of the page', () => {
+  it('carries the G Project wordmark and links back to the top of the page', () => {
     const { host } = render();
     const brand = host.querySelector('.brand');
 
-    expect(brand?.textContent?.trim()).toBe('G·Production');
+    expect(brand?.textContent?.trim()).toBe('G Project');
     expect(brand?.getAttribute('href')).toBe('#main');
     expect(host.textContent).not.toContain('G Desktop');
   });
 
-  it('links the profile route from the shell, so /about is reachable from every page', () => {
+  it('links the G-Music player panel from the shell, the only program live today', () => {
     const { host } = render();
     const nav = host.querySelector('nav');
     const links = Array.from(nav?.querySelectorAll('a[href]') ?? []) as HTMLAnchorElement[];
 
     expect(nav).not.toBeNull();
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/about']);
-    expect(links[0]?.textContent?.trim()).toBe('About');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/apps/g-music']);
+    expect(links[0]?.textContent?.trim()).toBe('→ G-Music player');
   });
 
   it('offers no dead in-page anchor: the only fragment link is the main landmark', () => {
@@ -80,7 +80,7 @@ describe('SiteHeader', () => {
       language.catalog.strings.nav.site.es,
     );
     expect(host.querySelector('nav a')?.textContent?.trim()).toBe(
-      language.catalog.strings.nav.about.es,
+      language.catalog.strings.nav.player.es,
     );
   });
 

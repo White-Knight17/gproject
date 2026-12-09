@@ -71,9 +71,9 @@ describe('showcaseCatalog copy', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('uses G·Production as the brand and G-Music as the first program', () => {
-    expect(showcaseCatalog.neutral.brandName).toBe('G·Production');
-    expect(showcaseCatalog.neutral.documentTitle).toContain('G·Production');
+  it('uses G Project as the brand and G-Music as the first program', () => {
+    expect(showcaseCatalog.neutral.brandName).toBe('G Project');
+    expect(showcaseCatalog.neutral.documentTitle).toContain('G Project');
     expect(showcaseCatalog.apps[0]?.name).toBe('G-Music');
     expect(showcaseCatalog.neutral.languageToggle).toBe('EN / ES');
   });
@@ -174,23 +174,18 @@ describe('showcaseCatalog media slots', () => {
 });
 
 describe('showcaseCatalog contact channels', () => {
-  it('publishes the owner email as the only live channel', () => {
+  it('offers the three owner-ordered channels: cafecito, linkedin and the official page', () => {
     expect(showcaseCatalog.contactChannels.map((channel) => channel.kind)).toEqual([
-      'email',
-      'code',
-      'chat',
+      'cafecito',
+      'linkedin',
+      'site',
     ]);
-
-    const email = showcaseCatalog.contactChannels.find((channel) => channel.kind === 'email');
-
-    expect(email?.href).toBe('mailto:germangiorgio1998@gmail.com');
   });
 
-  it('keeps the two channels the owner has not supplied on the in-page anchor', () => {
-    const pending = showcaseCatalog.contactChannels.filter((channel) => channel.kind !== 'email');
-
-    expect(pending.length).toBe(2);
-    expect(pending.filter((channel) => channel.href !== '#contact')).toEqual([]);
+  it('keeps every channel the owner has not supplied on the in-page anchor', () => {
+    expect(
+      showcaseCatalog.contactChannels.filter((channel) => channel.href !== '#contact'),
+    ).toEqual([]);
   });
 
   it('names no other address: no profile, no second mail, no place', () => {
@@ -332,6 +327,8 @@ describe('showcaseCatalog capability families', () => {
       'Server-side rendering',
       'Angular Material',
       'GSAP',
+      'AnimeJS',
+      'TreeJS',
     ]);
 
     expect(families[3]?.technologies).toEqual([
@@ -475,7 +472,7 @@ describe('showcaseCatalog ecosystem', () => {
   const ecosystem = showcaseCatalog.portfolio.ecosystem;
 
   it('maps the real ecosystem: the house at the centre and three groups of real work', () => {
-    expect(ecosystem.center.name.en).toBe('G·Production');
+    expect(ecosystem.center.name.en).toBe('G Project');
     expect(ecosystem.groups.map((group) => group.id)).toEqual([
       'applications',
       'infrastructure',
@@ -503,7 +500,7 @@ describe('showcaseCatalog ecosystem', () => {
       expect(group.label.en).not.toBe(group.label.es);
     }
 
-    for (const name of ['G·Production', 'G-Music', 'Forgejo', 'n8n', 'Cyclop-Bot']) {
+    for (const name of ['G Project', 'G-Music', 'Forgejo', 'n8n', 'Cyclop-Bot']) {
       const node = [ecosystem.center, ...ecosystem.groups.flatMap((group) => group.nodes)].find(
         (entry) => entry.name.en === name,
       );

@@ -102,6 +102,8 @@ const capabilityFamilies: readonly CapabilityFamily[] = [
       'Server-side rendering',
       'Angular Material',
       'GSAP',
+      'AnimeJS',
+      'TreeJS',
     ],
     evidence: {
       en: 'Perfil-GG renders on the server and animates with GSAP; this site is the same stack, written spec first.',
@@ -146,13 +148,7 @@ const stackGroups: readonly StackGroup[] = [
   {
     id: 'testing',
     label: { en: 'Testing & QA', es: 'Testing y QA' },
-    items: [
-      'Playwright (E2E)',
-      'Vitest',
-      'Unit testing',
-      'Integration testing',
-      'Test harness',
-    ],
+    items: ['Playwright (E2E)', 'Vitest', 'Unit testing', 'Integration testing', 'Test harness'],
   },
   {
     id: 'tools',
@@ -193,7 +189,15 @@ const otherWork: readonly OtherWorkEntry[] = [
       en: 'An open-source bot: image generation of its own, XP and levels, and structured logging that can still be read after the fact.',
       es: 'Un bot de código abierto: generación de imágenes propia, XP y niveles, y registro estructurado que se puede leer después de los hechos.',
     },
-    stack: ['NestJS', 'Necord', 'Prisma', 'MongoDB', 'Custom image generation', 'Winston', 'Docker Compose'],
+    stack: [
+      'NestJS',
+      'Necord',
+      'Prisma',
+      'MongoDB',
+      'Custom image generation',
+      'Winston',
+      'Docker Compose',
+    ],
     note: {
       en: 'What it demonstrates: publishing an open-source project with its data layer, its logging and its containers kept in order.',
       es: 'Lo que demuestra: publicar un proyecto abierto con su capa de datos, su registro y sus contenedores en orden.',
@@ -206,7 +210,15 @@ const otherWork: readonly OtherWorkEntry[] = [
       en: 'A portfolio built as a real front end: Angular 21 with server-side rendering for SEO, GSAP for the motion, and a Node/Express side.',
       es: 'Un portafolio construido como front end real: Angular 21 con renderizado en servidor para SEO, GSAP para el movimiento y un lado Node/Express.',
     },
-    stack: ['Angular 21', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Server-side rendering', 'GSAP'],
+    stack: [
+      'Angular 21',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'Server-side rendering',
+      'GSAP',
+    ],
     note: {
       en: 'What it demonstrates: server-side rendering for SEO with a Lighthouse score of 95+ (the owner’s own report), and spec-driven development assisted by AI agents.',
       es: 'Lo que demuestra: renderizado en servidor para SEO con 95+ en Lighthouse (dato del propio dueño) y desarrollo guiado por especificación asistido por agentes de IA.',
@@ -238,7 +250,7 @@ const otherWork: readonly OtherWorkEntry[] = [
 const ecosystem: Ecosystem = {
   center: {
     id: 'g-production',
-    name: { en: 'G·Production', es: 'G·Production' },
+    name: { en: 'G Project', es: 'G Project' },
   },
   groups: [
     {
@@ -373,13 +385,14 @@ const about: About = {
 
 export const showcaseCatalog: ShowcaseCatalog = {
   neutral: {
-    brandName: 'G·Production',
-    documentTitle: 'G·Production — G-Music',
-    heroMeta: 'G-Music v3.0.0 · Flatpak · .rpm · .AppImage',
+    brandName: 'G Project',
+    ownerEmail: 'germangiorgio1998@gmail.com',
+    documentTitle: 'G Project — G-Music player',
+    heroMeta: 'Local music · Rust engine · Navidrome · Radio · SoundCloud & Audius',
     specimenBadge: 'G-Music · 3.0.0',
     specimenFoot: 'Flatpak org.duckdns.whitegitea.GMusic · runtime org.gnome.Platform 51',
     languageToggle: 'EN / ES',
-    signature: '— G·Production',
+    signature: '— G Project',
     footerStack: 'Angular · Tailwind · Tauri 2',
   },
 
@@ -395,7 +408,7 @@ export const showcaseCatalog: ShowcaseCatalog = {
       acts: { en: 'Acts', es: 'Actos' },
       commission: { en: 'Commission', es: 'Encargo' },
       site: { en: 'Site', es: 'Sitio' },
-      about: { en: 'About', es: 'Sobre mí' },
+      player: { en: '→ G-Music player', es: '→ Reproductor G-Music' },
     },
     tools: {
       language: { en: 'Language: English / Spanish', es: 'Idioma: inglés / español' },
@@ -403,8 +416,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
     },
     hero: {
       kicker: {
-        en: 'G·Production · a suite of Linux programs',
-        es: 'G·Production · una suite de programas Linux',
+        en: 'G Project · a suite of Linux programs',
+        es: 'G Project · una suite de programas Linux',
       },
       title: { en: 'One roof, one playbill,', es: 'Un techo, un programa,' },
       titleEmphasis: {
@@ -412,8 +425,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         es: 'G-Music abre la temporada.',
       },
       lede: {
-        en: 'G·Production is the house. Every Linux program I ship takes this roof and this playbill, starting with G-Music: folder scanning and tags, covers and an artist rail, playback through your own ALSA device, ratings that drive the search, and eighteen themes — Night by default.',
-        es: 'G·Production es la casa. Cada programa Linux que publique entra bajo este techo y este programa, empezando por G-Music: escaneo de carpetas y etiquetas, portadas y riel de artistas, reproducción por tu propio dispositivo ALSA, puntajes que mueven la búsqueda y dieciocho temas — Night por defecto.',
+        en: 'A native Linux music player. One Rust engine plays your local folders, your Navidrome server, open radio, SoundCloud and Audius.',
+        es: 'Un reproductor de música nativo para Linux. Un motor Rust reproduce tus carpetas locales, tu servidor Navidrome, radio abierta, SoundCloud y Audius.',
       },
       primaryAction: { en: 'Commission a piece', es: 'Encargá una pieza' },
       secondaryAction: { en: "Today's programme", es: 'El programa de hoy' },
@@ -424,6 +437,51 @@ export const showcaseCatalog: ShowcaseCatalog = {
     },
     specimen: {
       heading: { en: 'Specimen sheet', es: 'Ficha técnica' },
+    },
+    features: {
+      heading: { en: 'How it plays', es: 'Cómo suena' },
+      placeholderNote: {
+        en: 'Placeholder — the real screenshot arrives with the media pass.',
+        es: 'Marcador de posición — la captura real llega con la pasada de medios.',
+      },
+      rows: [
+        {
+          id: 'local-library',
+          heading: { en: 'Local music, on your machine', es: 'Música local, en tu máquina' },
+          body: {
+            en: 'Point it at your folders: G-Music scans them, reads the tags, and gives you covers, an artist rail and a sortable table. Nothing leaves your disk.',
+            es: 'Apuntalo a tus carpetas: G-Music las escanea, lee las etiquetas y te da portadas, un riel de artistas y una tabla ordenable. Nada sale de tu disco.',
+          },
+          imageAlt: {
+            en: 'Library view placeholder',
+            es: 'Marcador de la vista de biblioteca',
+          },
+        },
+        {
+          id: 'navidrome',
+          heading: { en: 'Your Navidrome server', es: 'Tu servidor Navidrome' },
+          body: {
+            en: 'Connect through Subsonic/OpenSubsonic and browse your remote library, playlists and covers as if they were local files.',
+            es: 'Conectá por Subsonic/OpenSubsonic y navegá tu biblioteca remota, listas y portadas como si fueran archivos locales.',
+          },
+          imageAlt: {
+            en: 'Navidrome view placeholder',
+            es: 'Marcador de la vista Navidrome',
+          },
+        },
+        {
+          id: 'radio-internet',
+          heading: { en: 'Radio and internet sources', es: 'Radio y fuentes de internet' },
+          body: {
+            en: 'Open radio stations from the Radio Browser directory, and search SoundCloud and Audius from the same window as your library.',
+            es: 'Estaciones abiertas del directorio Radio Browser, y búsqueda en SoundCloud y Audius desde la misma ventana que tu biblioteca.',
+          },
+          imageAlt: {
+            en: 'Radio view placeholder',
+            es: 'Marcador de la vista de radio',
+          },
+        },
+      ],
     },
     programme: {
       kicker: { en: 'The programme', es: 'El programa' },
@@ -460,6 +518,42 @@ export const showcaseCatalog: ShowcaseCatalog = {
         es: 'Tomado del changelog, de los documentos de tareas en odd/tasks/ y del archivo de roadmap. Acá no aparece ninguna fecha que el proyecto no haya anunciado.',
       },
     },
+    downloads: {
+      kicker: { en: 'Download', es: 'Descarga' },
+      title: { en: 'Take it home', es: 'Llevalo a casa' },
+      titleEmphasis: { en: 'in three bundles.', es: 'en tres paquetes.' },
+      intro: {
+        en: 'G-Music ships as an AppImage, an rpm and a deb. Pick the one your distribution eats.',
+        es: 'G-Music se distribuye como AppImage, rpm y deb. Elegí el que tu distribución coma.',
+      },
+      note: {
+        en: 'The download addresses arrive when the owner supplies them; until then each button leads back to this note.',
+        es: 'Las direcciones de descarga llegan cuando el dueño las entregue; mientras tanto cada botón vuelve a esta nota.',
+      },
+      packages: [
+        {
+          id: 'appimage',
+          name: 'AppImage',
+          note: { en: 'Runs anywhere, no installation.', es: 'Corre en cualquier lado, sin instalación.' },
+          action: { en: 'Download AppImage', es: 'Descargar AppImage' },
+          href: '#downloads-note',
+        },
+        {
+          id: 'rpm',
+          name: 'rpm',
+          note: { en: 'Fedora, openSUSE, RHEL family.', es: 'Fedora, openSUSE, familia RHEL.' },
+          action: { en: 'Download rpm', es: 'Descargar rpm' },
+          href: '#downloads-note',
+        },
+        {
+          id: 'deb',
+          name: 'deb',
+          note: { en: 'Debian, Ubuntu and friends.', es: 'Debian, Ubuntu y compañía.' },
+          action: { en: 'Download deb', es: 'Descargar deb' },
+          href: '#downloads-note',
+        },
+      ],
+    },
     house: {
       kicker: { en: 'The house', es: 'La casa' },
       title: { en: 'Built to hold', es: 'Hecha para alojar' },
@@ -482,16 +576,16 @@ export const showcaseCatalog: ShowcaseCatalog = {
       },
     },
     commission: {
-      kicker: { en: 'Commission', es: 'Encargo' },
-      title: { en: 'A player today,', es: 'Un reproductor hoy,' },
-      titleEmphasis: { en: 'your program next.', es: 'tu programa mañana.' },
+      kicker: { en: 'Support & contact', es: 'Apoyo & contacto' },
+      title: { en: 'Invite a coffee,', es: 'Invitá un café,' },
+      titleEmphasis: { en: 'or meet the developer.', es: 'o conocé al desarrollador.' },
       intro: {
-        en: 'I build Linux software end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. Open to freelance work and full-time roles.',
-        es: 'Construyo software para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. Abierto a freelance y a tiempo completo.',
+        en: 'Donations keep the Linux work going; the profiles show who is behind it. The buttons stay on this page until the owner supplies the real addresses.',
+        es: 'Las donaciones sostienen el trabajo en Linux; los perfiles muestran quién está detrás. Los botones se quedan en esta página hasta que el dueño entregue las direcciones reales.',
       },
       note: {
-        en: 'The email above is live. The repository and chat links arrive when the owner supplies them; until then those two buttons lead back to this section.',
-        es: 'El correo de arriba está activo. Los enlaces de repositorio y chat llegan cuando el dueño los entregue; mientras tanto esos dos botones vuelven a esta sección.',
+        en: 'No Cafecito, LinkedIn or official-page address is live yet: the owner supplies those links before this section publishes.',
+        es: 'Todavía no hay dirección de Cafecito, LinkedIn ni página oficial: el dueño las entrega antes de publicar esta sección.',
       },
     },
     footer: {
@@ -500,6 +594,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         es: 'G-Music — primer programa de la suite',
       },
       linux: { en: 'Linux only, on purpose', es: 'Sólo Linux, a propósito' },
+      contactLink: { en: 'Write to me', es: 'Escribime' },
+      downloadsLink: { en: 'Download G-Music', es: 'Descargar G-Music' },
     },
     portfolio: {
       kicker: { en: 'Portfolio · White Knight', es: 'Portafolio · White Knight' },
@@ -508,8 +604,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         es: 'Desarrollador Full-Stack & DevOps',
       },
       intro: {
-        en: 'I build Linux programs end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. G·Production is the roof they all sit under, and G-Music is the first one out of the door.',
-        es: 'Construyo programas para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. G·Production es el techo bajo el que viven todos, y G-Music es el primero en salir a escena.',
+        en: 'I build Linux programs end to end: Rust core, Tauri shell, Angular interface, Flatpak delivery. G Project is the roof they all sit under, and G-Music is the first one out of the door.',
+        es: 'Construyo programas para Linux de punta a punta: núcleo Rust, shell Tauri, interfaz Angular, entrega Flatpak. G Project es el techo bajo el que viven todos, y G-Music es el primero en salir a escena.',
       },
       suiteStatus: {
         en: 'One program shipping · one in preparation · nothing else announced',
@@ -544,7 +640,10 @@ export const showcaseCatalog: ShowcaseCatalog = {
       capabilities: {
         kicker: { en: 'Capabilities', es: 'Capacidades' },
         title: { en: 'Four families,', es: 'Cuatro familias,' },
-        titleEmphasis: { en: 'each with the work behind it.', es: 'cada una con el trabajo detrás.' },
+        titleEmphasis: {
+          en: 'each with the work behind it.',
+          es: 'cada una con el trabajo detrás.',
+        },
         intro: {
           en: 'Not a keyword list. Every family below names the stack it uses and points at the project or the machine where that stack actually runs.',
           es: 'No es una lista de palabras clave. Cada familia de abajo nombra el stack que usa y señala el proyecto o la máquina donde ese stack corre de verdad.',
@@ -567,8 +666,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
           es: 'un taller completo detrás.',
         },
         intro: {
-          en: 'G·Production at the centre: the programs I publish, the services I self-host and the automation that runs between them. Every node below is a real project or a service running on my own server.',
-          es: 'G·Production al centro: los programas que publico, los servicios que autoalojo y la automatización que corre entre ellos. Cada nodo de abajo es un proyecto real o un servicio que corre en mi propio servidor.',
+          en: 'G Project at the centre: the programs I publish, the services I self-host and the automation that runs between them. Every node below is a real project or a service running on my own server.',
+          es: 'G Project al centro: los programas que publico, los servicios que autoalojo y la automatización que corre entre ellos. Cada nodo de abajo es un proyecto real o un servicio que corre en mi propio servidor.',
         },
       },
       progress: {
@@ -576,8 +675,8 @@ export const showcaseCatalog: ShowcaseCatalog = {
         title: { en: 'What this house is,', es: 'Qué es esta casa,' },
         titleEmphasis: { en: 'and where it stands.', es: 'y en qué punto está.' },
         intro: {
-          en: 'G·Production is the umbrella for my Linux programs: one roof, one playbill, and one honest page per program. Each page says what the program does today and what it is still missing.',
-          es: 'G·Production es el paraguas de mis programas Linux: un techo, un programa de mano y una página honesta por programa. Cada página dice lo que el programa hace hoy y lo que todavía le falta.',
+          en: 'G Project is the umbrella for my Linux programs: one roof, one playbill, and one honest page per program. Each page says what the program does today and what it is still missing.',
+          es: 'G Project es el paraguas de mis programas Linux: un techo, un programa de mano y una página honesta por programa. Cada página dice lo que el programa hace hoy y lo que todavía le falta.',
         },
       },
       aboutLink: { en: 'Read the full profile', es: 'Leer el perfil completo' },
@@ -914,24 +1013,24 @@ export const showcaseCatalog: ShowcaseCatalog = {
 
   contactChannels: [
     {
-      id: 'email',
-      kind: 'email',
-      label: { en: 'Email', es: 'Correo' },
-      action: { en: 'Write to me', es: 'Escribime' },
-      href: 'mailto:germangiorgio1998@gmail.com',
-    },
-    {
-      id: 'code',
-      kind: 'code',
-      label: { en: 'Code', es: 'Código' },
-      action: { en: 'Repositories', es: 'Repositorios' },
+      id: 'cafecito',
+      kind: 'cafecito',
+      label: { en: 'Cafecito', es: 'Cafecito' },
+      action: { en: 'Invite a coffee', es: 'Invitar un café' },
       href: '#contact',
     },
     {
-      id: 'chat',
-      kind: 'chat',
-      label: { en: 'Chat', es: 'Chat' },
-      action: { en: 'Talk it through', es: 'Charlarlo' },
+      id: 'linkedin',
+      kind: 'linkedin',
+      label: { en: 'LinkedIn', es: 'LinkedIn' },
+      action: { en: 'See who I am', es: 'Ver quién soy' },
+      href: '#contact',
+    },
+    {
+      id: 'official',
+      kind: 'site',
+      label: { en: 'Official page', es: 'Página oficial' },
+      action: { en: 'The logo arrives soon', es: 'El logo llega pronto' },
       href: '#contact',
     },
   ],

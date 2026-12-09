@@ -47,7 +47,7 @@ section {
   gap: 1rem;
 }
 
-.curtain {
+.act-curtain {
   position: relative;
   border: 1px solid var(--line);
   padding: 1.5rem 1.25rem 1.15rem;
@@ -58,7 +58,7 @@ section {
   );
 }
 
-.curtain::before {
+.act-curtain::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
@@ -67,7 +67,7 @@ section {
   background: repeating-linear-gradient(90deg, var(--gold) 0 7px, transparent 7px 14px);
 }
 
-.curtain::after {
+.act-curtain::after {
   content: '';
   position: absolute;
   inset: 6px;
@@ -84,20 +84,20 @@ section {
   color: var(--muted);
 }
 
-.curtain h3 {
+.act-curtain h3 {
   margin: 0.35rem 0 0.75rem;
   font-weight: 400;
   font-style: italic;
   font-size: 1.1rem;
 }
 
-.curtain ul {
+.act-curtain ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.curtain li {
+.act-curtain li {
   position: relative;
   padding: 0.32rem 0 0.32rem 1.2rem;
   border-bottom: 1px dotted var(--line);
@@ -105,11 +105,11 @@ section {
   color: var(--dim);
 }
 
-.curtain li:last-child {
+.act-curtain li:last-child {
   border-bottom: 0;
 }
 
-.curtain li::before {
+.act-curtain li::before {
   content: '✦';
   position: absolute;
   left: 0;
@@ -117,7 +117,7 @@ section {
   color: var(--rose-2);
 }
 
-.curtain .src {
+.act-curtain .src {
   display: block;
   margin-top: 0.9rem;
   font-family: var(--mono);
@@ -126,24 +126,24 @@ section {
   color: var(--muted);
 }
 
-.curtain[data-state='shipped'] .act-label {
+.act-curtain[data-state='shipped'] .act-label {
   color: var(--gold);
 }
 
-.curtain[data-state='shipped'] li {
+.act-curtain[data-state='shipped'] li {
   color: var(--text);
 }
 
-.curtain[data-state='shipped'] li::before {
+.act-curtain[data-state='shipped'] li::before {
   content: '❦';
   color: var(--gold);
 }
 
-.curtain[data-state='in-progress'] .act-label {
+.act-curtain[data-state='in-progress'] .act-label {
   color: var(--celadon);
 }
 
-.curtain[data-state='in-progress'] li::before {
+.act-curtain[data-state='in-progress'] li::before {
   content: '❧';
   color: var(--celadon);
 }

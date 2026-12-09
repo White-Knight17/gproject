@@ -44,12 +44,12 @@ describe('LanguageService', () => {
     const service = new LanguageService();
     const kicker = service.catalog.strings.hero.kicker;
 
-    expect(service.t(kicker)).toBe('G·Production · a suite of Linux programs');
+    expect(service.t(kicker)).toBe('G Project · a suite of Linux programs');
 
     service.toggle();
 
     expect(service.language()).toBe('es');
-    expect(service.t(kicker)).toBe('G·Production · una suite de programas Linux');
+    expect(service.t(kicker)).toBe('G Project · una suite de programas Linux');
   });
 
   it('persists the toggle and paints the document language', () => {
@@ -91,7 +91,7 @@ describe('LanguageService', () => {
     expect(service.specRows()[0]?.label).toBe('Plataforma');
     expect(service.roadmapActs()[0]?.title).toBe('Publicado en la 3.0');
     expect(service.mediaSlots()[0]?.title).toBe('Grabación de pantalla');
-    expect(service.contactChannels()[0]?.action).toBe('Escribime');
+    expect(service.contactChannels()[0]?.action).toBe('Invitar un café');
     expect(service.apps()[0]?.tagline).toBe(
       'Reproductor nativo de Linux: carpetas, etiquetas, tu propio dispositivo de audio.',
     );
@@ -108,7 +108,7 @@ describe('LanguageService', () => {
       'docs/ROADMAP.md',
     ]);
     expect(service.contactChannels().map((channel) => channel.href)).toEqual([
-      'mailto:germangiorgio1998@gmail.com',
+      '#contact',
       '#contact',
       '#contact',
     ]);

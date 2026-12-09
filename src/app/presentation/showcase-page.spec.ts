@@ -44,17 +44,21 @@ describe('G-Music page', () => {
     expect(host.querySelector('main#main')).not.toBeNull();
     expect(host.querySelector('footer')).not.toBeNull();
 
-    for (const id of ['specimen', 'programme', 'windows', 'acts', 'contact']) {
+    for (const id of ['features', 'downloads', 'contact']) {
       expect(host.querySelector(`#${id}`)).not.toBeNull();
+    }
+
+    // The sections the owner removed stay out of the page.
+    for (const id of ['programme', 'windows', 'specimen', 'acts']) {
+      expect(host.querySelector(`#${id}`)).toBeNull();
     }
   });
 
-  it('offers the in-page navigation only where those sections exist', async () => {
+  it('offers no in-page travel bar: the visitor scrolls the program instead', async () => {
     const host = await render();
-    const nav = host.querySelector('main#main nav');
 
-    expect(nav?.getAttribute('aria-label')).toBe('Sections');
-    expect(nav?.querySelectorAll('a[href^="#"]').length).toBe(4);
+    expect(host.querySelector('main#main nav')).toBeNull();
+    expect(host.querySelector('.context-bar')).toBeNull();
   });
 
   it('links the skip link at the main landmark', async () => {
