@@ -93,7 +93,7 @@ OpenSubsonic is an extension you can turn on, never a requirement.
 Ships as **Flatpak** (`org.duckdns.whitegitea.GMusic`, GNOME runtime 51), **`.rpm`** and
 **`.AppImage`** — Linux only, on purpose.
 
-→ Source and full changelog: [`white-knight17/G-Music`](https://white-gitea.duckdns.org/white-knight17/G-Music)
+→ Source and full changelog: [`White-Knight17/gmusic`](https://github.com/White-Knight17/gmusic)
 
 ---
 
@@ -122,7 +122,6 @@ double gold rules, aged-paper grain, and serif type that behaves like print.
 | Type | Serif oldstyle for voice, monospace for technical detail |
 | Motion | Reveals, staggered entrances, an emblem that draws itself — all honouring `prefers-reduced-motion` |
 | Language | **EN / ES**, switchable in place, choice persisted |
-| Exploration | Six artboards in [`design/g-music-showcase/`](design/g-music-showcase/) — artboard `06` is the chosen direction |
 
 ---
 
@@ -193,8 +192,6 @@ bun run build        # production bundle into dist/
   must not appear in this site.
 - **Placeholders stay labelled.** Media slots say *pending* until real captures exist;
   contact channels point at an in-page note until real addresses are supplied.
-- **`design/` is reference, not source.** Artboards are self-contained exploration;
-  only the chosen one is implemented.
 
 </details>
 
@@ -212,17 +209,13 @@ bun run build        # production bundle into dist/
 | Real contact channels | ⏳ pending from the owner |
 | Public deployment | ⏳ not yet |
 
-The written spec, the decisions and the requirement history live in
-[`odd/tasks/g-music-showcase.md`](odd/tasks/g-music-showcase.md); the durable context
-for anyone (human or agent) working in this repo is [`AGENTS.md`](AGENTS.md).
-
 ---
 
 ## Contact
 
 Interested in a Linux desktop app, or in hiring the developer behind this one?
-Open an [issue](https://white-gitea.duckdns.org/white-knight17/g-project/issues) and say
-hello — direct channels are being wired into the contact section of the site.
+Open an [issue](../../issues) and say hello — direct channels are being wired into the
+contact section of the site.
 
 <div align="center"><sub>
 
